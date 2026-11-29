@@ -138,7 +138,19 @@
     ["Fase 9 · Sem internet", "Abra o jogo uma vez com internet (aparece \"Pronto: o jogo já funciona sem internet\"). Depois ligue o modo avião, abra pelo ícone e jogue uma partida de Biologia e outra de Química: tudo abre, com fontes, sons e voz do aparelho."],
     ["Fase 9 · Tela cheia", "Botão ao lado do Visual ou tecla F: entra e sai da tela cheia (no projetor, o botão fica discreto até o mouse chegar perto). No iPhone o botão não aparece: lá, instalado, o jogo já abre sem a barra do Safari."],
     ["Fase 9 · Endereço antigo", "Abra .../duelo-de-saberes/motor/ : vai sozinho para a raiz. Turmas, partida salva e relatório continuam lá."],
-    ["Fase 9 · Atualização", "Depois de uma publicação nova, abra o jogo com internet: na tela inicial aparece \"Há uma versão nova do jogo\" com Atualizar agora. Durante a partida o aviso espera."]
+    ["Fase 9 · Atualização", "Depois de uma publicação nova, abra o jogo com internet: na tela inicial aparece \"Há uma versão nova do jogo\" com Atualizar agora. Durante a partida o aviso espera."],
+    ["Fase 12 · Sala", "Nova partida → Modo celular ligado → Começar: abre a janela com o código de 4 dígitos, o QR code e as equipes \"esperando o celular\". O botão Sala ●●●● aparece junto do Menu e reabre a janela."],
+    ["Fase 12 · Entrar pelo QR e pelo código", "Celular 1: câmera no QR code. Celular 2: abra .../duelo-de-saberes/celular/ e digite o código. Cada um escolhe a equipe e fica com a cor e o avatar dela; na TV a equipe vira \"conectada\" e o botão mostra 2/2."],
+    ["Fase 12 · Um celular por equipe", "Num terceiro celular, a equipe já escolhida aparece como \"já tem celular\" e não dá para tocar. Na TV, Liberar solta a equipe: o celular dela volta à escolha de equipe."],
+    ["Fase 12 · Na vez da equipe", "Abra uma carta na TV: o celular da equipe vibra (no iPhone a tela pisca), mostra a pergunta com as MESMAS letras da TV e o cronômetro. Toque numa letra → Confirmar: a TV julga na hora. As outras equipes veem \"Aguarde a sua vez\"."],
+    ["Fase 12 · Resposta em segredo", "Depois de responder, o celular mostra \"Olhem para a TV!\" e só então Acertou/Errou, sem dizer qual era a certa."],
+    ["Fase 12 · Passar, Tesoura e passe", "Passar e Usar a Tesoura (com confirmação) funcionam no celular da equipe; na armadilha aparece \"Passar bloqueado\". No passe, só o celular da equipe sorteada mostra Aceitar/Recusar; aceito, aparecem só as letras e 10 s."],
+    ["Fase 12 · Às cegas no celular", "Depuração → Às cegas na equipe da vez: no celular as alternativas somem junto com a TV, ficando só as letras."],
+    ["Fase 12 · Professor no comando", "Durante a pergunta, Pausar na TV mostra \"Jogo pausado\" no celular; responder pelo notebook também vale (vale o que chegar primeiro). Desfazer volta a pergunta para o celular."],
+    ["Fase 12 · Queda de conexão", "Ligue o modo avião num celular: a TV marca \"celular desconectado\" e, na vez da equipe, avisa para responder pelo notebook. Desligue o modo avião: o celular volta sozinho para a mesma equipe. Desligue o Wi-Fi do notebook: a TV avisa e a partida continua pelo notebook."],
+    ["Fase 12 · Tela acesa", "Com o celular parado na mesa por mais de 1 minuto durante a partida, a tela não apaga (Chrome do Android; no iPhone depende da versão do iOS)."],
+    ["Fase 12 · Sala apagada", "Menu → Encerrar partida (ou 90 s depois do pódio final): os celulares mostram \"A partida terminou\". No console do Firebase → Realtime Database → Dados, a sala some."],
+    ["Fase 12 · Celular de teste", "Com a Depuração ligada, a janela da sala tem \"Celular de teste\" em cada equipe livre: abre uma aba que faz o papel do celular daquela equipe (para ensaiar sozinho no PC)."]
   ];
   var CH = "duelo-motor-testes-v1", marcados = {};
   try { marcados = JSON.parse(localStorage.getItem(CH) || "{}"); } catch (e) {}

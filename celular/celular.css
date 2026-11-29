@@ -1,0 +1,147 @@
+/* Duelo de Saberes · Modo celular (Fase 12) · página das equipes
+   Usa as variáveis e os botões de css/estilo.css (Palco escuro) e os avatares de css/avatares.css. */
+
+html { font-size: 17px; }
+body {
+  min-height: 100dvh; margin: 0;
+  background: radial-gradient(120% 70% at 50% -10%, #3A0D18 0%, var(--fundo) 60%) fixed, var(--fundo);
+  color: var(--tinta); font-family: var(--fonte-texto);
+  -webkit-tap-highlight-color: transparent;
+}
+#cel { min-height: 100dvh; display: flex; flex-direction: column; padding: max(10px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); max-width: 40rem; margin: 0 auto; }
+button { font-family: inherit; }
+.botao { touch-action: manipulation; }
+
+.cel-carregando { margin: auto; color: var(--tinta-suave); font-size: 1.1rem; }
+
+/* ---------- caixas de entrada ---------- */
+.cel-caixa { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 16px 4px; }
+.cel-logo { width: min(17rem, 80%); height: auto; }
+.cel-titulo {
+  font-family: var(--fonte-titulo); font-weight: 400; font-size: 1.6rem; line-height: 1.15;
+  background: var(--titulo); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.cel-sala { font-weight: 700; color: var(--acento); letter-spacing: .04em; }
+.cel-form { display: flex; flex-direction: column; gap: 12px; width: min(20rem, 100%); }
+.cel-rotulo { font-weight: 700; color: var(--tinta-suave); }
+.cel-input {
+  width: 100%; text-align: center; font-family: var(--fonte-titulo); font-size: 2.6rem; letter-spacing: .3em;
+  padding: 10px 0 10px .3em; border-radius: 16px; border: 2px solid var(--borda-forte); background: var(--fundo); color: var(--acento);
+}
+.cel-input:focus { outline: 3px solid var(--acento-claro); outline-offset: 2px; }
+.cel-erro { min-height: 1.4em; color: var(--errado); font-weight: 700; }
+.cel-msg { font-size: 1.05rem; color: var(--tinta); }
+.cel-nota { font-size: .9rem; color: var(--tinta-suave); }
+.cel-aviso { width: 100%; padding: 10px 12px; border-radius: 12px; background: rgba(255, 84, 104, .16); border: 1.5px solid var(--errado); font-weight: 700; text-align: left; }
+.cel-aviso-baixo { position: relative; margin-top: 10px; padding-right: 40px; }
+.cel-x { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--tinta); font-size: 1.4rem; }
+.cel-sair { margin-top: 6px; }
+
+/* escolha da equipe */
+.cel-larga { align-items: stretch; }
+.cel-lista-equipes { display: grid; gap: 10px; }
+.cel-equipe {
+  display: flex; align-items: center; gap: 12px; min-height: 4.4rem; padding: 8px 12px; text-align: left;
+  border-radius: 16px; border: 2px solid var(--cor-equipe); background: var(--painel); color: var(--tinta); cursor: pointer;
+  box-shadow: inset .5rem 0 0 var(--cor-equipe);
+}
+.cel-equipe span { display: flex; flex-direction: column; }
+.cel-equipe b { font-size: 1.15rem; }
+.cel-equipe small { color: var(--tinta-suave); }
+.cel-equipe.ocupada { opacity: .5; }
+.cel-equipe:active:not(:disabled) { transform: scale(.98); }
+
+/* ---------- jogo ---------- */
+.cel-topo {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 16px;
+  background: var(--painel-solido); border: 2px solid var(--cor-equipe); box-shadow: inset 0 -.3rem 0 var(--cor-equipe);
+}
+.cel-topo .av-p { width: 2.8rem; }
+.cel-topo-nome { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.cel-topo-nome b { font-size: 1.1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cel-topo-nome small { color: var(--tinta-suave); font-size: .8rem; }
+.cel-topo-pontos { font-family: var(--fonte-titulo); font-size: 1.5rem; color: var(--acento); }
+
+.cel-corpo { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 12px 0; }
+.cel-espera { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px 6px; }
+.cel-espera h2, .cel-grande { font-family: var(--fonte-titulo); font-weight: 400; font-size: 1.55rem; line-height: 1.2; color: var(--acento); }
+.cel-espera p { color: var(--tinta-suave); font-size: 1.05rem; }
+.cel-olhe svg { width: 5rem; color: var(--prata); animation: cel-pulso 1.4s ease-in-out infinite; }
+.cel-sua-vez h2 { color: var(--acento-claro); }
+.cel-vez { display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 99rem; border: 2px solid var(--cor-equipe); background: var(--painel); color: var(--tinta) !important; }
+
+/* pergunta */
+.cel-pergunta { display: flex; flex-direction: column; gap: 10px; }
+.cel-linha-topo { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.cel-valor { font-weight: 700; color: var(--tinta-suave); }
+.cel-valor b { color: var(--acento); font-size: 1.2rem; }
+.cel-selo { padding: 3px 9px; border-radius: 99rem; background: var(--painel-2); border: 1px solid var(--borda); font-size: .8rem; font-weight: 700; }
+.cel-relogio {
+  margin-left: auto; min-width: 3.2rem; height: 3.2rem; display: grid; place-items: center; border-radius: 50%;
+  border: 3px solid var(--acento); font-family: var(--fonte-titulo); font-size: 1.3rem; color: var(--acento);
+}
+.cel-relogio.alerta { border-color: var(--errado); color: var(--errado); animation: cel-pulso .8s ease-in-out infinite; }
+.cel-enunciado { font-size: 1.15rem; font-weight: 700; line-height: 1.35; padding: 12px; border-radius: 14px; background: var(--painel); border: 1px solid var(--borda); }
+.cel-somem { font-size: .9rem; color: var(--acento-claro); font-weight: 700; text-align: center; }
+.cel-alternativas { display: grid; gap: 8px; }
+.cel-alternativas.ocultas { grid-template-columns: 1fr 1fr; }
+.cel-alt {
+  position: relative; display: flex; align-items: center; gap: 10px; min-height: 3.6rem; padding: 8px 12px; text-align: left;
+  border-radius: 14px; border: 2px solid var(--borda); background: var(--painel-solido); color: var(--tinta); font-size: 1rem; cursor: pointer;
+}
+.cel-alternativas.ocultas .cel-alt { justify-content: center; min-height: 5.5rem; }
+.cel-letra {
+  flex: none; width: 2.3rem; height: 2.3rem; display: grid; place-items: center; border-radius: 10px;
+  background: var(--acento); color: var(--sobre-acento); font-family: var(--fonte-titulo); font-size: 1.15rem;
+}
+.cel-alternativas.ocultas .cel-letra { width: 3.2rem; height: 3.2rem; font-size: 1.7rem; }
+.cel-alt.selecionada { border-color: var(--acento-claro); background: rgba(245, 196, 81, .2); box-shadow: 0 0 0 3px var(--acento) inset; }
+.cel-alt.enviada { border-color: var(--prata); }
+.cel-alt.cortada { opacity: .35; text-decoration: line-through; }
+.cel-corte { position: absolute; right: 10px; font-size: 1.3rem; color: var(--errado); }
+.cel-alt:disabled { cursor: default; }
+
+.cel-confirmar {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 10px; border-radius: 16px;
+  background: var(--painel-2); border: 2px solid var(--acento);
+}
+.cel-confirmar p { grid-column: 1 / -1; font-weight: 700; font-size: 1.1rem; text-align: center; }
+.cel-botoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.cel-botoes .botao { flex: 1 1 8rem; min-height: 3.2rem; }
+.cel-botoes-grandes { flex-direction: column; }
+.botao-tesoura { background: var(--prata); color: #1C070D; border: 0; font-weight: 700; border-radius: 99rem; }
+.cel-enviando { text-align: center; color: var(--tinta-suave); font-weight: 700; }
+.cel-passe { display: flex; flex-direction: column; gap: 14px; text-align: center; }
+
+/* resultado e ranking */
+.cel-veredito { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 18px 10px; border-radius: 18px; border: 2px solid var(--borda); background: var(--painel); }
+.cel-veredito h2 { font-family: var(--fonte-titulo); font-weight: 400; font-size: 1.7rem; }
+.cel-veredito.acerto { border-color: var(--certo); }
+.cel-veredito.acerto h2, .cel-veredito.acerto .cel-delta { color: var(--certo); }
+.cel-veredito.erro { border-color: var(--errado); }
+.cel-veredito.erro h2, .cel-veredito.erro .cel-delta { color: var(--errado); }
+.cel-delta { font-family: var(--fonte-titulo); font-size: 2rem; }
+.cel-ranking { display: flex; flex-direction: column; gap: 12px; text-align: center; }
+.cel-ranking ol { display: grid; gap: 6px; text-align: left; }
+.cel-ranking li { display: flex; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 12px; background: var(--painel); border-left: .4rem solid var(--cor-equipe); }
+.cel-ranking li b { flex: 1; }
+.cel-ranking li.minha { outline: 2px solid var(--acento); }
+.cel-pos { font-family: var(--fonte-titulo); color: var(--acento); width: 2.2rem; }
+
+.cel-rodape { display: flex; justify-content: center; padding-top: 6px; }
+.cel-link { border: 0; background: transparent; color: var(--tinta-suave); text-decoration: underline; font-size: .9rem; min-height: 40px; }
+
+.cel-faixa {
+  position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+  background: var(--errado); color: #FFFFFF; font-weight: 700; text-align: center; z-index: 10;
+}
+
+/* chamada de atenção quando chega a vez (o iPhone não vibra pelo navegador: a tela pisca) */
+body.piscar #cel { animation: cel-piscar .9s ease-out 2; }
+@keyframes cel-piscar { 0% { box-shadow: inset 0 0 0 0 rgba(245, 196, 81, 0); } 30% { box-shadow: inset 0 0 0 .6rem var(--acento); } 100% { box-shadow: inset 0 0 0 0 rgba(245, 196, 81, 0); } }
+@keyframes cel-pulso { 50% { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { body.piscar #cel, .cel-olhe svg, .cel-relogio.alerta { animation: none; } }
+
+.botao:focus-visible, .cel-alt:focus-visible, .cel-equipe:focus-visible, .cel-link:focus-visible { outline: 3px solid var(--acento-claro); outline-offset: 3px; }
+
+.cel-ativar { margin-top: 8px; min-height: 44px; padding: 8px 12px; border-radius: 12px; border: 1.5px dashed var(--acento); background: rgba(245, 196, 81, .1); color: var(--acento-claro); font-weight: 700; font-size: .9rem; }

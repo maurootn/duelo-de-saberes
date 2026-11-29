@@ -13,7 +13,7 @@
    Mude VERSAO só ao acrescentar arquivos à lista (para que já venham guardados na instalação) ou ao mudar
    este próprio arquivo. */
 
-var VERSAO = "2026-11-10-fase9";
+var VERSAO = "2026-11-29-fase12";
 var CACHE = "duelo-" + VERSAO;
 
 var ARQUIVOS = [
@@ -30,6 +30,7 @@ var ARQUIVOS = [
   "css/relatorio.css",
   "css/acessibilidade.css",
   "css/pwa.css",
+  "css/celular-tv.css",
 
   "js/dados.js",
   "js/avatares.js",
@@ -40,6 +41,18 @@ var ARQUIVOS = [
   "js/pwa.js",
   "js/app.js",
   "js/testes-regras.js",
+
+  /* Fase 12 · modo celular */
+  "js/celular-tv.js",
+  "js/celular-nuvem.js",
+  "js/vendor/qrcode.js",
+  "js/vendor/firebase/firebase-app.js",
+  "js/vendor/firebase/firebase-auth.js",
+  "js/vendor/firebase/firebase-database.js",
+  "celular/",
+  "celular/index.html",
+  "celular/celular.js",
+  "celular/celular.css",
 
   "temas/biologia/tema.css",
   "temas/biologia/tema.js",

@@ -46,6 +46,7 @@
     rodadas: 2, nEquipes: 4,
     equipes: D.equipesPadrao.map(function (e, i) { return { nome: e.nome, cor: e.cor, forma: e.forma, avatar: AV.padrao(i), grito: "" }; }),
     tempoExtraLeitura: 0, depuracao: true, temaVisual: "disciplina", turma: "",
+    modoCelular: false,   /* Fase 12: equipes respondem pelo celular */
     chancesTesoura: R.FATIAS_TESOURA.map(function (f) { return f.chance; }),
     chancesPunicao: chancesPadraoPunicao()
   };
@@ -338,6 +339,7 @@
     if (ui.giro && ui.giro.sobre) html += sobreGiro();
     app.innerHTML = html;
     desenharPainel();
+    celularDepoisDeDesenhar();
     if (t === "pergunta") iniciarRelogio();
     vozDaTela(t);
     if (ui.giro && !ui.giro.iniciado) iniciarGiro();
@@ -444,7 +446,7 @@
           (window.PWA ? PWA.botaoInicio() : '') +
         '</div>' +
       '</div>' +
-      '<footer class="inicio-rodape">Fase 10 · piloto em sala · Biologia e Química, 1º ano (Calouro) · Prof. Mauro Vinícius, Tanque Novo-BA</footer>' +
+      '<footer class="inicio-rodape">Fase 12 · modo celular · Biologia e Química, 1º ano (Calouro) · Prof. Mauro Vinícius, Tanque Novo-BA</footer>' +
     '</main>';
   }
 
@@ -513,6 +515,16 @@
         blocoTurmas() +
         '<div class="equipes-grade">' + equipesConfig().map(cartaoEquipe).join("") + '</div>' +
         '<p class="nota">Toque no avatar para abrir o criador: personagem, expressão, acessório, cor, traço e grito de guerra. O tempo extra vale em todas as perguntas da equipe, inclusive no passe (não no Contra o relógio), e não aparece no jogo. Ele é salvo junto com a turma.</p>' +
+      '</section>' +
+
+      '<section class="bloco bloco-largo bloco-celular">' +
+        '<h2>Modo celular</h2>' +
+        '<div class="regras-grade">' +
+          '<div><button class="interruptor' + (config.modoCelular ? " ligado" : "") + '" role="switch" aria-checked="' + config.modoCelular + '" data-acao="alternar-celular">' +
+            '<span class="interruptor-trilho"><span></span></span>' + (config.modoCelular ? "Ligado: as equipes respondem pelo celular" : "Desligado: o professor responde pelas equipes") + '</button>' +
+            '<p class="nota">Ao começar, a TV cria uma sala com código de 4 dígitos e um QR code. Um celular por equipe, com o capitão combinado antes. A carta, as roletas e o cronômetro continuam na TV.</p></div>' +
+          '<div><p class="nota">Precisa de internet no notebook e nos celulares (o 4G serve, com consumo mínimo). Se a conexão cair, o jogo avisa e o professor responde pelo notebook, sem perder a partida. A sala é anônima e é apagada no fim.</p></div>' +
+        '</div>' +
       '</section>' +
 
       '<section class="bloco bloco-largo">' +
@@ -1111,6 +1123,7 @@
       '</div>';
     document.body.classList.add("menu-aberto");
     desenharPainelSo();
+    celularPublicar();
     var f = caixaMenu().querySelector("[data-foco-menu]"); if (f) f.focus({ preventScroll: true });
   }
   function fecharMenu() {
@@ -1118,6 +1131,7 @@
     if (c) c.innerHTML = "";
     document.body.classList.remove("menu-aberto");
     var m = ui.menu; ui.menu = null;
+    celularPublicar();
     return m;
   }
   /* Cancelar: tudo volta exatamente de onde parou */
@@ -1250,6 +1264,7 @@
     if (L === 1 || REDUZIR.matches) { abrirCarta(escolha); return; }
     var cartas = app.querySelector(".cartas"), id = ++animId;
     ui.sorteando = true;
+    celularPublicar();
     cartas.classList.add("sorteando");
     var b = app.querySelector('[data-acao="sortear"]'); if (b) b.disabled = true;
     var inicio = Math.floor(Math.random() * L), alvo = livres.indexOf(escolha);
@@ -1288,6 +1303,7 @@
     if (!c || c.usada || ui.revelando !== null) return;
     if (ui.sorteando && arguments.length < 2) return;
     ui.revelando = i;
+    celularPublicar();
     var el = app.querySelector('.carta[data-indice="' + i + '"]');
     var t = temaObj(), animada = !!(t && t.revelar && el && !REDUZIR.matches);
     if (el) {
@@ -1521,6 +1537,7 @@
       j.restante = Math.max(0, j.restante - dt);
       var seg = Math.ceil(j.restante);
       if (seg !== antes && seg > 0 && seg <= 5) som("tique");
+      if (seg !== antes) celularPublicar();
       if (j.somemEm && !j.aberta && j.restante > 0 && horaDeEsconder(j)) {
         motor.esconderAlternativas(); salvar(); desenhar(); return;
       }
@@ -1538,6 +1555,7 @@
     var b = app.querySelector('[data-acao="pausar"]'); if (b) b.textContent = j.pausado ? "Continuar" : "Pausar";
     VOZ.pausar(j.pausado);
     atualizarCronometro();
+    celularPublicar();
   }
 
   /* ---------- roletas (Tesoura, sorteio do passe e punição) ---------- */
@@ -2083,6 +2101,7 @@
              : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="10" r="1.5"/><circle cx="12" cy="7.5" r="1.5"/><circle cx="16" cy="10" r="1.5"/></svg><span>Visual</span>') +
       '</button>' +
       botaoTelaCheia() +
+      (window.CELTV ? CELTV.botaoPainel() : '') +
       (ui.painelAberto ? '<div class="pv-caixa' + (dep ? " pv-larga" : "") + '" id="pv-caixa" role="dialog" aria-label="Painel">' +
         '<p class="pv-titulo">' + (dep ? "Depuração" : "Visual") + '<button class="pv-fechar" data-acao="painel" aria-label="Fechar">×</button></p>' + corpo + '</div>' : '');
   }
@@ -2167,6 +2186,104 @@
     return '<button class="dep-tog' + (on ? " on" : "") + '" aria-pressed="' + !!on + '" data-acao="dep-alternar" data-campo="' + campo + '" data-equipe="' + i + '">' + rotulo + '</button>';
   }
 
+  /* ================= modo celular (Fase 12) =================
+     A TV continua mandando no jogo; js/celular-tv.js cria a sala no Firebase e chama estas duas funções:
+     estadoCelular() diz o que os celulares devem mostrar (nunca a resposta certa) e
+     acaoCelular() executa o toque de uma equipe com as mesmas regras dos botões da TV. */
+  function celularPublicar() { if (window.CELTV && CELTV.ativo) CELTV.publicar(); }
+  function celularDepoisDeDesenhar() {
+    if (!window.CELTV) return;
+    if (tela === "jogo" && motor && config.modoCelular) { CELTV.garantir(); CELTV.publicar(); }
+    else if (CELTV.ativo) CELTV.sair();
+  }
+  /* a equipe só pode tocar quando nada está acontecendo na TV (carta virando, especial, roleta, menu) */
+  function olheParaTV() {
+    var giro = ui.giro && !(ui.giro.tipo === "passe" && ui.giro.parado);   // sorteio do passe parado: a equipe já pode aceitar
+    return !!(giro || ui.especial || ui.sorteando || ui.revelando !== null);
+  }
+
+  function estadoCelular() {
+    if (!motor || tela !== "jogo") return null;
+    var e = E(), j = e.jogada, f = e.fase, olhe = olheParaTV();
+    var est = {
+      fase: f, rodada: e.rodada, rodadas: e.rodadas, vez: e.vez, tema: nomeTema(),
+      equipes: e.equipes.map(function (q) { return { nome: q.nome, cor: corHex(q.cor), forma: q.forma, avatar: q.avatar }; }),
+      pontos: e.pontos.slice(), tesoura: e.tesoura.slice(), semTurno: e.semTurno.slice(),
+      olheTV: olhe, pausado: !!ui.menu || !!(j && j.pausado),
+      responde: null, acoes: [], chave: chaveLeitura() || "",
+      pergunta: null, passe: null, resultado: null,
+      vencedor: e.vencedor === undefined ? null : e.vencedor,
+      morte: e.morte ? e.morte.equipes.slice() : null
+    };
+    if (f === "pergunta" && j) {
+      var q = motor.questao(j.q), lista = j.aberta ? j.ordemOculta : j.ordem;
+      est.responde = equipeResponde();
+      est.pergunta = {
+        enunciado: q.enunciado, etapa: j.etapa, valor: j.etapa === "morte" ? null : motor.valorAcerto(),
+        especial: j.etapa === "principal" ? j.especial : null, cegas: !!j.cegas, relogio: !!j.relogio, aberta: !!j.aberta,
+        /* com as alternativas ocultas (Às cegas depois dos 5 s e passe) vão só as letras; as cortadas pela Tesoura vão marcadas */
+        letras: lista.map(function (orig) { return { t: j.aberta ? "" : q.alternativas[orig], x: j.eliminadas.indexOf(orig) >= 0 }; }),
+        restante: Math.max(0, Math.round(j.restante * 10) / 10), total: j.tempoTotal,
+        somem: j.somemEm && !j.aberta ? segundosParaSumir(j) : null,
+        passarBloqueado: j.etapa === "principal" && motor.passarBloqueado()
+      };
+      if (!olhe && !est.pausado && j.restante > 0) {
+        est.acoes.push("responder");
+        if (j.etapa === "principal" && !motor.passarBloqueado()) est.acoes.push("passar");
+        if (motor.podeUsarTesoura()) est.acoes.push("tesoura");
+      }
+    } else if (f === "passe" && j && j.passe) {
+      var girando = !!(ui.giro && ui.giro.tipo === "passe" && !ui.giro.parado);
+      est.passe = { equipe: j.passe.equipe, sorteando: girando || (j.passe.precisaSorteio && !j.passe.sorteado), valor: j.valor * 1.5 };
+      if (j.passe.equipe !== null && !girando && !ui.menu) { est.responde = j.passe.equipe; est.acoes = ["aceitar", "recusar"]; }
+    } else if ((f === "resultado" || f === "roleta") && j) {
+      var r = j.resultado;
+      if (f === "roleta" || !r) est.resultado = { tipo: "erro", titulo: j.porTempo ? "Tempo esgotado no passe" : "Errou no passe", equipe: j.passe ? j.passe.equipe : null, delta: null, roleta: true, texto: "A roleta de punição gira na TV." };
+      else est.resultado = { tipo: r.tipo, titulo: r.titulo, delta: r.delta || null, equipe: r.equipe === undefined ? null : r.equipe, texto: r.texto || "", passe: !!r.vaiParaPasse };
+    }
+    if (f === "fim-rodada" || f === "fim") est.ranking = motor.ranking().map(function (x) { return { equipe: x.equipe, pontos: x.pontos, posicao: x.posicao }; });
+    return est;
+  }
+
+  /* pos: posição da letra (0 = A); chave: a pergunta que o celular estava vendo (toque atrasado de outra pergunta é recusado) */
+  function acaoCelular(eq, tipo, pos, chave) {
+    if (!motor || tela !== "jogo") return "Não há partida em andamento.";
+    if (ui.menu) return "O jogo está pausado.";
+    if (olheParaTV()) return "Esperem a TV terminar a animação.";
+    var e = E(), j = e.jogada;
+    eq = Number(eq);
+    if (chave !== undefined && chave !== null && chave !== (chaveLeitura() || "")) return "A pergunta já mudou.";
+    if (tipo === "aceitar" || tipo === "recusar") {
+      if (e.fase !== "passe" || !j || !j.passe || j.passe.equipe !== eq) return "Não é a vez de vocês.";
+      ui.giro = null;
+      if (tipo === "aceitar") { ui.revelacaoVista = false; motor.aceitarPasse(); }
+      else motor.recusarPasse();
+      depois();
+      return "ok";
+    }
+    if (e.fase !== "pergunta" || !j || equipeResponde() !== eq) return "Não é a vez de vocês.";
+    if (j.pausado) return "O jogo está pausado.";
+    if (j.restante <= 0) return "O tempo acabou.";
+    if (tipo === "responder") {
+      var lista = j.aberta ? j.ordemOculta : j.ordem, orig = lista[Number(pos)];
+      if (orig === undefined || motor.responder(orig) === null) return "Essa letra não vale.";
+      somDaResposta(); depois();
+      return "ok";
+    }
+    if (tipo === "passar") {
+      if (j.etapa !== "principal" || !motor.passar()) return "Aqui não dá para passar.";
+      depois();
+      return "ok";
+    }
+    if (tipo === "tesoura") {
+      if (!motor.podeUsarTesoura()) return "A Tesoura não está disponível.";
+      usarTesoura();
+      return "ok";
+    }
+    return "Comando desconhecido.";
+  }
+  window.DUELO_TV = { estado: estadoCelular, acao: acaoCelular, depuracao: function () { return !!config.depuracao; }, painel: function () { desenharPainelSo(); } };
+
   /* ================= eventos ================= */
   function depois() { salvar(); desenhar(); }
 
@@ -2215,6 +2332,7 @@
       case "rel-cancelar": ui.relApagar = false; desenhar(); break;
       case "escolher-num": config[b.dataset.campo] = Number(v); salvar(); desenhar(); break;
       case "alternar-dep": config.depuracao = !config.depuracao; salvar(); desenhar(); break;
+      case "alternar-celular": config.modoCelular = !config.modoCelular; salvar(); desenhar(); break;
       case "chances-padrao":
         config.chancesTesoura = R.FATIAS_TESOURA.map(function (f) { return f.chance; });
         config.chancesPunicao = chancesPadraoPunicao(); salvar(); desenhar();

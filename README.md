@@ -22,6 +22,10 @@ Feito em HTML, CSS e JavaScript, sem etapa de compilação, e publicado pelo Git
 | `testes.html` | Testes automáticos das regras e lista de conferência na tela |
 | `avatares.html` | Galeria de avatares |
 | `motor/` | Só redirecionamentos: o endereço antigo `/motor/` leva para a raiz |
+| `celular/` | Página que as equipes abrem no celular no modo celular (Fase 12) |
+| `js/celular-tv.js`, `js/celular-nuvem.js`, `css/celular-tv.css` | Modo celular: sala no Firebase, QR code e espelhamento do jogo |
+| `js/vendor/` | Bibliotecas de terceiros (Firebase e QR code); licenças em `js/vendor/LICENCAS.md` |
+| `firebase/database.rules.json` | Regras de segurança do Realtime Database (colar no console do Firebase) |
 
 ## Endereço antigo `/motor/` (Fase 9)
 
@@ -52,3 +56,24 @@ Só arquivos novos, sem mexer no código do jogo:
 ## Teclas
 
 F tela cheia · V painel Visual · M som · L ler de novo · A–D ou 1–4 respondem · P passa · T Tesoura · espaço pausa · Ctrl+Z desfaz · setas andam pelas cartas.
+
+## Modo celular (Fase 12)
+
+Cada equipe responde pelo celular do capitão; a TV continua mandando no jogo.
+
+- **Ligar:** Nova partida → **Modo celular** → Começar. A TV cria uma sala com código de 4 dígitos e mostra o QR code.
+  O botão **Sala ●●●●**, junto do Menu, reabre a janela com o código, as equipes conectadas e o botão **Liberar**.
+- **Entrar:** o capitão aponta a câmera para o QR code ou abre `https://maurootn.github.io/duelo-de-saberes/celular/` e digita o código. Escolhe a equipe e fica com a cor e o avatar dela.
+- **O que fica no celular:** a pergunta com as mesmas letras da TV (toque + confirmar), Passar, Tesoura e Aceitar/Recusar o passe, só no celular da equipe certa.
+  As outras equipes veem "Aguarde a sua vez". O celular nunca recebe a resposta certa.
+- **O que fica na TV:** a escolha da carta, o cronômetro, as roletas e o julgamento. O professor pode pausar, desfazer e responder pela equipe no notebook a qualquer momento (vale o que chegar primeiro).
+- **Conexão:** se um celular cair, a TV avisa e o professor responde por aquela equipe; o celular volta sozinho para a mesma equipe. Se a TV ficar sem internet, a partida continua pelo notebook.
+- **Privacidade:** login anônimo, nenhum nome de aluno. A sala é apagada no fim da partida (90 s depois do pódio final, ou na hora ao encerrar ou sair). Salas esquecidas são apagadas quando o mesmo aparelho cria a próxima, e qualquer sala com mais de 12 h pode ser substituída.
+- **Ensaiar sozinho:** com a Depuração ligada, a janela da sala tem **Celular de teste** em cada equipe livre (abre uma aba que faz o papel do celular).
+
+### Firebase
+
+- Projeto `duelo-de-saberes`, plano gratuito Spark, Realtime Database em us-central1, login **Anônimo** ativado.
+- A configuração do app fica em `js/celular-nuvem.js`. A chave `apiKey` não é segredo: quem protege o banco são as regras.
+- **Regras:** copie o conteúdo de `firebase/database.rules.json` em Realtime Database → Regras → Publicar.
+  Elas só deixam a TV dona da sala escrever o estado do jogo e cada celular escrever só a própria equipe e os próprios toques.

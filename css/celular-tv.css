@@ -1,0 +1,86 @@
+/* Duelo de Saberes · Modo celular (Fase 12) · elementos da TV
+   Botão da sala no rodapé, aviso de conexão e janela com o código, o QR code e as equipes conectadas.
+   Fica fora do #app, por cima de qualquer tela da partida. */
+
+#celular-tv { font-family: var(--fonte-texto); font-size: 14px; }
+
+/* ---------- botão da sala (fica junto dos botões Menu, Visual e Tela cheia) ---------- */
+.pv-botao.pv-celular svg { fill: none; }
+.pv-celular b { padding: 3px 8px; border-radius: 99rem; background: var(--acento); color: var(--sobre-acento); font-size: 13px; line-height: 1; }
+.pv-celular.parcial b { background: var(--prata); color: #1C070D; }
+.pv-celular.sem-rede { border-color: var(--errado); }
+.pv-celular.sem-rede b { background: var(--errado); color: #FFFFFF; }
+.pv-celular.esperando { opacity: .85; }
+.cel-botao:focus-visible, .cel-mini:focus-visible { outline: 3px solid var(--acento-claro); outline-offset: 3px; }
+
+/* ---------- aviso de conexão ---------- */
+.cel-alerta {
+  position: fixed; left: 50%; top: 5.2rem; transform: translateX(-50%); z-index: 56;
+  width: min(44rem, calc(100vw - 2rem)); padding: 10px 16px; border-radius: 12px;
+  background: var(--errado); color: #FFFFFF; font-weight: 700; font-size: 16px; text-align: center;
+  box-shadow: var(--sombra);
+}
+.cel-alerta[hidden] { display: none; }
+
+/* ---------- janela da sala ---------- */
+.cel-fundo {
+  position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 1rem;
+  background: rgba(8, 2, 5, .78); backdrop-filter: blur(3px);
+}
+.cel-janela {
+  width: min(62rem, 100%); max-height: calc(100dvh - 2rem); overflow: auto;
+  padding: clamp(14px, 2.4vw, 28px); border-radius: 22px;
+  border: 2px solid var(--borda-forte); background: var(--painel-solido); color: var(--tinta);
+  box-shadow: var(--sombra), var(--brilho);
+}
+.cel-titulo {
+  font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(24px, 3vw, 40px); text-align: center; margin-bottom: 14px;
+  background: var(--titulo); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.cel-entrada { display: grid; grid-template-columns: auto 1fr; gap: clamp(14px, 3vw, 36px); align-items: center; }
+.cel-qr-casa { background: #FFFFFF; padding: 10px; border-radius: 16px; line-height: 0; }
+.cel-qr { width: clamp(180px, 30vh, 340px); height: auto; display: block; }
+.cel-passo { font-size: clamp(15px, 1.5vw, 20px); color: var(--tinta-suave); margin-bottom: 10px; }
+.cel-codigo { display: flex; gap: 10px; margin: 6px 0 10px; }
+.cel-codigo span {
+  display: grid; place-items: center; width: clamp(52px, 8vw, 96px); height: clamp(66px, 10vw, 120px);
+  border-radius: 14px; border: 2px solid var(--borda-forte); background: var(--fundo);
+  font-family: var(--fonte-titulo); font-size: clamp(36px, 6vw, 76px); color: var(--acento);
+}
+.cel-url { font-size: clamp(14px, 1.4vw, 19px); font-weight: 700; word-break: break-all; }
+
+.cel-equipes { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 8px; margin: 18px 0 10px; }
+.cel-eq {
+  display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "cor nome botao" "cor sit botao";
+  align-items: center; column-gap: 10px; padding: 8px 10px; border-radius: 12px;
+  border: 2px solid var(--borda); background: var(--painel);
+}
+.cel-eq-cor { grid-area: cor; width: 22px; height: 22px; border-radius: 50%; background: var(--cor-equipe); border: 2px solid var(--ficha-traco); }
+.cel-eq b { grid-area: nome; font-size: 16px; }
+.cel-eq-sit { grid-area: sit; font-size: 13px; color: var(--tinta-suave); }
+.cel-eq .cel-mini { grid-area: botao; }
+.cel-eq.conectada { border-color: var(--certo); }
+.cel-eq.conectada .cel-eq-sit { color: var(--certo); font-weight: 700; }
+.cel-eq.caiu { border-color: var(--errado); }
+.cel-eq.caiu .cel-eq-sit { color: var(--errado); font-weight: 700; }
+.cel-mini {
+  min-height: 34px; padding: 4px 10px; border-radius: 99rem; border: 1.5px solid var(--borda-forte);
+  background: transparent; color: var(--tinta); font: 700 13px var(--fonte-texto); cursor: pointer;
+}
+.cel-nota { font-size: 13px; color: var(--tinta-suave); margin: 4px 0 14px; }
+.cel-acoes { display: flex; justify-content: center; }
+.cel-botao {
+  min-height: 52px; padding: 10px 28px; border-radius: 99rem; border: 0; cursor: pointer;
+  background: linear-gradient(180deg, var(--acento-claro), var(--acento) 55%, var(--acento-escuro));
+  color: var(--sobre-acento); font: 700 18px var(--fonte-texto);
+}
+
+@media (max-width: 640px) {
+  .cel-entrada { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .cel-codigo { justify-content: center; }
+}
+
+/* alto contraste */
+body[data-contraste="alto"] .cel-janela, body[data-contraste="alto"] .cel-eq { background: #000000; border-color: #FFFF00; color: #FFFFFF; }
+body[data-contraste="alto"] .cel-titulo { background: none; color: #FFFF00; }
+body[data-contraste="alto"] .cel-codigo span { color: #FFFF00; border-color: #FFFF00; background: #000000; }
