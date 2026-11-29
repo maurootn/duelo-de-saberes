@@ -428,3 +428,37 @@ body[data-modo="claro"] .campea { text-shadow: none; }
 /* ---------- disciplinas ainda sem banco: "em breve" ---------- */
 .chip-breve { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.05; opacity: .5; cursor: not-allowed; border-style: dashed; }
 .chip-breve small { font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--acento); }
+
+/* ---------- menu da partida (29/11/2026) ---------- */
+.pv-menu { border-color: var(--acento); }
+.pv-menu svg { fill: none; }
+#menu-partida .menu-fundo {
+  position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 1rem;
+  background: rgba(8, 2, 5, .72); backdrop-filter: blur(3px);
+  animation: menu-entra .18s ease-out;
+}
+.menu-caixa {
+  width: min(30rem, 100%); max-height: calc(100vh - 2rem); overflow: auto;
+  display: grid; gap: .7rem; padding: clamp(1rem, 3vmin, 1.6rem);
+  background: var(--painel-solido); color: var(--tinta);
+  border: .14rem solid var(--acento); border-radius: 1.1rem;
+  box-shadow: 0 1rem 2.4rem rgba(0, 0, 0, .65), 0 0 0 .3rem rgba(245, 196, 81, .18);
+  font-family: var(--fonte-texto);
+}
+.menu-pausa { display: flex; align-items: center; gap: .4rem; justify-self: center; font-weight: 700; font-size: .85rem;
+  padding: .25rem .75rem; border-radius: 99rem; background: var(--acento); color: var(--sobre-acento); text-transform: uppercase; letter-spacing: .05em; }
+.menu-pausa svg { width: 1.1rem; height: 1.1rem; }
+.menu-titulo { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(1.4rem, 4vmin, 2rem); text-align: center; line-height: 1.1; }
+.menu-texto { text-align: center; color: var(--tinta-suave); font-size: .95rem; }
+.menu-opcoes { display: grid; gap: .6rem; margin-top: .2rem; }
+.menu-opcoes .botao { display: grid; gap: .2rem; text-align: left; padding: .75rem 1rem; }
+.menu-opcoes .botao b { font-size: 1.05rem; }
+.menu-opcoes .botao small { font-weight: 400; font-size: .85rem; opacity: .85; line-height: 1.25; }
+.menu-opcoes .menu-encerrar { border-color: #E2574C; }
+.menu-opcoes .menu-encerrar b { color: #FF8A7F; }
+body[data-modo="claro"] .menu-opcoes .menu-encerrar b { color: #B3261E; }
+body.menu-aberto { overflow: hidden; }
+@keyframes menu-entra { from { opacity: 0; } to { opacity: 1; } }
+body[data-movimento="reduzido"] #menu-partida .menu-fundo { animation: none; }
+body[data-contraste="alto"] .menu-caixa { background: #000000; color: #FFFFFF; border-color: #FFE600; }
+body[data-contraste="alto"] .menu-opcoes .menu-encerrar b { color: #FFE600; }

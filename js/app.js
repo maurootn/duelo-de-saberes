@@ -7,7 +7,10 @@
    palavra a palavra e tempo extra por equipe (salvo na turma). Estilos em css/acessibilidade.css.
    Fase 10: piloto em sala. Disciplina e nível só aparecem com banco completo (os demais ficam "em breve");
    cada jogada fica registrada no aparelho e a tela Relatório mostra a taxa de acerto por valor, com botão
-   para copiar os dados para a recalibração. Estilos em css/relatorio.css. */
+   para copiar os dados para a recalibração. Estilos em css/relatorio.css.
+   Menu da partida (29/11/2026): botão "Menu" no canto durante toda a partida; pausa o jogo e oferece
+   Salvar e voltar ao menu, Encerrar partida (sem resultados nem pódio) e Cancelar. As jogadas feitas
+   continuam no relatório de acertos. */
 
 (function () {
   "use strict";
@@ -64,7 +67,8 @@
     criador: null,        // índice da equipe aberta no criador de avatar
     criadorAba: "personagem", criadorEstado: "parado",
     turmaMsg: "",
-    relDisc: "todas", relTurma: "todas", relNormais: false, relMsg: "", relApagar: false
+    relDisc: "todas", relTurma: "todas", relNormais: false, relMsg: "", relApagar: false,
+    menu: null            // menu da partida aberto: o jogo fica pausado
   };
   var relogio = null, timerEspecial = null, animId = 0;
 
@@ -104,7 +108,8 @@
   function gravarTurmas(lista) { try { localStorage.setItem(CHAVE_TURMAS, JSON.stringify(lista)); return true; } catch (e) { return false; } }
   function salvar() {
     try {
-      var p = motor && E().fase !== "fim" ? E() : null;
+      /* fora do jogo, a partida guardada (salvo) continua guardada até começar outra ou ser encerrada */
+      var p = motor ? (E().fase !== "fim" ? E() : null) : salvo;
       if (motor) recentes = E().usadas.slice(-300);
       localStorage.setItem(CHAVE, JSON.stringify({ visual: visual, config: config, recentes: recentes, partida: p, disciplinaPartida: p ? (disciplinaSalva || config.disciplina) : null }));
     } catch (e) {}
@@ -362,6 +367,7 @@
   }
   function vozDaTela(t) {
     if (t !== "pergunta") { VOZ.parar(); return; }
+    if (ui.menu) return;   // com o menu aberto, a leitura espera o Cancelar
     var ch = chaveLeitura();
     if (!VOZ.leuEsta(ch)) lerPergunta(ch);
   }
@@ -1072,6 +1078,88 @@
     clearTimeout(timerEspecial);
   }
 
+  /* ---------- menu da partida ----------
+     Abre por cima de qualquer tela da partida (tabuleiro, pergunta, passe, roletas, fim de rodada, morte súbita).
+     Enquanto está aberto: o cronômetro para, a voz pausa, o especial na tela não fecha sozinho e o teclado
+     só anda pelos três botões. Uma roleta que já estava girando termina o giro por baixo e espera o toque. */
+  var ICONE_MENU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  function menuDisponivel() { return tela === "jogo" && !!motor && E().fase !== "fim"; }
+  function caixaMenu() {
+    var c = document.getElementById("menu-partida");
+    if (!c) { c = document.createElement("div"); c.id = "menu-partida"; document.body.appendChild(c); }
+    return c;
+  }
+  function abrirMenu() {
+    if (!menuDisponivel() || ui.menu) return;
+    if (ui.painelAberto) ui.painelAberto = false;
+    ui.menu = { foco: document.activeElement };
+    clearTimeout(timerEspecial);
+    VOZ.pausar(true);
+    var e = E();
+    caixaMenu().innerHTML =
+      '<div class="menu-fundo">' +
+        '<div class="menu-caixa" role="alertdialog" aria-modal="true" aria-labelledby="menu-titulo" aria-describedby="menu-texto">' +
+          '<p class="menu-pausa">' + ICONE.relogio + 'Jogo pausado</p>' +
+          '<h2 id="menu-titulo" class="menu-titulo">Menu da partida</h2>' +
+          '<p id="menu-texto" class="menu-texto">Rodada ' + e.rodada + ' de ' + e.rodadas + '. As jogadas já feitas continuam no relatório de acertos.</p>' +
+          '<div class="menu-opcoes">' +
+            '<button class="botao botao-principal" data-acao="menu-salvar"><b>Salvar e voltar ao menu</b><small>A partida fica guardada: na tela inicial, toque em Continuar partida.</small></button>' +
+            '<button class="botao botao-contorno menu-encerrar" data-acao="menu-encerrar"><b>Encerrar partida</b><small>Descarta a partida e volta ao menu, sem resultados nem pódio.</small></button>' +
+            '<button class="botao botao-contorno" data-acao="menu-cancelar" data-foco-menu><b>Cancelar</b><small>Volta ao jogo de onde parou.</small></button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.classList.add("menu-aberto");
+    desenharPainelSo();
+    var f = caixaMenu().querySelector("[data-foco-menu]"); if (f) f.focus({ preventScroll: true });
+  }
+  function fecharMenu() {
+    var c = document.getElementById("menu-partida");
+    if (c) c.innerHTML = "";
+    document.body.classList.remove("menu-aberto");
+    var m = ui.menu; ui.menu = null;
+    return m;
+  }
+  /* Cancelar: tudo volta exatamente de onde parou */
+  function cancelarMenu() {
+    var m = fecharMenu();
+    if (!m || !motor) return;
+    VOZ.pausar(false);
+    if (ui.especial) timerEspecial = setTimeout(fecharEspecial, espera(1500));
+    if (telaAtual() === "pergunta" && !ui.especial) {
+      var ch = chaveLeitura();
+      if (!VOZ.leuEsta(ch)) lerPergunta(ch);
+    }
+    desenharPainelSo();
+    var volta = m.foco && m.foco.isConnected ? m.foco : (app.querySelector("[data-foco]") || painel.querySelector('[data-acao="menu-jogo"]'));
+    if (volta && volta.focus) volta.focus({ preventScroll: true });
+  }
+  /* Salvar e voltar: a partida fica guardada com o cronômetro pausado; o menu oferece "Continuar partida" */
+  function salvarEVoltar() {
+    fecharMenu();
+    VOZ.parar();
+    var e = E();
+    if (e.jogada) e.jogada.pausado = true;
+    salvar();                                  // grava a partida e o relatório
+    salvo = JSON.parse(JSON.stringify(e));
+    motor = null; limparUi(); tela = "inicio";
+    salvar();
+    desenhar();
+  }
+  /* Encerrar: descarta a partida, sem passar pelos resultados nem pelo pódio; o relatório fica */
+  function encerrarPartida() {
+    fecharMenu();
+    VOZ.parar();
+    /* resposta já dada e sem passe pela frente: a jogada está decidida e entra no relatório
+       (a que ainda iria ao passe, ou está no passe ou na roleta, fica de fora: está incompleta) */
+    var e = E();
+    if (e.fase === "resultado" && e.jogada && !e.jogada.resultado.vaiParaPasse && e.jogada.etapa !== "morte") motor.concluirJogada();
+    salvar();                                  // garante as últimas jogadas no relatório
+    motor = null; salvo = null; limparUi(); tela = "inicio";
+    salvar();                                  // apaga a partida guardada
+    desenhar();
+  }
+
   /* ---------- barra de jogo ---------- */
   function botaoDesfazer() {
     return '<button class="botao botao-contorno botao-pequeno" data-acao="desfazer"' + (motor.podeDesfazer() ? "" : " disabled") + ' title="Desfazer a última decisão (Ctrl+Z)">Desfazer</button>';
@@ -1219,7 +1307,7 @@
   }
   function fecharEspecial() {
     clearTimeout(timerEspecial);
-    if (!ui.especial) return;
+    if (!ui.especial || ui.menu) return;   // com o menu aberto, o especial espera o Cancelar
     var i = ui.especial.carta;
     ui.especial = null;
     concluirAbertura(i);
@@ -1428,7 +1516,7 @@
       ultimo = agora;
       if (!motor || E().fase !== "pergunta") return pararRelogio();
       var j = E().jogada;
-      if (j.pausado || ui.giro || ui.especial) return;
+      if (j.pausado || ui.giro || ui.especial || ui.menu) return;
       var antes = Math.ceil(j.restante);
       j.restante = Math.max(0, j.restante - dt);
       var seg = Math.ceil(j.restante);
@@ -1989,6 +2077,7 @@
       '</div></fieldset>';
     if (dep) corpo += painelDepuracao();
     painel.innerHTML =
+      (menuDisponivel() ? '<button class="pv-botao pv-menu" data-acao="menu-jogo" aria-haspopup="dialog" aria-expanded="' + !!ui.menu + '" title="Menu da partida (pausa o jogo)">' + ICONE_MENU + '<span>Menu</span></button>' : '') +
       '<button class="pv-botao' + (dep ? " pv-dep" : "") + '" data-acao="painel" aria-expanded="' + ui.painelAberto + '" aria-controls="pv-caixa">' +
         (dep ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M12 3v3M7.5 8.5A6 6 0 0 1 16.5 8.5L18 11v5a6 6 0 0 1-12 0v-5ZM3 12h3M18 12h3M3.5 18H6M18 18h2.5M12 11v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Depuração</span>'
              : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="10" r="1.5"/><circle cx="12" cy="7.5" r="1.5"/><circle cx="16" cy="10" r="1.5"/></svg><span>Visual</span>') +
@@ -2098,6 +2187,10 @@
       case "ir-inicio": tela = "inicio"; desenhar(); break;
       case "ir-config": tela = "config"; motor = null; limparUi(); salvar(); desenhar(); break;
       case "sair": tela = "inicio"; motor = null; limparUi(); salvar(); desenhar(); break;
+      case "menu-jogo": abrirMenu(); break;
+      case "menu-salvar": salvarEVoltar(); break;
+      case "menu-encerrar": encerrarPartida(); break;
+      case "menu-cancelar": cancelarMenu(); break;
       case "continuar-salva":
         motor = R.retomar(salvo, bancoDe(disciplinaSalva || config.disciplina, disciplinaSalva === "arena" ? "arena" : "sala")); salvo = null; tela = "jogo"; limparUi();
         if (!E().inicio) E().inicio = new Date().toISOString();
@@ -2283,6 +2376,18 @@
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape" && tela === "config" && ui.criador !== null) { ev.preventDefault(); fecharCriador(); return; }
     if (window.PWA && PWA.janelaAberta()) return;
+    /* menu da partida aberto: Esc cancela, Tab circula pelos três botões, o resto do teclado fica parado */
+    if (ui.menu) {
+      if (ev.key === "Escape") { ev.preventDefault(); cancelarMenu(); return; }
+      if (ev.key === "Tab") {
+        var bs = Array.prototype.slice.call(caixaMenu().querySelectorAll("button")), at = bs.indexOf(document.activeElement);
+        ev.preventDefault();
+        (at < 0 ? bs[0] : bs[(at + (ev.shiftKey ? bs.length - 1 : 1)) % bs.length]).focus();
+        return;
+      }
+      if (ev.key !== "Enter" && ev.key !== " ") ev.preventDefault();
+      return;
+    }
     if (ev.target.matches("input, textarea, select")) return;
     if (ev.key === "Escape" && ui.painelAberto) { abrirPainel(false); return; }
     /* F liga e desliga a tela cheia, em qualquer tela */
