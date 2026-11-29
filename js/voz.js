@@ -57,7 +57,7 @@ window.VOZ = (function () {
       .replace(/([A-Za-z\)])([₀-₉]+)/g, function (_, a, n) { return a + " " + n.replace(/[₀-₉]/g, function (c) { return SUB[c]; }) + " "; })
       .replace(/[₀-₉]/g, function (c) { return SUB[c]; })
       .replace(/\b([fghLh])\(([a-zA-Z])\)/g, "$1 de $2")
-      .replace(/√/g, " raiz quadrada de ").replace(/π/g, " pi ").replace(/°/g, " graus ")
+      .replace(/\b1\s*:\s*(\d)/g, "1 para $1").replace(/√/g, " raiz quadrada de ").replace(/π/g, " pi ").replace(/°/g, " graus ")
       .replace(/(\d)\s*[×·]\s*(\d)/g, "$1 vezes $2").replace(/\bm\/s ao quadrado\b/g, "metros por segundo ao quadrado").replace(/\bm\/s\b/g, "metros por segundo").replace(/\bkm\/h\b/g, "quilômetros por hora").replace(/\bkg\/m ao cubo\b/g, "quilogramas por metro cúbico").replace(/÷/g, " dividido por ")
       .replace(/≤/g, " menor ou igual a ").replace(/≥/g, " maior ou igual a ").replace(/≠/g, " diferente de ").replace(/≈/g, " aproximadamente ")
       .replace(/−/g, " menos ")

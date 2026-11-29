@@ -1,0 +1,276 @@
+/* Duelo de Saberes 2.0 · Tema de Geografia (Fase 5)
+   Universo: cartografia, curvas de nível e bússola. Cores: verde-terra e azul-oceano.
+   Duas versões: escuro (carta náutica noturna) e sala clara (papel de atlas).
+   Só muda o que o plano manda mudar por tema: fundo, verso das cartas, revelação do valor, tela do passe e fonte dos títulos.
+   Tabuleiro, placar, cronômetro e especiais ficam no mesmo lugar. */
+
+/* ---------- fontes dos títulos (Google Fonts, licença OFL, embutidas) ---------- */
+@font-face { font-family: "Alfa Slab One"; src: url("../../fontes/alfa-slab-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Cinzel Titulo"; src: url("../../fontes/cinzel-latin-800-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* ---------- variáveis: carta náutica noturna ---------- */
+body[data-tema="geografia"] {
+  --fonte-titulo: "Alfa Slab One", "Bungee", "Arial Black", serif;
+  --fundo: #06283A; --fundo-2: #0A3A52;
+  --painel-solido: #0A3247;
+  --tinta: #EEF7F2; --tinta-suave: #A6C7BC;
+  --borda: rgba(124, 195, 90, .45); --borda-forte: #7CC35A;
+  --acento-claro: #D2F0B8; --acento: #7CC35A; --acento-escuro: #3D7A27; --sobre-acento: #0B2410;
+  --quente: #E8B04B;
+  --verso-1: #1A6E9C; --verso-2: #0B3E5C;
+  --luz: 150, 220, 230; --forca-luz: .14;
+  --logo-a1: #E6F6FF; --logo-a2: #6CC0E8; --logo-a3: #1A6E9C; --logo-b1: #CDEFAE; --logo-b2: #4E9A33; --logo-traco: #06283A;
+  --brilho: 0 0 1.2rem rgba(124, 195, 90, .35);
+  --titulo: linear-gradient(180deg, #F1FBE8 10%, #B9E59A 50%, #5FA83F 100%);
+  /* próprias do tema */
+  --gg-grade: rgba(180, 225, 240, .1); --gg-curva: #8FD07A; --gg-curva-forca: .3; --gg-ocre: #E8B04B; --gg-rio: #5DC3EE;
+  --gg-traco: #CFE8F0; --gg-borda: rgba(0, 10, 20, .6);
+  --gg-papel: #F4EED8;
+}
+body[data-tema="geografia"][data-fonte="b"] { --fonte-titulo: "Cinzel Titulo", "Bungee", "Arial Black", serif; }
+
+/* ---------- variáveis: papel de atlas (sala clara) ---------- */
+body[data-tema="geografia"][data-modo="claro"] {
+  --fundo: #F3EEDC; --fundo-2: #E6DFC6;
+  --painel: #FFFDF6; --painel-2: #F8F4E6; --painel-solido: #FFFDF6;
+  --tinta: #1C2A22; --tinta-suave: #4E5E52;
+  --borda: rgba(46, 120, 50, .4); --borda-forte: #2E7832;
+  --acento: #3E9A3A; --acento-escuro: #22601F; --sobre-acento: #FFFFFF; --acento-claro: #A9DB8F;
+  --quente: #B9781A;
+  --prata: #1C2A22; --prata-escura: #4E5E52;
+  --ficha-traco: #1C2A22;
+  --luz: 255, 255, 255; --forca-luz: .6;
+  --brilho: 0 0 0 rgba(0, 0, 0, 0);
+  --sombra: 0 .4rem 1rem rgba(28, 42, 34, .16);
+  --titulo: linear-gradient(180deg, #3E9A3A, #1D5A1C);
+  --logo-traco: #FFFFFF;
+  --gg-grade: rgba(30, 110, 160, .18); --gg-curva: #7A6430; --gg-curva-forca: .32; --gg-ocre: #B9781A; --gg-rio: #2B7FB8;
+  --gg-traco: #2B5F7F; --gg-borda: rgba(120, 100, 60, .22);
+}
+
+/* ---------- fundo: carta topográfica ---------- */
+body[data-tema="geografia"] .tabuleiro, body[data-tema="geografia"] .pergunta { background: var(--fundo); }
+.gg-carta { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--fundo); color: var(--gg-traco); }
+.gg-relevo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gg-grade { stroke: var(--gg-grade); stroke-width: 1.4; stroke-dasharray: 6 8; fill: none; }
+.gg-curva { fill: none; stroke: var(--gg-curva); stroke-width: 1.4; opacity: var(--gg-curva-forca); }
+.gg-curva.gg-mestra { stroke-width: 2.6; }
+.gg-nivel-3, .gg-nivel-4, .gg-nivel-5 { stroke: var(--gg-ocre); }
+.gg-cota { font: 700 14px "Atkinson Hyperlegible", sans-serif; fill: var(--gg-curva); opacity: calc(var(--gg-curva-forca) * 1.6); }
+.gg-pico { fill: var(--gg-ocre); opacity: .5; }
+.gg-rio { fill: none; stroke: var(--gg-rio); stroke-width: 4; stroke-linecap: round; opacity: .35; }
+.gg-rota { fill: none; stroke: var(--quente); stroke-width: 3; stroke-dasharray: 12 10; opacity: .4; animation: gg-rota 6s linear infinite; }
+@keyframes gg-rota { to { stroke-dashoffset: -88; } }
+.gg-local { fill: var(--quente); opacity: .55; }
+.gg-coord { position: absolute; font: 700 .7rem "Atkinson Hyperlegible", sans-serif; letter-spacing: .05em; color: var(--gg-traco); opacity: .45; }
+.gg-coord-x { bottom: .4rem; transform: translateX(-50%); }
+.gg-coord-y { left: .5rem; transform: translateY(-50%); }
+.gg-rosa-fundo { position: absolute; right: 2.5%; bottom: 5%; opacity: .32; color: var(--gg-traco); }
+.gg-rosa { display: block; overflow: visible; }
+.gg-rosa-aro { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.gg-rosa-aro.fina { stroke-width: .6; stroke-dasharray: 2 2; }
+.gg-ponta-a { fill: currentColor; } .gg-ponta-b { fill: none; stroke: currentColor; stroke-width: 1; }
+.gg-rosa-letra { font: 700 13px "Atkinson Hyperlegible", sans-serif; fill: currentColor; }
+.gg-escala { position: absolute; left: 2.5%; bottom: 2.2rem; width: 10rem; height: .5rem; display: grid; grid-template-columns: repeat(4, 1fr); opacity: .5; }
+.gg-escala i { border: .1rem solid var(--gg-traco); }
+.gg-escala i:nth-child(odd) { background: var(--gg-traco); }
+.gg-escala span { position: absolute; top: .7rem; font: 700 .65rem "Atkinson Hyperlegible", sans-serif; color: var(--gg-traco); }
+.gg-escala span:nth-of-type(1) { left: 0; transform: translateX(-50%); } .gg-escala span:nth-of-type(2) { left: 50%; transform: translateX(-50%); } .gg-escala span:nth-of-type(3) { right: 0; transform: translateX(50%); }
+.gg-luz { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 42%, rgba(var(--luz), var(--forca-luz)), transparent 70%), radial-gradient(ellipse at 50% 50%, transparent 58%, var(--gg-borda)); }
+
+body[data-tema="geografia"] .barra { background: linear-gradient(180deg, #0F4A66, #072C40); border-bottom-color: #7CC35A; }
+body[data-tema="geografia"][data-modo="claro"] .barra { background: linear-gradient(180deg, #1E5F48, #123B2C); }
+body[data-tema="geografia"] .telao::before, body[data-tema="geografia"] .telao::after { display: none; }
+body[data-tema="geografia"] .telao { border-radius: .5rem; }
+body[data-tema="geografia"] .sobre { background: radial-gradient(ellipse at 50% 40%, rgba(8, 50, 72, .9), rgba(2, 12, 20, .96)); }
+
+/* ---------- verso das cartas: folha de mapa com ilha, quadrícula e a referência (A1 … E4) ---------- */
+body[data-tema="geografia"] .carta { border-radius: .4rem; }
+body[data-tema="geografia"] .carta-verso, body[data-tema="geografia"] .carta-frente {
+  border-radius: .4rem; border: .14rem solid #E9DFC0;
+  box-shadow: 0 .3rem 0 #04202F, 0 .7rem 1.1rem rgba(0, 0, 0, .4);
+}
+body[data-tema="geografia"] .carta-verso {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90' preserveAspectRatio='none'%3E%3Cpath d='M18 66C10 52 20 34 38 30S66 14 84 22S110 40 104 58S80 80 58 76S26 80 18 66Z' fill='%234E9A33' fill-opacity='.55' stroke='%23CDEFAE' stroke-opacity='.6'/%3E%3Cpath d='M34 60C30 50 38 40 52 38S74 32 84 40S90 56 78 62S42 70 34 60Z' fill='none' stroke='%23CDEFAE' stroke-opacity='.55'/%3E%3Cpath d='M50 54C50 48 58 46 66 47S74 54 68 57S50 60 50 54Z' fill='none' stroke='%23E8B04B' stroke-opacity='.7'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    linear-gradient(rgba(255, 255, 255, .1) .05rem, transparent .05rem) 0 0 / 25% 33.3%,
+    linear-gradient(90deg, rgba(255, 255, 255, .1) .05rem, transparent .05rem) 0 0 / 25% 33.3%,
+    linear-gradient(160deg, var(--verso-1), var(--verso-2));
+}
+body[data-tema="geografia"] .carta-numero {
+  background: none; border: 0; box-shadow: none; width: auto; height: auto;
+  color: #FFFFFF; font-size: clamp(1.3rem, 5vmin, 3.2rem);
+  text-shadow: 0 .06em 0 rgba(0, 20, 30, .7), 0 0 .5em rgba(0, 30, 50, .6);
+}
+/* referência da quadrícula, como num guia de ruas: colunas A–E, linhas 1–4 */
+body[data-tema="geografia"] .carta-verso::after {
+  position: absolute; top: 6%; left: 7%; padding: .05em .35em; border-radius: .2rem;
+  font: 700 clamp(.6rem, 1.8vmin, 1rem) "Atkinson Hyperlegible", sans-serif; color: #0B2410; background: #E9DFC0;
+}
+body[data-tema="geografia"] .carta[data-indice="0"] .carta-verso::after { content: "A1"; }
+body[data-tema="geografia"] .carta[data-indice="1"] .carta-verso::after { content: "B1"; }
+body[data-tema="geografia"] .carta[data-indice="2"] .carta-verso::after { content: "C1"; }
+body[data-tema="geografia"] .carta[data-indice="3"] .carta-verso::after { content: "D1"; }
+body[data-tema="geografia"] .carta[data-indice="4"] .carta-verso::after { content: "E1"; }
+body[data-tema="geografia"] .carta[data-indice="5"] .carta-verso::after { content: "A2"; }
+body[data-tema="geografia"] .carta[data-indice="6"] .carta-verso::after { content: "B2"; }
+body[data-tema="geografia"] .carta[data-indice="7"] .carta-verso::after { content: "C2"; }
+body[data-tema="geografia"] .carta[data-indice="8"] .carta-verso::after { content: "D2"; }
+body[data-tema="geografia"] .carta[data-indice="9"] .carta-verso::after { content: "E2"; }
+body[data-tema="geografia"] .carta[data-indice="10"] .carta-verso::after { content: "A3"; }
+body[data-tema="geografia"] .carta[data-indice="11"] .carta-verso::after { content: "B3"; }
+body[data-tema="geografia"] .carta[data-indice="12"] .carta-verso::after { content: "C3"; }
+body[data-tema="geografia"] .carta[data-indice="13"] .carta-verso::after { content: "D3"; }
+body[data-tema="geografia"] .carta[data-indice="14"] .carta-verso::after { content: "E3"; }
+body[data-tema="geografia"] .carta[data-indice="15"] .carta-verso::after { content: "A4"; }
+body[data-tema="geografia"] .carta[data-indice="16"] .carta-verso::after { content: "B4"; }
+body[data-tema="geografia"] .carta[data-indice="17"] .carta-verso::after { content: "C4"; }
+body[data-tema="geografia"] .carta[data-indice="18"] .carta-verso::after { content: "D4"; }
+body[data-tema="geografia"] .carta[data-indice="19"] .carta-verso::after { content: "E4"; }
+body[data-tema="geografia"] .carta-frente {
+  background:
+    linear-gradient(rgba(30, 110, 160, .14) .05rem, transparent .05rem) 0 0 / 25% 33.3%,
+    linear-gradient(90deg, rgba(30, 110, 160, .14) .05rem, transparent .05rem) 0 0 / 25% 33.3%,
+    radial-gradient(ellipse at 50% 45%, #FFFBEA, #F1E6C4);
+  color: #1D5A1C; border-color: #3E9A3A;
+}
+body[data-tema="geografia"] .carta-frente .carta-valor { text-shadow: 0 .05em 0 rgba(255, 255, 255, .8); }
+body[data-tema="geografia"] button.carta:not(.virando):hover .carta-verso,
+body[data-tema="geografia"] .carta.marcada .carta-verso { box-shadow: 0 .3rem 0 #04202F, 0 0 0 .2rem #7CC35A, 0 0 1.6rem rgba(124, 195, 90, .9); }
+body[data-tema="geografia"] .carta-usada { border-radius: .4rem; }
+
+/* ---------- revelação da carta: o mapa se desdobra e a bússola aponta o valor ----------
+   A carta vai ao centro dobrada em três; a aba esquerda abre, depois a direita, a bússola aparece,
+   a agulha gira, vacila e para no norte, onde o valor é marcado; então a carta mostra o número.
+   Dura 2,7 s, depois de 0,35 s de viagem até o centro. */
+body[data-tema="geografia"] .carta.virando {
+  z-index: 5; transform: translate(var(--gg-x, 0), var(--gg-y, 0)) scale(var(--gg-e, 1.08));
+  transition: transform .5s cubic-bezier(.3, 1.2, .5, 1);
+}
+body[data-tema="geografia"] .carta.virando .carta-giro { transform: none; z-index: 2; }
+body[data-tema="geografia"] .carta.virando .carta-verso { animation: mp-some .25s .1s both; }
+body[data-tema="geografia"] .carta.virando .carta-frente { transform: none; animation: mp-frente 2.7s .35s both; box-shadow: 0 .3rem 0 #22601F, 0 0 2rem rgba(200, 240, 170, .8); }
+body[data-tema="geografia"] .carta.virando.revelada .carta-verso { visibility: hidden; animation: none; }
+body[data-tema="geografia"] .carta.virando.revelada .carta-frente { animation: none; }
+@keyframes mp-some { to { opacity: 0; } }
+@keyframes mp-frente { 0%, 91% { opacity: 0; transform: scale(.9); } 96% { opacity: 1; transform: scale(1.05); } 100% { opacity: 1; transform: none; } }
+.mapa { position: absolute; inset: -3%; z-index: 1; pointer-events: none; perspective: 50rem; animation: mp-camada 2.7s .35s both; }
+@keyframes mp-camada { 0% { opacity: 0; } 5% { opacity: 1; } 91% { opacity: 1; } 100% { opacity: 0; } }
+.mp-folha { position: absolute; inset: 0; transform-style: preserve-3d; filter: drop-shadow(0 .5rem .8rem rgba(0, 0, 0, .45)); }
+.mp-painel { position: absolute; top: 0; bottom: 0; transform-style: preserve-3d; }
+.mp-frente, .mp-verso { position: absolute; inset: 0; backface-visibility: hidden; overflow: hidden; }
+.mp-frente { border: .08rem solid rgba(255, 255, 255, .5); }
+.mp-verso { transform: rotateY(180deg); background: linear-gradient(90deg, #E9DFC0, #F6EFD8 50%, #E2D6B2); border: .08rem solid #CDBF96; }
+.mp-recorte { position: absolute; top: 0; height: 100%; }
+.mp-recorte svg { display: block; width: 100%; height: 100%; }
+.mp-esq { transform-origin: 100% 50%; animation: mp-abre-esq 2.7s .35s both; }
+.mp-dir { transform-origin: 0 50%; animation: mp-abre-dir 2.7s .35s both; }
+@keyframes mp-abre-esq { 0%, 6% { transform: translateZ(1px) rotateY(178deg); } 22%, 100% { transform: translateZ(1px) rotateY(0deg); } }
+@keyframes mp-abre-dir { 0%, 18% { transform: translateZ(2px) rotateY(-178deg); } 34%, 100% { transform: translateZ(2px) rotateY(0deg); } }
+.mp-oceano { fill: #1C79A8; }
+.mp-grade { stroke: rgba(255, 255, 255, .22); stroke-width: .5; stroke-dasharray: 2 2; }
+.mp-terra { fill: #5FA83F; stroke: #E9F7DC; stroke-width: 1; }
+.mp-curva { fill: none; stroke: #DCF2C8; stroke-width: .8; opacity: .8; }
+.mp-curva-1 { stroke: #F1D38A; } .mp-curva-2 { stroke: #E8B04B; stroke-width: 1.1; }
+.mp-rio { fill: none; stroke: #8FD9FF; stroke-width: 1.6; stroke-linecap: round; }
+.mp-ondas { fill: none; stroke: rgba(255, 255, 255, .5); stroke-width: .9; stroke-linecap: round; }
+/* bússola */
+.mp-bussola { position: absolute; left: 50%; top: 56%; width: 40%; aspect-ratio: 1; transform: translate(-50%, -50%) scale(0); animation: bs-entra 2.7s .35s both; }
+.mp-bussola svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 .3rem .4rem rgba(0, 0, 0, .5)); }
+@keyframes bs-entra { 0%, 36% { transform: translate(-50%, -50%) scale(0); } 44% { transform: translate(-50%, -50%) scale(1.08); } 48%, 100% { transform: translate(-50%, -50%) scale(1); } }
+.bs-caixa { fill: #C79A3A; stroke: #7A5714; stroke-width: 2; }
+.bs-mostrador { fill: #FBF5E2; stroke: #7A5714; stroke-width: 1; }
+.bs-marcas path { stroke: #4A3A1A; stroke-width: 1.4; }
+.bs-letra { font: 700 10px "Atkinson Hyperlegible", sans-serif; fill: #B5261E; }
+.bs-norte { fill: #D12A22; } .bs-sul { fill: #3A4450; }
+.bs-eixo { fill: #C79A3A; stroke: #4A3A1A; stroke-width: 1; }
+.bs-agulha { animation: bs-gira 2.7s .35s both; }
+/* a agulha gira rápido, desacelera, passa um pouco do norte, volta e para */
+@keyframes bs-gira {
+  0%, 42% { transform: rotate(40deg); }
+  55% { transform: rotate(760deg); }
+  63% { transform: rotate(1060deg); }
+  67% { transform: rotate(1104deg); }
+  70% { transform: rotate(1070deg); }
+  73% { transform: rotate(1086deg); }
+  75%, 100% { transform: rotate(1080deg); }
+}
+/* o valor marcado no norte, como um ponto no mapa */
+.mp-marcador {
+  position: absolute; left: 50%; top: 15%; transform: translate(-50%, -50%) scale(0);
+  display: grid; place-items: center; animation: mp-marca 2.7s .35s both;
+}
+.mp-marcador b {
+  font-family: var(--fonte-titulo); font-size: clamp(1.1rem, 4.8vmin, 2.6rem); line-height: 1; color: #1D5A1C;
+  background: #FFFBEA; border: .14rem solid #D12A22; border-radius: .4rem; padding: .08em .35em;
+  box-shadow: 0 .25rem .5rem rgba(0, 0, 0, .4);
+}
+.mp-marcador::after { content: ""; position: absolute; left: 50%; top: 100%; width: 0; height: 0; transform: translateX(-50%); border: .5rem solid transparent; border-top-color: #D12A22; }
+@keyframes mp-marca { 0%, 75% { transform: translate(-50%, -80%) scale(0); } 79% { transform: translate(-50%, -50%) scale(1.15); } 82%, 100% { transform: translate(-50%, -50%) scale(1); } }
+
+/* ---------- tela do passe: globo ---------- */
+.gl { --d: clamp(15rem, min(50vmin, 70vw), 28rem); --desloc: 0%; width: var(--d); height: calc(var(--d) * 1.05); flex: none; transition: width .4s, height .4s; }
+.gl.pequeno { --d: clamp(9rem, 26vmin, 14rem); }
+.gl-cena { position: relative; width: 100%; height: 100%; animation: gl-entra .45s cubic-bezier(.2, 1.2, .4, 1) both; }
+@keyframes gl-entra { from { transform: scale(.85); opacity: 0; } }
+.gl-esfera {
+  position: absolute; left: 9%; top: calc(var(--d) * .06); width: 82%; aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #2A8FC4, #145C86 75%, #0B3A58);
+  box-shadow: 0 0 0 .2rem rgba(255, 255, 255, .25), 0 1rem 2.4rem rgba(0, 0, 0, .5);
+}
+.gl-faixa { position: absolute; top: 0; left: 0; width: 200%; height: 100%; display: flex; transform: translateX(var(--desloc)); }
+.gl-faixa svg { flex: 1 1 50%; width: 50%; height: 100%; display: block; }
+.gl-terra { fill: #63AE43; stroke: #D5F0C0; stroke-width: 1; }
+.gl-grade { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(255, 255, 255, .28); stroke-width: .5; }
+.gl-sombra {
+  position: absolute; inset: 0; border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .45), transparent 32%),
+    radial-gradient(circle at 50% 50%, transparent 52%, rgba(0, 10, 30, .55) 72%, rgba(0, 5, 15, .85));
+}
+.gl-equador { position: absolute; left: 9%; width: 82%; top: calc(var(--d) * .47); height: 0; border-top: .12rem dashed rgba(255, 255, 255, .6); }
+/* alfinete fixo que marca a frente do globo */
+.gl-alfinete { position: absolute; left: 50%; top: calc(var(--d) * .2); width: 0; height: calc(var(--d) * .14); z-index: 30; transform: translateX(-50%); }
+.gl-alfinete::before { content: ""; position: absolute; left: calc(var(--d) * -.003); top: 0; width: calc(var(--d) * .006); height: 100%; background: #D9DEE5; }
+.gl-alfinete::after {
+  content: ""; position: absolute; left: 50%; top: 0; width: calc(var(--d) * .06); height: calc(var(--d) * .06); transform: translate(-50%, -50%);
+  border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FF8A80, #D12A22 60%, #8E120D); box-shadow: 0 .2rem .4rem rgba(0, 0, 0, .4);
+}
+.gl.travou .gl-alfinete { animation: gl-crava .4s ease-out; }
+@keyframes gl-crava { 0% { transform: translate(-50%, -30%); } 60% { transform: translate(-50%, 6%); } 100% { transform: translateX(-50%); } }
+.gl-equipe { position: absolute; top: calc(var(--d) * .47); width: 0; height: 0; transform: scale(var(--esc, 1)); transition: opacity .1s; }
+.gl-alvo {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+  width: calc(var(--d) * .17); height: calc(var(--d) * .17); display: grid; place-items: center; border-radius: 50%;
+  background: color-mix(in srgb, var(--cor-equipe) 30%, #0B3A58); border: .16rem solid var(--cor-equipe);
+  box-shadow: 0 .3rem .6rem rgba(0, 0, 0, .45);
+}
+.gl-alvo > * { width: 86%; height: 86%; }
+.gl-nome {
+  position: absolute; left: 0; top: calc(var(--d) * .095); transform: translateX(-50%); white-space: nowrap;
+  font-weight: 700; font-size: calc(var(--d) * .042); color: #FFFFFF; text-shadow: 0 .06em .25em rgba(0, 0, 0, .9);
+}
+.gl-equipe.escolhida .gl-alvo { background: radial-gradient(circle, #F1FBE8, #9AD67A 60%, var(--cor-equipe)); box-shadow: 0 0 0 .2rem #FFFFFF, 0 0 1.6rem #7CC35A; }
+.gl.travou .gl-equipe.escolhida .gl-alvo { animation: gl-pulsa .45s ease-out 2; }
+@keyframes gl-pulsa { 40% { transform: translate(-50%, -50%) scale(1.22); } }
+/* pé do globo de mesa */
+.gl-base { position: absolute; left: 50%; bottom: 0; width: 46%; height: calc(var(--d) * .18); transform: translateX(-50%); }
+.gl-base::before { content: ""; position: absolute; left: 50%; top: 0; width: calc(var(--d) * .04); height: 60%; transform: translateX(-50%); background: linear-gradient(90deg, #8A6A2A, #D8B060, #8A6A2A); }
+.gl-base::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; border-radius: 50% 50% .4rem .4rem; background: linear-gradient(180deg, #D8B060, #8A6A2A); box-shadow: 0 .4rem .8rem rgba(0, 0, 0, .4); }
+.gl.pequeno .gl-equipe:not(.escolhida) { visibility: hidden; }
+.gl.pequeno .gl-nome { font-size: calc(var(--d) * .08); top: calc(var(--d) * .1); }
+
+/* ---------- celular ---------- */
+@media (max-width: 639px) {
+  .gl { --d: min(80vw, 20rem); }
+  .gl.pequeno { --d: min(44vw, 10rem); }
+  .gg-rosa-fundo, .gg-escala, .gg-coord { display: none; }
+  /* no celular o tabuleiro tem 4 colunas: a referência A1…E4 (feita para 5 colunas) sai */
+  body[data-tema="geografia"] .carta-verso::after { display: none; }
+}
+
+/* ---------- "reduzir animações": rota parada; a carta só mostra o valor e o globo para direto ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body[data-tema="geografia"] .carta.virando { transform: none; }
+  .gg-rota { animation: none; }
+}

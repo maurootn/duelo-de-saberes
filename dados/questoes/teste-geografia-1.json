@@ -1,0 +1,422 @@
+[
+  {
+    "id": "teste-geo-1-01",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "cartografia (orientação, coordenadas, fusos horários, escalas, projeções)",
+    "valor": 100,
+    "enunciado": "Na rosa dos ventos, qual ponto cardeal fica oposto ao Norte?",
+    "alternativas": [
+      "Leste",
+      "Nordeste",
+      "Sul",
+      "Oeste"
+    ],
+    "correta": 2,
+    "explicacao": "Os pontos cardeais opostos são Norte–Sul e Leste–Oeste. Nordeste é um ponto colateral.",
+    "justificativa_nivel": "Lembrar a posição dos pontos cardeais",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-02",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "estrutura da Terra, relevo e solos",
+    "valor": 100,
+    "enunciado": "Como se chama a camada mais externa da Terra, onde vivemos?",
+    "alternativas": [
+      "Crosta terrestre",
+      "Núcleo interno",
+      "Manto",
+      "Núcleo externo"
+    ],
+    "correta": 0,
+    "explicacao": "Da superfície para o centro: crosta, manto, núcleo externo e núcleo interno.",
+    "justificativa_nivel": "Lembrar o nome de uma camada da Terra",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-03",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "biomas e vegetação (com Caatinga e semiárido)",
+    "valor": 100,
+    "enunciado": "Qual bioma existe só no Brasil e predomina no semiárido nordestino?",
+    "alternativas": [
+      "Cerrado",
+      "Pantanal",
+      "Caatinga",
+      "Pampa"
+    ],
+    "correta": 2,
+    "explicacao": "A Caatinga é o único bioma exclusivamente brasileiro e cobre a maior parte do semiárido.",
+    "justificativa_nivel": "Lembrar um bioma brasileiro",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-04",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "hidrografia",
+    "valor": 100,
+    "enunciado": "Como se chama o lugar onde um rio deságua no mar, num lago ou em outro rio?",
+    "alternativas": [
+      "Margem",
+      "Foz",
+      "Nascente",
+      "Leito"
+    ],
+    "correta": 1,
+    "explicacao": "Foz é onde o rio termina; nascente é onde ele começa.",
+    "justificativa_nivel": "Lembrar um termo da hidrografia",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-05",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "cartografia (orientação, coordenadas, fusos horários, escalas, projeções)",
+    "valor": 200,
+    "enunciado": "Por que as linhas de latitude também são chamadas de paralelos?",
+    "alternativas": [
+      "Porque são paralelas à Linha do Equador",
+      "Porque marcam o fuso horário de cada país",
+      "Porque mudam de lugar com as estações",
+      "Porque ligam o Polo Norte ao Polo Sul"
+    ],
+    "correta": 0,
+    "explicacao": "As linhas de latitude dão a volta na Terra paralelas ao Equador. As que ligam os polos são os meridianos.",
+    "justificativa_nivel": "Explicar o nome de um conceito",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-06",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "clima e fenômenos atmosféricos",
+    "valor": 200,
+    "enunciado": "Por que a temperatura costuma cair conforme a altitude aumenta?",
+    "alternativas": [
+      "O Sol fica mais longe no alto das montanhas",
+      "A pressão do ar aumenta com a altitude",
+      "As montanhas recebem menos luz do Sol",
+      "O ar fica mais rarefeito e retém menos calor"
+    ],
+    "correta": 3,
+    "explicacao": "Em altitude, o ar é menos denso e guarda menos o calor que vem da superfície; em média, cai cerca de 0,6 °C a cada 100 m.",
+    "justificativa_nivel": "Explicar um fator do clima",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-07",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "questões ambientais",
+    "valor": 200,
+    "enunciado": "Por que a retirada da mata ciliar aumenta o assoreamento dos rios?",
+    "alternativas": [
+      "As raízes das árvores aumentam a erosão",
+      "Sem vegetação, a chuva leva mais terra para o leito",
+      "A mata ciliar é que produz a areia do rio",
+      "Sem a mata, o rio fica mais fundo"
+    ],
+    "correta": 1,
+    "explicacao": "A mata ciliar segura o solo das margens. Sem ela, a erosão joga sedimentos no rio, que fica raso.",
+    "justificativa_nivel": "Explicar a relação entre vegetação e erosão",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-08",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "biomas e vegetação (com Caatinga e semiárido)",
+    "valor": 200,
+    "enunciado": "Por que muitas plantas da Caatinga perdem as folhas na estação seca?",
+    "alternativas": [
+      "Para o caule receber mais luz",
+      "Para perder menos água pela transpiração",
+      "Porque morrem todos os anos",
+      "Porque o solo fica encharcado"
+    ],
+    "correta": 1,
+    "explicacao": "Sem folhas, a planta quase não transpira e economiza água até as chuvas voltarem (caducifolia).",
+    "justificativa_nivel": "Explicar uma adaptação da vegetação",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-09",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "cartografia (orientação, coordenadas, fusos horários, escalas, projeções)",
+    "valor": 300,
+    "enunciado": "Num mapa de escala 1:100.000, duas cidades estão a 5 cm uma da outra. Qual é a distância real entre elas?",
+    "alternativas": [
+      "500 m",
+      "50 m",
+      "5 km",
+      "50 km"
+    ],
+    "correta": 2,
+    "explicacao": "1 cm no mapa = 100.000 cm = 1 km no terreno. Então 5 cm = 5 km.",
+    "justificativa_nivel": "Aplicar a escala numérica",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-10",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "cartografia (orientação, coordenadas, fusos horários, escalas, projeções)",
+    "valor": 300,
+    "enunciado": "Quando são 12h em Brasília (UTC−3), que horas são em Londres (UTC+0)?",
+    "alternativas": [
+      "3h",
+      "15h",
+      "12h",
+      "9h"
+    ],
+    "correta": 1,
+    "explicacao": "Londres está 3 fusos a leste de Brasília: 12h + 3h = 15h.",
+    "justificativa_nivel": "Aplicar os fusos horários a uma situação",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-11",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "clima e fenômenos atmosféricos",
+    "valor": 300,
+    "enunciado": "No litoral nordestino, por que durante o dia a brisa sopra do mar para a terra?",
+    "alternativas": [
+      "A terra esquenta mais rápido e o ar sobre ela sobe",
+      "O mar esquenta mais rápido que a terra",
+      "O ar frio da terra sobe e puxa o ar do mar",
+      "A rotação da Terra empurra o ar para o continente"
+    ],
+    "correta": 0,
+    "explicacao": "De dia a terra aquece mais rápido; o ar quente sobe e o ar mais frio do mar ocupa o lugar: é a brisa marítima.",
+    "justificativa_nivel": "Aplicar o aquecimento diferencial a um fenômeno do dia a dia",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-12",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "questões ambientais",
+    "valor": 300,
+    "enunciado": "Uma cidade com muito asfalto e pouca vegetação fica mais quente que a zona rural ao redor. Como se chama esse fenômeno?",
+    "alternativas": [
+      "Ilha de calor",
+      "Inversão térmica",
+      "Chuva ácida",
+      "Efeito estufa"
+    ],
+    "correta": 0,
+    "explicacao": "Asfalto e concreto absorvem e soltam calor, e há pouca evaporação de plantas: forma-se a ilha de calor urbana.",
+    "justificativa_nivel": "Aplicar um conceito ambiental a uma situação real",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-13",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "cartografia (orientação, coordenadas, fusos horários, escalas, projeções)",
+    "valor": 400,
+    "enunciado": "A cidade A fica a 45° de longitude oeste e a cidade B, a 15° oeste. Se em A são 10h, que horas são em B? (cada fuso tem 15°)",
+    "alternativas": [
+      "10h",
+      "13h",
+      "8h",
+      "12h"
+    ],
+    "correta": 3,
+    "explicacao": "B está 30° a leste de A, ou seja, 2 fusos. A leste as horas estão adiantadas: 10h + 2h = 12h.",
+    "justificativa_nivel": "Relacionar longitude e fuso horário",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-14",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "biomas e vegetação (com Caatinga e semiárido)",
+    "valor": 400,
+    "enunciado": "Um lugar tem chuvas concentradas em 3 meses, uma longa estação seca e média acima de 26 °C o ano todo. Que clima e bioma isso indica?",
+    "alternativas": [
+      "Semiárido, com Caatinga",
+      "Equatorial, com Floresta Amazônica",
+      "Subtropical, com Pampa",
+      "Tropical de altitude, com Mata Atlântica"
+    ],
+    "correta": 0,
+    "explicacao": "Calor o ano todo, pouca chuva e mal distribuída, com longa seca, são marcas do semiárido, onde está a Caatinga.",
+    "justificativa_nivel": "Interpretar dados de clima para identificar clima e bioma",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-15",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "estrutura da Terra, relevo e solos",
+    "valor": 400,
+    "enunciado": "Os Andes e o Himalaia têm terremotos frequentes e montanhas muito altas. O que eles têm em comum na origem?",
+    "alternativas": [
+      "São vulcões extintos que cresceram",
+      "Ficam no centro de placas estáveis",
+      "Ficam em zonas de encontro de placas tectônicas",
+      "Foram formados pela erosão do vento"
+    ],
+    "correta": 2,
+    "explicacao": "As duas cordilheiras nasceram do choque de placas (dobramentos modernos), e esse movimento ainda causa terremotos.",
+    "justificativa_nivel": "Relacionar relevo, sismos e placas tectônicas",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-16",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "hidrografia",
+    "valor": 400,
+    "enunciado": "O Rio São Francisco atravessa o semiárido sem secar, enquanto muitos rios da região secam. O que explica isso?",
+    "alternativas": [
+      "Ele corre só sobre rochas impermeáveis",
+      "Ele nasce em área mais chuvosa, que o abastece o ano todo",
+      "Ele recebe água do mar pela foz",
+      "Suas águas vêm do degelo de montanhas"
+    ],
+    "correta": 1,
+    "explicacao": "O São Francisco nasce na Serra da Canastra (MG), região de chuvas regulares, e leva essa água até o semiárido: é um rio perene.",
+    "justificativa_nivel": "Relacionar nascente, clima e regime do rio",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-17",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "cartografia (orientação, coordenadas, fusos horários, escalas, projeções)",
+    "valor": 500,
+    "enunciado": "Num mapa de escala 1:250.000, uma estrada mede 8 cm. Um ônibus a 50 km/h leva quanto tempo para percorrê-la?",
+    "alternativas": [
+      "40 minutos",
+      "4 horas",
+      "2 horas e 24 minutos",
+      "24 minutos"
+    ],
+    "correta": 3,
+    "explicacao": "8 × 250.000 = 2.000.000 cm = 20 km. A 50 km/h: 20 ÷ 50 = 0,4 h = 24 minutos.",
+    "justificativa_nivel": "Várias etapas: escala, conversão de unidades e tempo",
+    "tempo": 45,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-18",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "cartografia (orientação, coordenadas, fusos horários, escalas, projeções)",
+    "valor": 500,
+    "enunciado": "Um voo sai de Salvador (UTC−3) às 22h e dura 10 horas até Lisboa (UTC+0). Que horas serão em Lisboa na chegada?",
+    "alternativas": [
+      "5h do dia seguinte",
+      "8h do dia seguinte",
+      "11h do dia seguinte",
+      "13h do dia seguinte"
+    ],
+    "correta": 2,
+    "explicacao": "Pelo horário de Salvador, chega às 8h do dia seguinte. Lisboa está 3 h adiantada: 8h + 3h = 11h.",
+    "justificativa_nivel": "Várias etapas: somar a duração, virar o dia e converter o fuso",
+    "tempo": 45,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-19",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "clima e fenômenos atmosféricos",
+    "valor": 500,
+    "enunciado": "Um vento úmido vindo do oceano encontra uma serra. Por que chove de um lado e o outro lado fica seco?",
+    "alternativas": [
+      "Ao subir, o ar esfria e chove; do outro lado ele desce já seco",
+      "O lado seco recebe menos sol e por isso não chove",
+      "O ar desce úmido e só condensa no lado seco",
+      "A serra bloqueia o vento, que volta para o mar"
+    ],
+    "correta": 0,
+    "explicacao": "Chuva orográfica: o ar sobe a serra, esfria, condensa e chove a barlavento; desce do outro lado sem umidade e aquecendo (sombra de chuva).",
+    "justificativa_nivel": "Várias etapas: subida, resfriamento, condensação e descida do ar",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-geo-1-20",
+    "modo": "sala",
+    "disciplina": "geografia",
+    "serie": 1,
+    "assunto": "questões ambientais",
+    "valor": 500,
+    "enunciado": "Desmatar a Caatinga, criar gado demais e irrigar mal o solo pode levar a qual processo, e por quê?",
+    "alternativas": [
+      "Lixiviação, pois a chuva intensa lava o solo o ano todo",
+      "Assoreamento, pois o solo fica coberto de mata",
+      "Laterização, pois o solo fica encharcado o ano todo",
+      "Desertificação, pois o solo exposto perde fertilidade e umidade"
+    ],
+    "correta": 3,
+    "explicacao": "Sem cobertura, o solo do semiárido seca, sofre erosão e salinização: é a desertificação, que torna a terra improdutiva.",
+    "justificativa_nivel": "Várias etapas: relacionar três ações ao processo e à causa",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  }
+]
