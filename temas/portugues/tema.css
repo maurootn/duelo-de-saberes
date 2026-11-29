@@ -1,0 +1,264 @@
+/* Duelo de Saberes 2.0 · Tema de Língua Portuguesa (Fase 5)
+   Universo: cordel e xilogravura, tipos de impressão. Cores: preto de xilogravura e ocre.
+   Duas versões: escuro (prancha de madeira entintada) e sala clara (papel de folheto).
+   Só muda o que o plano manda mudar por tema: fundo, verso das cartas, revelação do valor, tela do passe e fonte dos títulos.
+   Tabuleiro, placar, cronômetro e especiais ficam no mesmo lugar. */
+
+/* ---------- fontes dos títulos (Google Fonts, licença OFL, embutidas) ---------- */
+@font-face { font-family: "Rye Titulo"; src: url("../../fontes/rye-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Holtwood One SC"; src: url("../../fontes/holtwood-one-sc-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* ---------- variáveis: prancha de xilogravura ---------- */
+body[data-tema="portugues"] {
+  --fonte-titulo: "Rye Titulo", "Bungee", "Georgia", serif;
+  --fundo: #16110B; --fundo-2: #231A10;
+  --painel-solido: #221910;
+  --tinta: #F3E7CC; --tinta-suave: #C9B48C;
+  --borda: rgba(201, 138, 43, .45); --borda-forte: #C98A2B;
+  --acento-claro: #F0C77A; --acento: #C98A2B; --acento-escuro: #7A4E12; --sobre-acento: #1A1007;
+  --quente: #C98A2B;
+  --verso-1: #D8B878; --verso-2: #B88F4E;
+  --luz: 240, 190, 110; --forca-luz: .12;
+  --logo-a1: #FBE7B8; --logo-a2: #E0A848; --logo-a3: #7A4E12; --logo-b1: #EADBB8; --logo-b2: #6A5030; --logo-traco: #16110B;
+  --brilho: 0 0 1.2rem rgba(201, 138, 43, .35);
+  --titulo: linear-gradient(180deg, #FBE9C0 10%, #E5AE52 55%, #A86A1C 100%);
+  /* próprias do tema */
+  --pt-gravura: #C98A2B; --pt-gravura-forca: .3; --pt-talho: #16110B; --pt-ocre: #C98A2B; --pt-creme: #EADBB8;
+  --pt-borda: rgba(0, 0, 0, .72);
+}
+body[data-tema="portugues"][data-fonte="b"] { --fonte-titulo: "Holtwood One SC", "Bungee", "Georgia", serif; }
+
+/* ---------- variáveis: papel de folheto (sala clara) ---------- */
+body[data-tema="portugues"][data-modo="claro"] {
+  --fundo: #EEDDB4; --fundo-2: #E2CB96;
+  --painel: #FAF1DC; --painel-2: #F4E6C4; --painel-solido: #FAF1DC;
+  --tinta: #1C140C; --tinta-suave: #5E4A30;
+  --borda: rgba(28, 20, 12, .35); --borda-forte: #1C140C;
+  --acento: #9A5A10; --acento-escuro: #5E3608; --sobre-acento: #FFF7E6; --acento-claro: #E0A848;
+  --quente: #9A5A10;
+  --prata: #1C140C; --prata-escura: #5E4A30;
+  --ficha-traco: #1C140C;
+  --luz: 255, 246, 220; --forca-luz: .55;
+  --brilho: 0 0 0 rgba(0, 0, 0, 0);
+  --sombra: 0 .4rem 1rem rgba(28, 20, 12, .16);
+  --titulo: linear-gradient(180deg, #2A1E10, #000);
+  --logo-traco: #FFFFFF;
+  --pt-gravura: #1C140C; --pt-gravura-forca: .16; --pt-talho: #EEDDB4; --pt-ocre: #9A5A10;
+  --pt-borda: rgba(110, 70, 20, .28);
+}
+
+/* ---------- gravuras (traço cheio, talhos na cor do fundo) ---------- */
+.xg { display: block; width: 100%; height: auto; overflow: visible; fill: currentColor; }
+.xg .xg-talho { fill: none; stroke: var(--pt-talho); stroke-width: 2; stroke-linecap: round; }
+.xg .xg-vazado { fill: var(--pt-talho); }
+.xg .xg-linha { fill: none; stroke: currentColor; stroke-linecap: round; }
+
+/* ---------- fundo: feira de cordel ---------- */
+body[data-tema="portugues"] .tabuleiro, body[data-tema="portugues"] .pergunta { background: var(--fundo); }
+.pt-feira { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--fundo); color: var(--pt-gravura); }
+/* veios da madeira da matriz */
+.pt-veio {
+  position: absolute; inset: 0; opacity: .5;
+  background:
+    repeating-radial-gradient(ellipse 140% 30% at 30% 120%, transparent 0 1.1rem, color-mix(in srgb, var(--pt-gravura) 6%, transparent) 1.1rem 1.2rem),
+    repeating-linear-gradient(178deg, transparent 0 .7rem, color-mix(in srgb, var(--pt-gravura) 3%, transparent) .7rem .8rem);
+}
+/* friso entalhado no alto, como a borda das capas de folheto */
+.pt-friso {
+  position: absolute; left: 0; right: 0; top: .5rem; height: 1.1rem; opacity: .3;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M0 12L6 2L12 12L18 2L24 12Z' fill='%23C98A2B'/%3E%3Ccircle cx='12' cy='3' r='1.6' fill='%23C98A2B'/%3E%3C/svg%3E") repeat-x left center / 1.8rem 1.1rem;
+}
+body[data-tema="portugues"][data-modo="claro"] .pt-friso { filter: brightness(.25); }
+.pt-gravura { position: absolute; opacity: var(--pt-gravura-forca); }
+/* tipos móveis no pé da tela, com o olho da letra espelhado como no chumbo */
+.pt-tipos { position: absolute; left: 50%; bottom: 1.2rem; transform: translateX(-50%) scaleX(-1); display: flex; gap: .18rem; opacity: .35; }
+.pt-tipo {
+  width: 1.7rem; height: 2rem; display: grid; place-items: center; border-radius: .14rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pt-gravura) 22%, transparent), color-mix(in srgb, var(--pt-gravura) 8%, transparent));
+  border: .08rem solid color-mix(in srgb, var(--pt-gravura) 60%, transparent);
+  font: 400 1.1rem var(--fonte-titulo); color: var(--pt-gravura);
+}
+.pt-espaco { width: .6rem; }
+.pt-luz { position: absolute; inset: 0; background: radial-gradient(ellipse 65% 55% at 50% 42%, rgba(var(--luz), var(--forca-luz)), transparent 70%), radial-gradient(ellipse at 50% 50%, transparent 55%, var(--pt-borda)); }
+
+body[data-tema="portugues"] .barra { background: linear-gradient(180deg, #2A1E12, #120D07); border-bottom-color: #C98A2B; }
+body[data-tema="portugues"][data-modo="claro"] .barra { background: linear-gradient(180deg, #2A1E12, #120D07); }
+body[data-tema="portugues"] .telao::before, body[data-tema="portugues"] .telao::after { display: none; }
+body[data-tema="portugues"] .telao { border-radius: .3rem; }
+body[data-tema="portugues"] .sobre { background: radial-gradient(ellipse at 50% 40%, rgba(40, 28, 14, .9), rgba(6, 4, 2, .96)); }
+
+/* ---------- verso das cartas: capa de folheto de cordel, papel pardo com moldura de xilogravura ---------- */
+body[data-tema="portugues"] .carta { border-radius: .25rem; }
+body[data-tema="portugues"] .carta-verso, body[data-tema="portugues"] .carta-frente {
+  border-radius: .25rem; border: .12rem solid #1C140C;
+  box-shadow: 0 .3rem 0 #0A0704, 0 .7rem 1.1rem rgba(0, 0, 0, .45);
+}
+body[data-tema="portugues"] .carta-verso {
+  background:
+    radial-gradient(ellipse at 30% 25%, rgba(255, 245, 220, .3), transparent 55%),
+    repeating-linear-gradient(92deg, rgba(90, 60, 20, .06) 0 .12rem, transparent .12rem .35rem),
+    linear-gradient(165deg, var(--verso-1), var(--verso-2));
+}
+/* moldura preta entalhada, com cantos em cunha */
+body[data-tema="portugues"] .carta-verso::before {
+  content: ""; position: absolute; inset: 7%; border: .16rem solid #1C140C; border-radius: .1rem;
+  box-shadow: inset 0 0 0 .12rem var(--verso-1), inset 0 0 0 .2rem #1C140C;
+  background:
+    linear-gradient(135deg, #1C140C 0 .55rem, transparent .56rem) top left / 50% 50% no-repeat,
+    linear-gradient(225deg, #1C140C 0 .55rem, transparent .56rem) top right / 50% 50% no-repeat,
+    linear-gradient(45deg, #1C140C 0 .55rem, transparent .56rem) bottom left / 50% 50% no-repeat,
+    linear-gradient(315deg, #1C140C 0 .55rem, transparent .56rem) bottom right / 50% 50% no-repeat;
+}
+body[data-tema="portugues"] .carta-numero {
+  background: none; border: 0; box-shadow: none; width: auto; height: auto; position: relative;
+  color: #1C140C; font-size: clamp(1.3rem, 5vmin, 3.2rem);
+  text-shadow: 0 .05em 0 rgba(255, 240, 210, .45);
+}
+body[data-tema="portugues"] .carta-verso::after {
+  content: "cordel"; position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%);
+  font: 700 clamp(.5rem, 1.5vmin, .9rem) "Atkinson Hyperlegible", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: rgba(28, 20, 12, .75);
+}
+body[data-tema="portugues"] .carta-frente {
+  background: radial-gradient(ellipse at 50% 40%, #FBF3DE, #EEDDB4 70%, #DCC28A);
+  color: #1C140C; border-color: #1C140C;
+}
+body[data-tema="portugues"] .carta-frente .carta-valor { text-shadow: .04em .05em 0 rgba(201, 138, 43, .55); }
+body[data-tema="portugues"] button.carta:not(.virando):hover .carta-verso,
+body[data-tema="portugues"] .carta.marcada .carta-verso { box-shadow: 0 .3rem 0 #0A0704, 0 0 0 .2rem #E0A848, 0 0 1.6rem rgba(224, 168, 72, .9); }
+body[data-tema="portugues"] .carta-usada { border-radius: .25rem; }
+
+/* ---------- revelação da carta: o folheto abre e o valor é carimbado ----------
+   A carta vai ao centro e vira um folheto fechado. A capa gira sobre a lombada e mostra os versos,
+   o carimbo de madeira desce, bate na página da direita e sobe deixando o valor impresso em ocre.
+   Dura 2,7 s, depois de 0,35 s de viagem até o centro. */
+body[data-tema="portugues"] .carta.virando {
+  z-index: 5; transform: translate(var(--pt-x, 0), var(--pt-y, 0)) scale(var(--pt-e, 1.08));
+  transition: transform .5s cubic-bezier(.3, 1.2, .5, 1);
+}
+body[data-tema="portugues"] .carta.virando .carta-giro { transform: none; z-index: 2; }
+body[data-tema="portugues"] .carta.virando .carta-verso { animation: cd-some .25s .1s both; }
+body[data-tema="portugues"] .carta.virando .carta-frente { transform: none; animation: cd-frente 2.7s .35s both; box-shadow: 0 .3rem 0 #0A0704, 0 0 2rem rgba(240, 200, 120, .8); }
+body[data-tema="portugues"] .carta.virando.revelada .carta-verso { visibility: hidden; animation: none; }
+body[data-tema="portugues"] .carta.virando.revelada .carta-frente { animation: none; }
+@keyframes cd-some { to { opacity: 0; } }
+@keyframes cd-frente { 0%, 90% { opacity: 0; transform: scale(.92); } 96% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: none; } }
+
+.cordel { position: absolute; inset: -4%; z-index: 1; pointer-events: none; perspective: 40em; animation: cd-camada 2.7s .35s both; }
+@keyframes cd-camada { 0% { opacity: 0; transform: scale(.9); } 5% { opacity: 1; transform: none; } 90% { opacity: 1; } 100% { opacity: 0; } }
+/* o folheto: fechado, fica no centro; aberto, a lombada vai para o meio */
+.cd-livro {
+  position: absolute; top: 4%; bottom: 4%; left: 50%; width: 42%; transform-style: preserve-3d;
+  filter: drop-shadow(0 .5rem .7rem rgba(0, 0, 0, .55));
+  animation: cd-livro 2.7s .35s both;
+}
+@keyframes cd-livro { 0%, 8% { transform: translateX(-50%); } 40%, 100% { transform: none; } }
+.cd-pagina, .cd-face {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 9% 10%; box-sizing: border-box; overflow: hidden;
+  background: radial-gradient(ellipse at 40% 30%, #FBF3DE, #EEDDB4 75%, #DCC28A); border: .06rem solid #8A6A3A;
+}
+.cd-miolo { border-radius: 0 .2rem .2rem 0; }
+.cd-versos { display: flex; flex-direction: column; gap: .55em; }
+.cd-versos.baixo { margin-top: auto; }
+.cd-verso { display: block; height: .16em; width: var(--w); border-radius: .1em; background: rgba(28, 20, 12, .45); }
+/* a capa gira sobre a lombada (lado esquerdo) */
+.cd-capa { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; animation: cd-capa 2.7s .35s both; }
+@keyframes cd-capa { 0%, 8% { transform: rotateY(0); } 40%, 100% { transform: rotateY(-180deg); } }
+.cd-face { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.cd-face-frente {
+  justify-content: flex-start; align-items: center; gap: 6%; padding: 7%;
+  background: linear-gradient(165deg, #D8B878, #B88F4E); border: .08rem solid #1C140C; border-radius: 0 .2rem .2rem 0;
+}
+.cd-moldura {
+  flex: none; height: 72%; width: 100%; display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); place-items: center; padding: 8%; overflow: hidden; box-sizing: border-box;
+  background: #1C140C; color: #EADBB8; --pt-talho: #1C140C; border-radius: .08rem;
+}
+.cd-moldura .xg { width: auto; height: 100%; max-width: 90%; }
+.cd-titulo { font: 400 .8em var(--fonte-titulo); color: #1C140C; line-height: 1; white-space: nowrap; }
+.cd-face-verso { transform: rotateY(180deg); border-radius: .2rem 0 0 .2rem; }
+/* o carimbo de madeira: desce, bate e sobe */
+.cd-carimbo { position: absolute; left: 71%; top: 50%; width: 26%; height: 40%; translate: -50% -50%; opacity: 0; z-index: 3; animation: cd-carimbo 2.7s .35s both; }
+@keyframes cd-carimbo {
+  0%, 46% { opacity: 0; transform: translateY(-150%) rotate(-8deg); }
+  54% { opacity: 1; transform: translateY(-80%) rotate(-8deg); }
+  62% { opacity: 1; transform: translateY(-6%) rotate(-8deg); }
+  64%, 70% { opacity: 1; transform: translateY(0) rotate(-8deg) scaleY(.94); }
+  80%, 100% { opacity: 0; transform: translateY(-150%) rotate(-8deg); }
+}
+.cd-cabo { position: absolute; left: 32%; right: 32%; top: 0; height: 52%; border-radius: 50% 50% 20% 20%; background: linear-gradient(90deg, #4A2C0E, #A8743A 45%, #3E240A); border: .05rem solid #1C140C; }
+.cd-base { position: absolute; left: 0; right: 0; bottom: 0; height: 48%; border-radius: .15rem; background: linear-gradient(180deg, #8A5A26, #5A3612 78%, #1C140C 78%); border: .05rem solid #1C140C; box-shadow: 0 .2rem .4rem rgba(0, 0, 0, .4); }
+/* a marca do carimbo, que aparece no instante da batida */
+.cd-marca { position: absolute; left: 6%; right: 6%; top: 50%; translate: 0 -50%; rotate: -8deg; opacity: 0; animation: cd-marca 2.7s .35s both; }
+.cd-marca svg { display: block; width: 100%; height: auto; overflow: visible; }
+@keyframes cd-marca { 0%, 63% { opacity: 0; transform: scale(1.12); } 65%, 100% { opacity: 1; transform: none; } }
+.cd-marca-borda { fill: none; stroke: #9A4A0E; stroke-width: 4; }
+.cd-marca-borda.fina { stroke-width: 1.6; }
+.cd-marca-valor { font-family: var(--fonte-titulo); font-size: 38px; fill: #9A4A0E; }
+
+/* ---------- tela do passe: varal de cordéis ---------- */
+.vr { --d: clamp(18rem, min(84vw, 110vh), 50rem); position: relative; width: var(--d); height: calc(var(--d) * .44); flex: none; transition: width .4s, height .4s; animation: vr-entra .45s cubic-bezier(.2, 1.2, .4, 1) both; }
+.vr.pequeno { --d: clamp(12rem, min(56vw, 60vh), 24rem); height: calc(var(--d) * .5); }
+@keyframes vr-entra { from { transform: translateY(-1rem); opacity: 0; } }
+.vr-barbante { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--d) * .2); overflow: visible; }
+.vr-barbante path { fill: none; stroke: var(--pt-ocre); stroke-width: 2.4; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.vr-estaca { position: absolute; top: calc(var(--d) * -.01); width: calc(var(--d) * .014); height: calc(var(--d) * .42); border-radius: .2rem; background: linear-gradient(90deg, #4A2E10, #8A5A26, #4A2E10); }
+.vr-estaca.esq { left: calc(var(--d) * -.012); }
+.vr-estaca.dir { right: calc(var(--d) * -.012); }
+.vr-folheto {
+  position: absolute; left: var(--x); top: calc(var(--d) * .2 * var(--y) / 30); width: calc(var(--d) * min(.15, .9 / var(--n)));
+  translate: -50% 0; transform-origin: 50% 0; display: grid; justify-items: center;
+  animation: vr-balanca 2.8s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -.9s);
+}
+@keyframes vr-balanca { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.vr-prendedor {
+  position: relative; z-index: 2; width: calc(var(--d) * .02); height: calc(var(--d) * .05); margin-top: calc(var(--d) * -.022);
+  border-radius: .15rem; background: linear-gradient(90deg, #8A5A26, #D4A060 50%, #8A5A26); border: .06rem solid #3A240C; rotate: var(--giro);
+}
+.vr-capa {
+  position: relative; margin-top: calc(var(--d) * -.012); width: 100%; aspect-ratio: .72; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--d) * .008); padding: 10% 8%;
+  background: linear-gradient(165deg, #D8B878, #B88F4E); color: #1C140C;
+  border: .1rem solid #1C140C; border-top: calc(var(--d) * .012) solid var(--cor-equipe);
+  box-shadow: inset 0 0 0 calc(var(--d) * .005) #D8B878, inset 0 0 0 calc(var(--d) * .008) #1C140C, 0 .4rem .6rem rgba(0, 0, 0, .4);
+  transform-origin: 50% 0; transition: scale .15s, box-shadow .15s, opacity .15s;
+}
+.vr-ficha { width: 62%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--cor-equipe) 30%, #EADBB8); border: .12rem solid #1C140C; }
+.vr-ficha > * { width: 88%; height: 88%; }
+.vr-nome { font-weight: 700; font-size: calc(var(--d) * .018); line-height: 1.1; text-align: center; max-width: 100%; max-height: 2.3em; overflow: hidden; text-overflow: ellipsis; }
+.vr-legenda { position: absolute; left: 50%; bottom: 0; translate: -50% 0; white-space: nowrap; font: 400 calc(var(--d) * .03) var(--fonte-titulo); letter-spacing: .06em; color: var(--tinta-suave); }
+.vr.sorteando .vr-folheto:not(.aceso) .vr-capa, .vr.parado .vr-folheto:not(.escolhido) .vr-capa { opacity: .5; }
+.vr-folheto.aceso .vr-capa { scale: 1.1; box-shadow: inset 0 0 0 calc(var(--d) * .005) #D8B878, inset 0 0 0 calc(var(--d) * .008) #1C140C, 0 0 0 .16rem #E0A848, 0 0 1.2rem #E0A848; }
+.vr-folheto.sacode .vr-capa { animation: vr-sacode .6s ease-out; }
+@keyframes vr-sacode { 0% { rotate: 0deg; } 25% { rotate: 7deg; } 50% { rotate: -5deg; } 75% { rotate: 2deg; } 100% { rotate: 0deg; } }
+.vr-folheto.escolhido .vr-capa { scale: 1.18; }
+/* carimbo de "Vez!" no folheto sorteado */
+.vr-carimbo {
+  position: absolute; right: -30%; top: -10%; padding: .1em .35em; font: 400 calc(var(--d) * .024) var(--fonte-titulo); font-style: normal;
+  color: #9A4A0E; border: .14em double #9A4A0E; border-radius: .2em; background: rgba(250, 240, 214, .85); rotate: -14deg; opacity: 0;
+}
+.vr-folheto.escolhido .vr-carimbo { opacity: 1; animation: vr-carimba .45s ease-out both; }
+@keyframes vr-carimba { 0% { opacity: 0; scale: 2; } 60% { opacity: 1; scale: .92; } 100% { opacity: 1; scale: 1; } }
+.vr.pequeno .vr-legenda { display: none; }
+.vr.pequeno .vr-nome { display: none; }
+.vr.pequeno .vr-carimbo { font-size: calc(var(--d) * .036); top: -16%; right: -34%; }
+
+/* ---------- celular ---------- */
+@media (max-width: 639px) {
+  .vr { --d: min(94vw, 26rem); height: calc(var(--d) * .56); }
+  .vr.pequeno { --d: min(70vw, 16rem); }
+  .vr-folheto { width: calc(var(--d) * min(.2, .92 / var(--n))); }
+  .vr-nome { font-size: calc(var(--d) * .026); }
+  .vr-legenda { font-size: calc(var(--d) * .04); }
+  .vr-carimbo { font-size: calc(var(--d) * .034); }
+  .cd-livro { top: 20%; bottom: 20%; width: 45%; }
+  .cd-versos { gap: .4em; }
+  .cd-carimbo { width: 24%; height: 26%; }
+  .pt-tipos, .pt-friso { display: none; }
+  .pt-gravura { opacity: calc(var(--pt-gravura-forca) * .7); }
+}
+
+/* ---------- "reduzir animações": o varal fica parado; a carta só mostra o valor e o sorteio para direto ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body[data-tema="portugues"] .carta.virando { transform: none; }
+  .vr-folheto, .vr-folheto.sacode .vr-capa { animation: none; }
+}

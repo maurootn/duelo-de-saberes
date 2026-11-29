@@ -1,0 +1,422 @@
+[
+  {
+    "id": "teste-por-1-01",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "linguagem, comunicação e funções da linguagem",
+    "valor": 100,
+    "enunciado": "Qual função da linguagem predomina num texto centrado nos sentimentos de quem fala?",
+    "alternativas": [
+      "Conativa (apelativa)",
+      "Emotiva (expressiva)",
+      "Referencial",
+      "Metalinguística"
+    ],
+    "correta": 1,
+    "explicacao": "A função emotiva põe em destaque o emissor: suas emoções, opiniões e estados de espírito.",
+    "justificativa_nivel": "Lembrar uma função da linguagem",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-02",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "literatura: Trovadorismo, Humanismo, Classicismo, Quinhentismo, Barroco e Arcadismo",
+    "valor": 100,
+    "enunciado": "Que escola literária tem as cantigas de amor e de amigo como principais textos?",
+    "alternativas": [
+      "Trovadorismo",
+      "Arcadismo",
+      "Classicismo",
+      "Barroco"
+    ],
+    "correta": 0,
+    "explicacao": "As cantigas trovadorescas (de amor, de amigo, de escárnio e de maldizer) marcam a literatura medieval portuguesa.",
+    "justificativa_nivel": "Lembrar a produção de uma escola literária",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-03",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "fonologia, ortografia e acentuação",
+    "valor": 100,
+    "enunciado": "Qual destas palavras é proparoxítona?",
+    "alternativas": [
+      "Saci",
+      "Lâmpada",
+      "Café",
+      "Caderno"
+    ],
+    "correta": 1,
+    "explicacao": "Proparoxítona tem a sílaba tônica na antepenúltima: LÂM-pa-da. Café e saci são oxítonas; caderno, paroxítona.",
+    "justificativa_nivel": "Lembrar a classificação pela sílaba tônica",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-04",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "estrutura e formação de palavras",
+    "valor": 100,
+    "enunciado": "Como se chama o processo que forma \"infeliz\" a partir de \"feliz\"?",
+    "alternativas": [
+      "Composição por justaposição",
+      "Derivação prefixal",
+      "Composição por aglutinação",
+      "Derivação sufixal"
+    ],
+    "correta": 1,
+    "explicacao": "O prefixo in- foi acrescentado antes do radical: derivação prefixal.",
+    "justificativa_nivel": "Lembrar o nome de um processo de formação",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-05",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "variação linguística",
+    "valor": 200,
+    "enunciado": "Por que dizer \"macaxeira\" no Nordeste e \"aipim\" no Sul não é erro?",
+    "alternativas": [
+      "Uma das duas palavras é estrangeira",
+      "Só a forma que está no dicionário é certa",
+      "São variações regionais da mesma língua",
+      "As duas palavras têm sentidos diferentes"
+    ],
+    "correta": 2,
+    "explicacao": "Os dois nomes indicam a mesma raiz em regiões diferentes: é variação regional (diatópica), não erro.",
+    "justificativa_nivel": "Explicar um tipo de variação",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-06",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "gêneros textuais",
+    "valor": 200,
+    "enunciado": "Por que a bula de remédio é considerada um texto injuntivo?",
+    "alternativas": [
+      "Descreve os sentimentos do autor",
+      "Conta uma história com personagens",
+      "Orienta o leitor sobre como agir e usar o produto",
+      "Defende uma opinião com argumentos"
+    ],
+    "correta": 2,
+    "explicacao": "Texto injuntivo dá instruções e orientações (uso, dose, cuidados), com verbos no imperativo ou no infinitivo.",
+    "justificativa_nivel": "Explicar a tipologia de um gênero",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-07",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "literatura: Trovadorismo, Humanismo, Classicismo, Quinhentismo, Barroco e Arcadismo",
+    "valor": 200,
+    "enunciado": "Por que a Carta de Pero Vaz de Caminha é vista como texto de informação, e não como ficção?",
+    "alternativas": [
+      "Foi escrita em versos para ser cantada",
+      "Inventa personagens e aventuras fantásticas",
+      "Defende a fé católica contra os protestantes",
+      "Relata ao rei o que os portugueses viram na nova terra"
+    ],
+    "correta": 3,
+    "explicacao": "No Quinhentismo, a literatura de informação descreve a terra e os povos encontrados para informar a Coroa portuguesa.",
+    "justificativa_nivel": "Explicar a classificação de um texto do Quinhentismo",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-08",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "fonologia, ortografia e acentuação",
+    "valor": 200,
+    "enunciado": "Na palavra \"chuva\", quantas letras e quantos fonemas há?",
+    "alternativas": [
+      "4 letras e 4 fonemas",
+      "5 letras e 4 fonemas",
+      "5 letras e 5 fonemas",
+      "5 letras e 3 fonemas"
+    ],
+    "correta": 1,
+    "explicacao": "C-H-U-V-A são 5 letras, mas o dígrafo \"ch\" representa um só som: /ʃ/ /u/ /v/ /a/, 4 fonemas.",
+    "justificativa_nivel": "Reconhecer a diferença entre letra e fonema",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-09",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "figuras de linguagem",
+    "valor": 300,
+    "enunciado": "Em \"Choveram críticas ao novo prefeito\", que figura de linguagem aparece?",
+    "alternativas": [
+      "Eufemismo",
+      "Comparação",
+      "Antítese",
+      "Metáfora"
+    ],
+    "correta": 3,
+    "explicacao": "As críticas são apresentadas como chuva, sem conectivo de comparação: é uma metáfora.",
+    "justificativa_nivel": "Aplicar o conceito a uma frase do dia a dia",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-10",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "linguagem, comunicação e funções da linguagem",
+    "valor": 300,
+    "enunciado": "Num anúncio: \"Venha você também para o lado certo do sabor!\". Qual função da linguagem predomina, e por quê?",
+    "alternativas": [
+      "Emotiva, pois mostra os sentimentos do anunciante",
+      "Referencial, pois informa dados objetivos",
+      "Conativa, pois tenta convencer o leitor",
+      "Poética, pois todos os versos rimam"
+    ],
+    "correta": 2,
+    "explicacao": "O verbo no imperativo (venha) e o vocativo (você) buscam agir sobre o receptor: função conativa.",
+    "justificativa_nivel": "Aplicar as funções da linguagem a um anúncio",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-11",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "fonologia, ortografia e acentuação",
+    "valor": 300,
+    "enunciado": "Por que \"saúde\" leva acento e \"saudade\" não?",
+    "alternativas": [
+      "Saúde é proparoxítona e saudade é paroxítona",
+      "Toda palavra terminada em e leva acento",
+      "Saudade é palavra estrangeira",
+      "Em saúde, o u é tônico e forma hiato com o a"
+    ],
+    "correta": 3,
+    "explicacao": "Leva acento o i ou o u tônico que forma hiato com a vogal anterior: sa-Ú-de. Em sau-da-de há ditongo e a tônica é \"da\".",
+    "justificativa_nivel": "Aplicar uma regra de acentuação",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-12",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "estrutura e formação de palavras",
+    "valor": 300,
+    "enunciado": "\"Passatempo\" e \"planalto\" são palavras compostas. Qual é a diferença entre elas?",
+    "alternativas": [
+      "As duas são formadas por derivação sufixal",
+      "Planalto é derivação prefixal de alto",
+      "Passatempo junta sem perda; planalto perde sons (aglutinação)",
+      "Passatempo é aglutinação e planalto, justaposição"
+    ],
+    "correta": 2,
+    "explicacao": "Em passa + tempo nada se perde (justaposição); em plano + alto some o \"o\" de plano (aglutinação).",
+    "justificativa_nivel": "Aplicar os tipos de composição",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-13",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "literatura: Trovadorismo, Humanismo, Classicismo, Quinhentismo, Barroco e Arcadismo",
+    "valor": 400,
+    "enunciado": "Gregório de Matos escreveu sobre o pecador que pede perdão a Deus e, ao mesmo tempo, se sente indigno dele. Que traço barroco isso mostra?",
+    "alternativas": [
+      "A valorização da vida simples no campo",
+      "A objetividade e a descrição científica",
+      "O conflito entre opostos, como fé e pecado",
+      "O nacionalismo e a exaltação do índio"
+    ],
+    "correta": 2,
+    "explicacao": "O Barroco vive a tensão entre o céu e a terra, a culpa e a salvação, expressa em antíteses e paradoxos.",
+    "justificativa_nivel": "Relacionar o tema do poema com a estética barroca",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-14",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "figuras de linguagem",
+    "valor": 400,
+    "enunciado": "No verso de Camões \"Amor é fogo que arde sem se ver\", que figuras de linguagem se combinam?",
+    "alternativas": [
+      "Metonímia e eufemismo",
+      "Metáfora e paradoxo",
+      "Onomatopeia e ironia",
+      "Comparação e hipérbole"
+    ],
+    "correta": 1,
+    "explicacao": "\"Amor é fogo\" é metáfora; um fogo que arde sem ser visto junta ideias que se contradizem: paradoxo.",
+    "justificativa_nivel": "Interpretar um verso e identificar duas figuras",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-15",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "literatura: Trovadorismo, Humanismo, Classicismo, Quinhentismo, Barroco e Arcadismo",
+    "valor": 400,
+    "enunciado": "Poetas árcades usavam nomes de pastores e elogiavam a vida no campo (fugere urbem). O que isso revela sobre o movimento?",
+    "alternativas": [
+      "Rejeitava toda influência da Antiguidade",
+      "Buscava simplicidade e equilíbrio, contra os exageros barrocos",
+      "Queria ensinar técnicas de agricultura",
+      "Defendia a vida agitada das grandes cidades"
+    ],
+    "correta": 1,
+    "explicacao": "O Arcadismo retoma modelos clássicos e o ideal pastoril, opondo a vida simples e racional ao rebuscamento barroco.",
+    "justificativa_nivel": "Relacionar características a um projeto estético",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-16",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "variação linguística",
+    "valor": 400,
+    "enunciado": "No grupo de amigos, alguém escreve \"vc vem hj?\"; no e-mail ao diretor, \"Você virá hoje?\". O que isso mostra?",
+    "alternativas": [
+      "Que a primeira forma é sempre errada",
+      "Que abreviações são proibidas na língua",
+      "Que a escrita formal não muda com o contexto",
+      "A adequação da linguagem à situação e ao interlocutor"
+    ],
+    "correta": 3,
+    "explicacao": "Cada situação pede um registro: informal entre amigos, formal com o diretor. Saber escolher é competência linguística.",
+    "justificativa_nivel": "Relacionar registro, situação e interlocutor",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-17",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "literatura: Trovadorismo, Humanismo, Classicismo, Quinhentismo, Barroco e Arcadismo",
+    "valor": 500,
+    "enunciado": "No Auto da Barca do Inferno, de Gil Vicente, o fidalgo e o frade são condenados. Que crítica e que gênero de texto isso caracteriza?",
+    "alternativas": [
+      "Crítica à vida no campo, num soneto",
+      "Elogio da nobreza, num poema épico",
+      "Crítica aos vícios de várias classes, num texto teatral",
+      "Defesa do clero, num sermão religioso"
+    ],
+    "correta": 2,
+    "explicacao": "Gil Vicente (Humanismo) satiriza a ganância, a vaidade e a hipocrisia de nobres, clérigos e outros tipos sociais em autos, peças de teatro.",
+    "justificativa_nivel": "Várias etapas: interpretar a situação, a crítica e o gênero",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-18",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "estrutura e formação de palavras",
+    "valor": 500,
+    "enunciado": "Em \"desigualdade\", quais são o prefixo, o radical e o sufixo, e que processo formou a palavra?",
+    "alternativas": [
+      "des-, igual, -dade: derivação parassintética",
+      "des-, igualda, -de: derivação sufixal",
+      "des-, igual, -dade: derivação prefixal e sufixal",
+      "de-, sigual, -dade: composição por justaposição"
+    ],
+    "correta": 2,
+    "explicacao": "Existe \"desigual\" e existe \"igualdade\": os afixos não entraram ao mesmo tempo, então não é parassintética, e sim prefixal e sufixal.",
+    "justificativa_nivel": "Várias etapas: segmentar a palavra e testar a parassíntese",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-19",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "literatura: Trovadorismo, Humanismo, Classicismo, Quinhentismo, Barroco e Arcadismo",
+    "valor": 500,
+    "enunciado": "Os Lusíadas narram a viagem de Vasco da Gama em decassílabos e oitava rima, com deuses do Olimpo. Que escola, gênero e influência isso mostra?",
+    "alternativas": [
+      "Barroco, gênero lírico, influência medieval",
+      "Arcadismo, gênero dramático, influência indígena",
+      "Trovadorismo, gênero satírico, influência árabe",
+      "Classicismo, gênero épico, influência greco-romana"
+    ],
+    "correta": 3,
+    "explicacao": "Camões imita a epopeia clássica (Homero, Virgílio): narrativa heroica em versos, mitologia greco-romana e forma rigorosa do Classicismo.",
+    "justificativa_nivel": "Várias etapas: identificar escola, gênero e influência",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-por-1-20",
+    "modo": "sala",
+    "disciplina": "portugues",
+    "serie": 1,
+    "assunto": "fonologia, ortografia e acentuação",
+    "valor": 500,
+    "enunciado": "\"Tórax\", \"fácil\" e \"açúcar\" levam acento pela mesma razão. Qual é ela?",
+    "alternativas": [
+      "São paroxítonas terminadas em x, l e r",
+      "São proparoxítonas",
+      "São oxítonas terminadas em consoante",
+      "Têm hiato na sílaba tônica"
+    ],
+    "correta": 0,
+    "explicacao": "TÓ-rax, FÁ-cil e a-ÇÚ-car têm a tônica na penúltima sílaba e terminam em x, l e r: paroxítonas com essas terminações são acentuadas.",
+    "justificativa_nivel": "Várias etapas: achar a tônica de cada palavra e a regra comum",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  }
+]

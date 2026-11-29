@@ -5,7 +5,7 @@
     {"id": "quimica", "nome": "Química", "pronta": true, "tema": true, "questoes": ["dados/questoes/quimica-1.json"]},
     {"id": "fisica", "nome": "Física", "pronta": true, "tema": true, "questoes": ["dados/questoes/teste-fisica-1.json"], "teste": true},
     {"id": "matematica", "nome": "Matemática", "pronta": true, "tema": true, "questoes": ["dados/questoes/teste-matematica-1.json"], "teste": true},
-    {"id": "portugues", "nome": "Língua Portuguesa", "pronta": false, "tema": false, "questoes": []},
+    {"id": "portugues", "nome": "Língua Portuguesa", "pronta": true, "tema": true, "questoes": ["dados/questoes/teste-portugues-1.json"], "teste": true},
     {"id": "ingles", "nome": "Língua Inglesa", "pronta": false, "tema": false, "questoes": []},
     {"id": "geografia", "nome": "Geografia", "pronta": true, "tema": true, "questoes": ["dados/questoes/teste-geografia-1.json"], "teste": true},
     {"id": "historia", "nome": "História", "pronta": true, "tema": true, "questoes": ["dados/questoes/teste-historia-1.json"], "teste": true}
