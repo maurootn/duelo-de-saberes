@@ -1,0 +1,422 @@
+[
+  {
+    "id": "teste-mat-1-01",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "conjuntos e conjuntos numéricos",
+    "valor": 100,
+    "enunciado": "Qual destes números é irracional?",
+    "alternativas": [
+      "1/3",
+      "0,75",
+      "√2",
+      "−3"
+    ],
+    "correta": 2,
+    "explicacao": "√2 não pode ser escrito como fração de inteiros: sua expansão decimal é infinita e não periódica.",
+    "justificativa_nivel": "Lembrar a definição de número irracional",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-02",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "funções (conceito, afim, quadrática, modular)",
+    "valor": 100,
+    "enunciado": "Na função f(x) = 3x + 5, qual é o coeficiente angular?",
+    "alternativas": [
+      "5",
+      "8",
+      "15",
+      "3"
+    ],
+    "correta": 3,
+    "explicacao": "Em f(x) = ax + b, o coeficiente angular é a (aqui, 3) e o linear é b (aqui, 5).",
+    "justificativa_nivel": "Lembrar um termo da função afim",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-03",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "sequências (PA e PG)",
+    "valor": 100,
+    "enunciado": "Na sequência 4, 7, 10, 13, ..., qual é a razão?",
+    "alternativas": [
+      "4",
+      "3",
+      "13",
+      "7"
+    ],
+    "correta": 1,
+    "explicacao": "Numa PA, a razão é a diferença entre um termo e o anterior: 7 − 4 = 3.",
+    "justificativa_nivel": "Lembrar o que é a razão de uma PA",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-04",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "trigonometria no triângulo retângulo",
+    "valor": 100,
+    "enunciado": "No triângulo retângulo, o seno de um ângulo agudo é a razão entre:",
+    "alternativas": [
+      "Hipotenusa e cateto oposto",
+      "Cateto oposto e cateto adjacente",
+      "Cateto oposto e hipotenusa",
+      "Cateto adjacente e hipotenusa"
+    ],
+    "correta": 2,
+    "explicacao": "Seno = cateto oposto ÷ hipotenusa. Cateto adjacente ÷ hipotenusa é o cosseno; oposto ÷ adjacente, a tangente.",
+    "justificativa_nivel": "Lembrar uma razão trigonométrica",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-05",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "funções (conceito, afim, quadrática, modular)",
+    "valor": 200,
+    "enunciado": "Por que o gráfico de f(x) = −x² + 4 tem a concavidade voltada para baixo?",
+    "alternativas": [
+      "A função não tem raízes reais",
+      "O coeficiente de x² é negativo",
+      "O termo independente é positivo",
+      "O vértice está sobre o eixo x"
+    ],
+    "correta": 1,
+    "explicacao": "Na quadrática, o sinal de a decide a concavidade: a < 0 abre para baixo. Aqui a = −1.",
+    "justificativa_nivel": "Explicar o papel de um coeficiente",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-06",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "função exponencial e logaritmo",
+    "valor": 200,
+    "enunciado": "Por que a função f(x) = 2ˣ é crescente?",
+    "alternativas": [
+      "Porque a base é um número par",
+      "Porque toda função exponencial cresce",
+      "Porque a base 2 é maior que 1",
+      "Porque o expoente é sempre positivo"
+    ],
+    "correta": 2,
+    "explicacao": "A exponencial aˣ cresce quando a > 1 e decresce quando 0 < a < 1, como (1/2)ˣ.",
+    "justificativa_nivel": "Explicar o critério de crescimento da exponencial",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-07",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "conjuntos e conjuntos numéricos",
+    "valor": 200,
+    "enunciado": "O que significa dizer que o conjunto A está contido no conjunto B?",
+    "alternativas": [
+      "A e B não têm elementos em comum",
+      "A e B têm exatamente os mesmos elementos",
+      "B tem menos elementos que A",
+      "Todo elemento de A também é elemento de B"
+    ],
+    "correta": 3,
+    "explicacao": "A ⊂ B quer dizer que A é subconjunto de B: não há elemento de A fora de B.",
+    "justificativa_nivel": "Explicar o conceito de inclusão",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-08",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "matemática financeira (porcentagem, juros simples e compostos)",
+    "valor": 200,
+    "enunciado": "Qual é a diferença entre juros simples e juros compostos?",
+    "alternativas": [
+      "Nos simples, os juros incidem sobre o montante anterior",
+      "Nos compostos, os juros de cada período passam a render juros",
+      "Nos compostos, os juros são sempre menores",
+      "Nos simples, a taxa muda a cada período"
+    ],
+    "correta": 1,
+    "explicacao": "Nos simples, os juros saem sempre do capital inicial; nos compostos, de um montante que já inclui os juros anteriores.",
+    "justificativa_nivel": "Reconhecer a diferença entre dois conceitos",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-09",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "matemática financeira (porcentagem, juros simples e compostos)",
+    "valor": 300,
+    "enunciado": "Uma camiseta de R$ 80,00 está com 15% de desconto. Quanto ela passa a custar?",
+    "alternativas": [
+      "R$ 65,00",
+      "R$ 72,00",
+      "R$ 68,00",
+      "R$ 12,00"
+    ],
+    "correta": 2,
+    "explicacao": "15% de 80 é 12; 80 − 12 = 68. Ou direto: 80 × 0,85 = 68.",
+    "justificativa_nivel": "Aplicar porcentagem numa compra",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-10",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "funções (conceito, afim, quadrática, modular)",
+    "valor": 300,
+    "enunciado": "Um táxi cobra R$ 5,00 de bandeirada mais R$ 2,50 por quilômetro. Quanto custa uma corrida de 8 km?",
+    "alternativas": [
+      "R$ 20,00",
+      "R$ 22,50",
+      "R$ 45,00",
+      "R$ 25,00"
+    ],
+    "correta": 3,
+    "explicacao": "É uma função afim: P(x) = 5 + 2,5x. Para x = 8: 5 + 20 = 25 reais.",
+    "justificativa_nivel": "Aplicar a função afim a uma situação do dia a dia",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-11",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "trigonometria no triângulo retângulo",
+    "valor": 300,
+    "enunciado": "Uma escada de 10 m apoiada num muro faz 30° com o chão. A que altura do muro ela toca? (sen 30° = 0,5)",
+    "alternativas": [
+      "20 m",
+      "5 m",
+      "8,7 m",
+      "10 m"
+    ],
+    "correta": 1,
+    "explicacao": "A altura é o cateto oposto ao ângulo de 30°: 10 × sen 30° = 10 × 0,5 = 5 m.",
+    "justificativa_nivel": "Aplicar o seno a uma situação concreta",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-12",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "sequências (PA e PG)",
+    "valor": 300,
+    "enunciado": "Uma colônia de bactérias dobra a cada hora. Começando com 100 bactérias, quantas haverá após 5 horas?",
+    "alternativas": [
+      "500",
+      "1.600",
+      "1.000",
+      "3.200"
+    ],
+    "correta": 3,
+    "explicacao": "É uma PG de razão 2: 100 × 2⁵ = 100 × 32 = 3.200. (1.600 é o valor após 4 horas.)",
+    "justificativa_nivel": "Aplicar a PG a um crescimento real",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-13",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "funções (conceito, afim, quadrática, modular)",
+    "valor": 400,
+    "enunciado": "A altura de uma bola é h(t) = −5t² + 20t, com h em metros e t em segundos. Qual é a altura máxima?",
+    "alternativas": [
+      "15 m",
+      "40 m",
+      "20 m",
+      "2 m"
+    ],
+    "correta": 2,
+    "explicacao": "O máximo está no vértice: t = −20 ÷ (2 × −5) = 2 s. h(2) = −20 + 40 = 20 m. (2 é o tempo, não a altura.)",
+    "justificativa_nivel": "Relacionar o vértice da parábola com a situação",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-14",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "matemática financeira (porcentagem, juros simples e compostos)",
+    "valor": 400,
+    "enunciado": "R$ 1.000,00 ficam aplicados a 10% ao mês por 2 meses. Quanto os juros compostos rendem a mais que os simples?",
+    "alternativas": [
+      "R$ 0,00",
+      "R$ 100,00",
+      "R$ 10,00",
+      "R$ 21,00"
+    ],
+    "correta": 2,
+    "explicacao": "Simples: 2 × 100 = 200. Compostos: 1.000 × 1,1² = 1.210, juros de 210. Diferença: R$ 10,00.",
+    "justificativa_nivel": "Relacionar e comparar dois regimes de juros",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-15",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "funções (conceito, afim, quadrática, modular)",
+    "valor": 400,
+    "enunciado": "Uma vela de 20 cm queima num ritmo constante e, depois de 3 horas, mede 14 cm. Quantas horas, desde o início, ela leva para acabar?",
+    "alternativas": [
+      "7 horas",
+      "14 horas",
+      "9 horas",
+      "10 horas"
+    ],
+    "correta": 3,
+    "explicacao": "Perde 6 cm em 3 h, ou 2 cm por hora. Os 20 cm acabam em 20 ÷ 2 = 10 h. (7 h é o que falta depois das 3 primeiras.)",
+    "justificativa_nivel": "Interpretar dados para montar uma função afim",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-16",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "função exponencial e logaritmo",
+    "valor": 400,
+    "enunciado": "Sabendo que log 2 ≈ 0,3, quanto vale log 40?",
+    "alternativas": [
+      "1,6",
+      "1,2",
+      "0,7",
+      "6,0"
+    ],
+    "correta": 0,
+    "explicacao": "log 40 = log 4 + log 10 = 2 × log 2 + 1 = 0,6 + 1 = 1,6.",
+    "justificativa_nivel": "Relacionar duas propriedades do logaritmo",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-17",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "sequências (PA e PG)",
+    "valor": 500,
+    "enunciado": "Um atleta corre 2 km no 1º dia e aumenta 0,5 km a cada dia. Quantos quilômetros terá corrido no total ao fim de 10 dias?",
+    "alternativas": [
+      "42,5 km",
+      "25 km",
+      "6,5 km",
+      "45 km"
+    ],
+    "correta": 0,
+    "explicacao": "É uma PA: a₁₀ = 2 + 9 × 0,5 = 6,5 km. Soma: (2 + 6,5) × 10 ÷ 2 = 42,5 km. (6,5 é só o 10º dia.)",
+    "justificativa_nivel": "Várias etapas: termo geral e depois a soma da PA",
+    "tempo": 45,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-18",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "trigonometria no triângulo retângulo",
+    "valor": 500,
+    "enunciado": "De um ponto a 30 m da base de um prédio, uma pessoa vê o topo sob 60°. Seus olhos estão a 1,5 m do chão. Qual a altura do prédio? (tg 60° ≈ 1,73)",
+    "alternativas": [
+      "31,5 m",
+      "53,4 m",
+      "51,9 m",
+      "17,3 m"
+    ],
+    "correta": 1,
+    "explicacao": "Acima dos olhos: 30 × 1,73 = 51,9 m. Somando a altura dos olhos: 51,9 + 1,5 = 53,4 m.",
+    "justificativa_nivel": "Várias etapas: escolher a razão, calcular e somar a altura do observador",
+    "tempo": 45,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-19",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "funções (conceito, afim, quadrática, modular)",
+    "valor": 500,
+    "enunciado": "O lucro de uma loja é L(x) = −x² + 40x − 300, em que x é o número de peças vendidas. Para quantas peças o lucro é zero e para quantas é máximo?",
+    "alternativas": [
+      "Zero com 15 e 25 peças; máximo com 20",
+      "Zero com 10 e 30 peças; máximo com 20",
+      "Zero com 20 peças; máximo com 30",
+      "Zero com 10 e 30 peças; máximo com 40"
+    ],
+    "correta": 1,
+    "explicacao": "Raízes de x² − 40x + 300 = 0: x = 10 e x = 30. O máximo está no vértice, a média das raízes: x = 20.",
+    "justificativa_nivel": "Várias etapas: resolver a equação, achar o vértice e interpretar",
+    "tempo": 45,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-mat-1-20",
+    "modo": "sala",
+    "disciplina": "matematica",
+    "serie": 1,
+    "assunto": "função exponencial e logaritmo",
+    "valor": 500,
+    "enunciado": "Um carro de R$ 50.000,00 perde 20% do valor a cada ano. Depois de quantos anos ele vale R$ 25.600,00?",
+    "alternativas": [
+      "5 anos",
+      "2 anos",
+      "4 anos",
+      "3 anos"
+    ],
+    "correta": 3,
+    "explicacao": "V = 50.000 × 0,8ⁿ. 25.600 ÷ 50.000 = 0,512 = 0,8³. Logo, n = 3 anos.",
+    "justificativa_nivel": "Várias etapas: modelar a perda, montar a razão e reconhecer a potência",
+    "tempo": 45,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  }
+]

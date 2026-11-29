@@ -1,0 +1,278 @@
+/* Duelo de Saberes 2.0 · Tema de Matemática (Fase 5)
+   Universo: caderno quadriculado, geometria e tangram. Cores: grafite e vermelho de correção.
+   Duas versões: escuro (folha grafite) e sala clara (folha branca quadriculada).
+   Só muda o que o plano manda mudar por tema: fundo, verso das cartas, revelação do valor, tela do passe e fonte dos títulos.
+   Tabuleiro, placar, cronômetro e especiais ficam no mesmo lugar. */
+
+/* ---------- fontes dos títulos (Google Fonts, licença OFL, embutidas) ---------- */
+@font-face { font-family: "Kalam Titulo"; src: url("../../fontes/kalam-latin-700-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Righteous"; src: url("../../fontes/righteous-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* ---------- variáveis: folha grafite ---------- */
+body[data-tema="matematica"] {
+  --fonte-titulo: "Kalam Titulo", "Bungee", "Arial Black", sans-serif;
+  --fundo: #1A1D24; --fundo-2: #262A33;
+  --painel-solido: #22262F;
+  --tinta: #F2F3F6; --tinta-suave: #B5BAC6;
+  --borda: rgba(240, 70, 76, .42); --borda-forte: #F0464C;
+  --acento-claro: #FFC9CB; --acento: #F0464C; --acento-escuro: #9E1218; --sobre-acento: #FFFFFF;
+  --quente: #F0464C;
+  --verso-1: #343944; --verso-2: #22262E;
+  --luz: 230, 235, 245; --forca-luz: .12;
+  --logo-a1: #FFFFFF; --logo-a2: #C9CED8; --logo-a3: #6B7180; --logo-b1: #FF8A8E; --logo-b2: #C8141C; --logo-traco: #1A1D24;
+  --brilho: 0 0 1.2rem rgba(240, 70, 76, .3);
+  --titulo: linear-gradient(180deg, #FFFFFF 10%, #FFD6D8 55%, #F0464C 100%);
+  /* próprias do tema */
+  --mt-grade: rgba(255, 255, 255, .055); --mt-grade-forte: rgba(255, 255, 255, .11);
+  --mt-lapis: #C9CED8; --mt-lapis-forca: .32; --mt-vermelho: #F0464C;
+  --mt-papel: #2A2E37; --mt-papel-grade: rgba(255, 255, 255, .07);
+  --mt-borda: rgba(0, 0, 0, .55);
+}
+body[data-tema="matematica"][data-fonte="b"] { --fonte-titulo: "Righteous", "Bungee", "Arial Black", sans-serif; }
+
+/* ---------- variáveis: folha branca (sala clara) ---------- */
+body[data-tema="matematica"][data-modo="claro"] {
+  --fundo: #FBFBF6; --fundo-2: #EEF0E6;
+  --painel: #FFFFFF; --painel-2: #F7F8F2; --painel-solido: #FFFFFF;
+  --tinta: #1E222A; --tinta-suave: #525866;
+  --borda: rgba(210, 30, 38, .38); --borda-forte: #D21E26;
+  --acento: #D21E26; --acento-escuro: #8A0E13; --sobre-acento: #FFFFFF; --acento-claro: #FF8F94;
+  --quente: #D21E26;
+  --verso-1: #FFFFFF; --verso-2: #F1F3EA;
+  --prata: #1E222A; --prata-escura: #525866;
+  --ficha-traco: #1E222A;
+  --luz: 255, 255, 255; --forca-luz: .7;
+  --brilho: 0 0 0 rgba(0, 0, 0, 0);
+  --sombra: 0 .4rem 1rem rgba(30, 34, 42, .16);
+  --titulo: linear-gradient(180deg, #E0333A, #8A0E13);
+  --logo-traco: #FFFFFF;
+  --mt-grade: rgba(60, 110, 170, .16); --mt-grade-forte: rgba(60, 110, 170, .3);
+  --mt-lapis: #3A3F4A; --mt-lapis-forca: .4; --mt-vermelho: #D21E26;
+  --mt-papel: #FFFFFF; --mt-papel-grade: rgba(60, 110, 170, .18);
+  --mt-borda: rgba(120, 125, 110, .25);
+}
+
+/* ---------- fundo: folha de caderno quadriculado ---------- */
+body[data-tema="matematica"] .tabuleiro, body[data-tema="matematica"] .pergunta { background: var(--fundo); }
+.mt-folha { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--fundo); color: var(--mt-lapis); }
+.mt-quadriculado {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(var(--mt-grade-forte) .08rem, transparent .08rem) 0 0 / 6rem 6rem,
+    linear-gradient(90deg, var(--mt-grade-forte) .08rem, transparent .08rem) 0 0 / 6rem 6rem,
+    linear-gradient(var(--mt-grade) .06rem, transparent .06rem) 0 0 / 1.2rem 1.2rem,
+    linear-gradient(90deg, var(--mt-grade) .06rem, transparent .06rem) 0 0 / 1.2rem 1.2rem;
+}
+.mt-margem { position: absolute; top: 0; bottom: 0; left: 4.2rem; width: .14rem; background: var(--mt-vermelho); opacity: .55; box-shadow: .3rem 0 0 color-mix(in srgb, var(--mt-vermelho) 40%, transparent); }
+.mt-luz { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 42%, rgba(var(--luz), var(--forca-luz)), transparent 70%), radial-gradient(ellipse at 50% 50%, transparent 60%, var(--mt-borda)); }
+.mt-rabisco { position: absolute; opacity: var(--mt-lapis-forca); }
+.mt-rabisco svg, .mt-solta svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mt-rotulo { font: italic 700 14px "Atkinson Hyperlegible", sans-serif; fill: currentColor; }
+.mt-escrita { font: 700 24px "Kalam Titulo", "Atkinson Hyperlegible", cursive; fill: currentColor; }
+.mt-vermelho { stroke: var(--mt-vermelho); }
+.mt-ponto { fill: var(--mt-vermelho); }
+.mt-solta { position: absolute; opacity: calc(var(--mt-lapis-forca) * .6); animation: mt-deriva var(--t) ease-in-out infinite alternate; }
+.mt-solta[style*="--k:1"] { filter: blur(.06rem); }
+.mt-solta[style*="--k:2"] { filter: blur(.14rem); opacity: calc(var(--mt-lapis-forca) * .45); }
+@keyframes mt-deriva { 0% { transform: translate(0, 0) rotate(-12deg); } 50% { transform: translate(1.4rem, -1rem) rotate(8deg); } 100% { transform: translate(-1rem, .9rem) rotate(-2deg); } }
+.mt-peca { stroke: rgba(255, 255, 255, .7); stroke-width: 2; stroke-linejoin: round; }
+.mt-cor-a { fill: #E5262E; } .mt-cor-b { fill: #2F6FDE; } .mt-cor-c { fill: #F2B523; } .mt-cor-d { fill: #1FA66A; }
+.mt-cor-e { fill: #8E4FD6; } .mt-cor-f { fill: #F07A22; } .mt-cor-g { fill: #19A7B8; }
+/* régua no pé da folha, em centímetros */
+.mt-regua {
+  position: absolute; left: 6%; right: 6%; bottom: 0; height: 2.2rem; opacity: calc(var(--mt-lapis-forca) * 1.4);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--mt-lapis) 22%, transparent), color-mix(in srgb, var(--mt-lapis) 8%, transparent));
+  border: .1rem solid var(--mt-lapis); border-bottom: 0; border-radius: .3rem .3rem 0 0;
+}
+.mt-regua i { position: absolute; top: 0; width: .08rem; height: .55rem; background: var(--mt-lapis); }
+.mt-regua i.grande { height: .95rem; }
+.mt-regua b { position: absolute; top: 1rem; left: 50%; transform: translateX(-50%); font-size: .62rem; color: var(--mt-lapis); }
+
+body[data-tema="matematica"] .barra { background: linear-gradient(180deg, #2C3039, #1A1D24); border-bottom-color: #F0464C; }
+body[data-tema="matematica"][data-modo="claro"] .barra { background: linear-gradient(180deg, #343944, #1E222A); }
+body[data-tema="matematica"] .telao::before, body[data-tema="matematica"] .telao::after { display: none; }
+body[data-tema="matematica"] .telao { border-radius: .4rem; }
+body[data-tema="matematica"] .sobre { background: radial-gradient(ellipse at 50% 40%, rgba(34, 38, 47, .9), rgba(8, 9, 12, .96)); }
+
+/* ---------- verso das cartas: folha quadriculada com margem e o número circulado a caneta ---------- */
+body[data-tema="matematica"] .carta { border-radius: .35rem; }
+body[data-tema="matematica"] .carta-verso, body[data-tema="matematica"] .carta-frente {
+  border-radius: .35rem; border: .12rem solid color-mix(in srgb, var(--mt-lapis) 55%, transparent);
+  box-shadow: .25rem .3rem 0 rgba(0, 0, 0, .35), 0 .6rem 1rem rgba(0, 0, 0, .3);
+}
+body[data-tema="matematica"] .carta-verso {
+  background:
+    linear-gradient(90deg, transparent 15%, var(--mt-vermelho) 15%, var(--mt-vermelho) calc(15% + .12rem), transparent calc(15% + .12rem)),
+    linear-gradient(var(--mt-papel-grade) .06rem, transparent .06rem) 0 0 / .8rem .8rem,
+    linear-gradient(90deg, var(--mt-papel-grade) .06rem, transparent .06rem) 0 0 / .8rem .8rem,
+    linear-gradient(170deg, var(--verso-1), var(--verso-2));
+}
+/* figura geométrica no canto, alternando entre as cartas */
+body[data-tema="matematica"] .carta-verso::before {
+  content: ""; position: absolute; top: 9%; right: 7%; width: 18%; aspect-ratio: 1; opacity: .7;
+  background: var(--mt-lapis);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+body[data-tema="matematica"] .carta:nth-child(4n + 2) .carta-verso::before { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); width: 15%; }
+body[data-tema="matematica"] .carta:nth-child(4n + 3) .carta-verso::before { clip-path: circle(48%); }
+body[data-tema="matematica"] .carta:nth-child(4n) .carta-verso::before { clip-path: polygon(25% 0, 100% 0, 75% 100%, 0 100%); width: 22%; }
+body[data-tema="matematica"] .carta-numero {
+  position: relative; background: none; border: 0; box-shadow: none; width: auto; height: auto;
+  color: var(--tinta); font-size: clamp(1.4rem, 5.4vmin, 3.4rem); text-shadow: none;
+}
+/* o círculo de caneta vermelha em volta do número */
+body[data-tema="matematica"] .carta-numero::after {
+  content: ""; position: absolute; left: 50%; top: 52%; width: 2.1em; height: 1.55em; transform: translate(-50%, -50%) rotate(-8deg);
+  border: .09em solid var(--mt-vermelho); border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%; opacity: .85;
+}
+body[data-tema="matematica"] .carta-frente {
+  background:
+    linear-gradient(var(--mt-papel-grade) .06rem, transparent .06rem) 0 0 / .8rem .8rem,
+    linear-gradient(90deg, var(--mt-papel-grade) .06rem, transparent .06rem) 0 0 / .8rem .8rem,
+    #FFFFFF;
+  color: #C8141C; border-color: #C8141C;
+}
+body[data-tema="matematica"] .carta-frente .carta-valor { text-shadow: none; }
+body[data-tema="matematica"] button.carta:not(.virando):hover .carta-verso,
+body[data-tema="matematica"] .carta.marcada .carta-verso { box-shadow: .25rem .3rem 0 rgba(0, 0, 0, .35), 0 0 0 .2rem var(--mt-vermelho), 0 0 1.4rem rgba(240, 70, 76, .8); }
+body[data-tema="matematica"] .carta-usada { border-radius: .35rem; }
+
+/* ---------- revelação da carta: tangram ----------
+   A carta vai ao centro e vira um quadrado de tangram; as 7 peças se soltam e giram no ar, o contorno
+   vazio fica marcado em vermelho, as peças voltam uma a uma, o valor é escrito por cima e a carta mostra o número.
+   Dura 2,6 s, depois de 0,35 s de viagem até o centro. */
+body[data-tema="matematica"] .carta.virando {
+  z-index: 5; transform: translate(var(--tg-x, 0), var(--tg-y, 0)) scale(var(--tg-e, 1.08));
+  transition: transform .5s cubic-bezier(.3, 1.2, .5, 1);
+}
+body[data-tema="matematica"] .carta.virando .carta-giro { transform: none; z-index: 2; }
+body[data-tema="matematica"] .carta.virando .carta-verso { animation: tg-some .25s .1s both; }
+body[data-tema="matematica"] .carta.virando .carta-frente { transform: none; animation: tg-valor 2.6s .35s both; box-shadow: 0 .3rem 0 #8A0E13, 0 0 2rem rgba(255, 255, 255, .7); }
+body[data-tema="matematica"] .carta.virando.revelada .carta-verso { visibility: hidden; animation: none; }
+body[data-tema="matematica"] .carta.virando.revelada .carta-frente { animation: none; }
+@keyframes tg-some { to { opacity: 0; } }
+@keyframes tg-valor {
+  0%, 86% { opacity: 0; transform: scale(.85); }
+  94% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: none; }
+}
+.tangram { position: absolute; inset: -4%; z-index: 1; pointer-events: none; animation: tg-camada 2.6s .35s both; }
+.tangram svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 .4rem .7rem rgba(0, 0, 0, .45)); }
+@keyframes tg-camada { 0% { opacity: 0; } 6% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; } }
+.tg-peca {
+  stroke: #FFFFFF; stroke-width: 1.6; stroke-linejoin: round;
+  animation: tg-voa 2.6s calc(.35s + var(--k) * 35ms) cubic-bezier(.45, 0, .3, 1) both;
+}
+@keyframes tg-voa {
+  0%, 10% { transform: none; }
+  30% { transform: translate(calc(var(--vx) * .62), calc(var(--vy) * .62)) rotate(var(--vr)); }
+  50% { transform: translate(calc(var(--vx) * .7), calc(var(--vy) * .7)) rotate(calc(var(--vr) * 1.25)); }
+  72%, 100% { transform: none; }
+}
+.tg-contorno { fill: none; stroke: var(--mt-vermelho); stroke-width: 1.4; stroke-dasharray: 5 4; opacity: 0; animation: tg-contorno 2.6s .35s both; }
+@keyframes tg-contorno { 0%, 16% { opacity: 0; } 26%, 62% { opacity: .9; } 72%, 100% { opacity: 0; } }
+.tg-valor {
+  font-family: var(--fonte-titulo); font-size: 44px; fill: #FFFFFF; stroke: #1A1D24; stroke-width: 2.4; paint-order: stroke;
+  opacity: 0; animation: tg-escreve 2.6s .35s both; transform-origin: 100px 75px;
+}
+@keyframes tg-escreve { 0%, 72% { opacity: 0; transform: scale(.6) rotate(-6deg); } 80% { opacity: 1; transform: scale(1.1) rotate(-3deg); } 88%, 100% { opacity: 1; transform: rotate(-3deg); } }
+.tg-sublinha { fill: none; stroke: var(--mt-vermelho); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: tg-risca 2.6s .35s both; }
+@keyframes tg-risca { 0%, 78% { stroke-dashoffset: 100; } 88%, 100% { stroke-dashoffset: 0; } }
+
+/* ---------- tela do passe: plano cartesiano ---------- */
+.pc { --d: clamp(16rem, 58vmin, 32rem); --px: 50%; --py: 50%; --vel: 400ms; width: var(--d); height: var(--d); flex: none; transition: width .4s, height .4s; }
+.pc.pequeno { --d: clamp(10rem, 30vmin, 15rem); }
+.pc-folha {
+  position: relative; width: 100%; height: 100%; border-radius: .3rem;
+  background:
+    linear-gradient(var(--mt-papel-grade) .06rem, transparent .06rem) 0 0 / 10% 10%,
+    linear-gradient(90deg, var(--mt-papel-grade) .06rem, transparent .06rem) 0 0 / 10% 10%,
+    var(--mt-papel);
+  background-position: 5% 5%;
+  border: .1rem solid color-mix(in srgb, var(--mt-lapis) 45%, transparent);
+  box-shadow: .4rem .5rem 0 rgba(0, 0, 0, .3), 0 1rem 2.4rem rgba(0, 0, 0, .4);
+  transform: rotate(-1deg); animation: pc-entra .45s cubic-bezier(.2, 1.2, .4, 1) both;
+}
+@keyframes pc-entra { from { transform: rotate(-6deg) scale(.85); opacity: 0; } }
+.pc-eixos { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* os eixos são traçados de dentro para fora, a partir da origem */
+.pc-eixo { fill: none; stroke: var(--mt-lapis); stroke-width: .55; transform-origin: 50px 50px; animation: pc-traca-x .5s .2s ease-out both; }
+.pc-eixo-y { animation-name: pc-traca-y; animation-delay: .4s; }
+@keyframes pc-traca-x { from { transform: scaleX(0); } }
+@keyframes pc-traca-y { from { transform: scaleY(0); } }
+.pc-seta { fill: var(--mt-lapis); opacity: 0; animation: pc-aparece .2s .8s forwards; }
+@keyframes pc-aparece { to { opacity: 1; } }
+.pc-marca { position: absolute; display: block; background: var(--mt-lapis); opacity: .8; }
+.pc-mx { top: calc(50% - .25rem); width: .08rem; height: .5rem; }
+.pc-my { left: calc(50% - .25rem); height: .08rem; width: .5rem; }
+.pc-marca b { position: absolute; font-size: calc(var(--d) * .028); font-weight: 700; color: var(--tinta-suave); white-space: nowrap; }
+.pc-mx b { top: .55rem; left: 50%; transform: translateX(-50%); }
+.pc-my b { right: .75rem; top: 50%; transform: translateY(-50%); }
+.pc-eixo-nome { position: absolute; font: italic 700 calc(var(--d) * .045) "Atkinson Hyperlegible", sans-serif; color: var(--mt-lapis); }
+.pc-nx { right: 2.5%; top: calc(50% + .3rem); }
+.pc-ny { left: calc(50% + .5rem); top: 1%; }
+.pc-origem { position: absolute; left: calc(50% - 1.1rem); top: calc(50% + .2rem); font-size: calc(var(--d) * .028); font-weight: 700; color: var(--tinta-suave); }
+.pc-quadrante { position: absolute; font-family: var(--fonte-titulo); font-size: calc(var(--d) * .07); line-height: 1; color: var(--mt-vermelho); opacity: .35; }
+.pc-q1 { right: 6%; top: 6%; } .pc-q2 { left: 6%; top: 6%; } .pc-q3 { left: 6%; bottom: 6%; } .pc-q4 { right: 6%; bottom: 6%; }
+/* cada equipe é um ponto do plano: o avatar fica em cima do ponto, o nome e as coordenadas embaixo */
+.pc-equipe { position: absolute; width: 0; height: 0; animation: pc-equipe-entra .4s calc(.7s + var(--k) * 90ms) cubic-bezier(.2, 1.3, .4, 1) both; }
+@keyframes pc-equipe-entra { from { opacity: 0; transform: translateY(-.6rem); } }
+.pc-equipe::before {
+  content: ""; position: absolute; left: 0; top: 0; width: calc(var(--d) * .022); height: calc(var(--d) * .022); transform: translate(-50%, -50%);
+  border-radius: 50%; background: var(--mt-lapis);
+}
+.pc-alvo {
+  position: absolute; left: 0; bottom: calc(var(--d) * .02); transform: translateX(-50%);
+  width: calc(var(--d) * .15); height: calc(var(--d) * .15); display: grid; place-items: center; border-radius: 50%;
+  background: color-mix(in srgb, var(--cor-equipe) 22%, var(--mt-papel)); border: .14rem solid var(--cor-equipe);
+  transition: transform .18s, box-shadow .18s, opacity .18s;
+}
+.pc-alvo > * { width: 86%; height: 86%; }
+.pc-nome, .pc-coord { position: absolute; left: 0; transform: translateX(-50%); white-space: nowrap; text-align: center; }
+.pc-nome { top: calc(var(--d) * .02); font-weight: 700; font-size: calc(var(--d) * .036); color: var(--tinta); }
+.pc-coord { top: calc(var(--d) * .065); font: 700 calc(var(--d) * .03) "Atkinson Hyperlegible", sans-serif; color: var(--mt-vermelho); }
+.pc.sorteando .pc-equipe:not(.visitada) .pc-alvo, .pc.parado .pc-equipe:not(.marcada) .pc-alvo { opacity: .5; }
+.pc-equipe.visitada .pc-alvo { transform: translateX(-50%) scale(1.15); box-shadow: 0 0 0 .2rem var(--mt-papel), 0 0 1rem var(--cor-equipe); }
+/* o círculo de caneta vermelha em volta da equipe sorteada */
+.pc-circulo {
+  position: absolute; left: 0; top: calc(var(--d) * -.1); width: calc(var(--d) * .3); height: calc(var(--d) * .3); transform: translate(-50%, -50%);
+  overflow: visible; pointer-events: none;
+}
+.pc-circulo path { fill: none; stroke: var(--mt-vermelho); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.pc-equipe.marcada .pc-circulo path { animation: pc-circula .55s ease-out forwards; }
+.pc-equipe.marcada .pc-alvo { transform: translateX(-50%) scale(1.12); box-shadow: 0 0 1.2rem var(--cor-equipe); opacity: 1; }
+@keyframes pc-circula { to { stroke-dashoffset: 0; } }
+/* o ponto vermelho que percorre os quadrantes */
+.pc-ponto {
+  position: absolute; left: var(--px); top: var(--py); width: calc(var(--d) * .045); height: calc(var(--d) * .045); transform: translate(-50%, -50%);
+  border-radius: 50%; background: var(--mt-vermelho); border: .14rem solid #FFFFFF; z-index: 2;
+  box-shadow: 0 0 0 .3rem color-mix(in srgb, var(--mt-vermelho) 30%, transparent), 0 0 1rem var(--mt-vermelho);
+  transition: left var(--vel) cubic-bezier(.4, 0, .3, 1), top var(--vel) cubic-bezier(.4, 0, .3, 1);
+  opacity: 0;
+}
+.pc.sorteando .pc-ponto, .pc.parado .pc-ponto { opacity: 1; }
+.pc.travou .pc-ponto { animation: pc-pisca .3s ease-out 3; }
+@keyframes pc-pisca { 50% { transform: translate(-50%, -50%) scale(1.6); } }
+/* a legenda fica escondida: valor e regra do passe já aparecem embaixo do título */
+.pc-legenda { display: none; }
+.pc-legenda-antiga {
+  position: absolute; left: 50%; bottom: -2.4rem; transform: translateX(-50%); white-space: nowrap;
+  font-family: var(--fonte-titulo); font-size: calc(var(--d) * .05); color: var(--mt-vermelho);
+  border-bottom: .14rem solid var(--mt-vermelho); padding: 0 .4rem;
+}
+.pc.pequeno .pc-legenda, .pc.pequeno .pc-marca b, .pc.pequeno .pc-coord, .pc.pequeno .pc-equipe:not(.marcada) .pc-nome { display: none; }
+.pc.pequeno .pc-nome { font-size: calc(var(--d) * .07); }
+
+/* ---------- celular ---------- */
+@media (max-width: 639px) {
+  .pc { --d: min(84vw, 22rem); }
+  .pc.pequeno { --d: min(46vw, 11rem); }
+  .mt-regua, .mt-margem { display: none; }
+}
+
+/* ---------- "reduzir animações": peças paradas e sem deriva; a carta só mostra o valor ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body[data-tema="matematica"] .carta.virando { transform: none; }
+  .pc-ponto { transition: none; }
+  .pc-eixo { animation: none; }
+}

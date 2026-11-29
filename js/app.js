@@ -160,7 +160,7 @@
   }
   function carregarTudo() {
     return buscarJson(ARQUIVO_DISCIPLINAS).then(function (d) {
-      D.disciplinas = d.disciplinas.map(function (x) { return { id: x.id, nome: x.nome, pronta: !!x.pronta, tema: !!x.tema, questoes: x.questoes || [] }; });
+      D.disciplinas = d.disciplinas.map(function (x) { return { id: x.id, nome: x.nome, pronta: !!x.pronta, tema: !!x.tema, teste: !!x.teste, questoes: x.questoes || [] }; });
       if (!prontaDisc(config.disciplina)) { var p = D.disciplinas.filter(function (x) { return x.pronta; })[0]; if (p) config.disciplina = p.id; }
       var temas = D.disciplinas.filter(function (x) { return x.pronta && x.tema; }).map(function (x) {
         return Promise.all([
@@ -171,13 +171,23 @@
       var questoes = D.disciplinas.filter(function (x) { return x.pronta; }).map(function (x) {
         return Promise.all(x.questoes.map(function (arq) {
           return buscarJson(arq).catch(function (e) { erroBanco = "Não consegui abrir " + arq + " (" + e.message + ")."; return []; });
-        })).then(function (listas) { bancos[x.id] = [].concat.apply([], listas); liberados[x.id] = R.niveisDisponiveis(bancos[x.id]); });
+        })).then(function (listas) { bancos[x.id] = [].concat.apply([], listas); liberados[x.id] = x.teste ? niveisDeTeste(bancos[x.id]) : R.niveisDisponiveis(bancos[x.id]); });
       });
       return Promise.all(temas.concat(questoes));
     }).catch(function (e) {
       erroBanco = "Não consegui abrir as questões (" + e.message + "). Abra o jogo pelo endereço do GitHub Pages ou por um servidor local.";
     }).then(function () { carregado = true; corrigirEscolhas(); });
   }
+  /* disciplina em teste ("teste": true em disciplinas.json): joga só o Calouro, numa rodada só, com as
+     questões provisórias (basta 4 de cada valor no 1º ano). Some sozinho quando o banco real entra e o
+     "teste" sai da lista. */
+  function niveisDeTeste(banco) {
+    var ok = [100, 200, 300, 400, 500].every(function (v) { return banco.filter(function (q) { return q.serie === 1 && q.valor === v; }).length >= 4; });
+    return { calouro: ok, estudioso: false, veterano: false };
+  }
+  function emTeste(id) { for (var i = 0; i < D.disciplinas.length; i++) if (D.disciplinas[i].id === id) return !!D.disciplinas[i].teste; return false; }
+  function rodadasMax() { return config.modoJogo === "sala" && emTeste(config.disciplina) ? 1 : 5; }
+  function rodadasEfetivas() { return Math.min(config.rodadas, rodadasMax()); }
   /* disciplina liberada: marcada como pronta e com banco completo em pelo menos um nível */
   function discDisponivel(id) {
     if (!prontaDisc(id)) return false;
@@ -468,10 +478,10 @@
         '</div>' +
         '<h2 class="sub">Rodadas</h2>' +
         '<div class="contador" role="group" aria-label="Número de rodadas">' +
-          '<button class="botao-redondo" data-acao="rodadas" data-valor="-1" aria-label="Menos uma rodada"' + (config.rodadas <= 1 ? " disabled" : "") + '>−</button>' +
-          '<output class="contador-valor">' + config.rodadas + '</output>' +
-          '<button class="botao-redondo" data-acao="rodadas" data-valor="1" aria-label="Mais uma rodada"' + (config.rodadas >= 5 ? " disabled" : "") + '>+</button>' +
-          '<span class="contador-legenda">' + (config.rodadas * 20) + ' cartas no total, 20 por rodada</span>' +
+          '<button class="botao-redondo" data-acao="rodadas" data-valor="-1" aria-label="Menos uma rodada"' + (rodadasEfetivas() <= 1 ? " disabled" : "") + '>−</button>' +
+          '<output class="contador-valor">' + rodadasEfetivas() + '</output>' +
+          '<button class="botao-redondo" data-acao="rodadas" data-valor="1" aria-label="Mais uma rodada"' + (rodadasEfetivas() >= rodadasMax() ? " disabled" : "") + '>+</button>' +
+          '<span class="contador-legenda">' + (rodadasMax() === 1 ? 'Disciplina em teste: uma rodada só, 20 cartas' : (rodadasEfetivas() * 20) + ' cartas no total, 20 por rodada') + '</span>' +
         '</div>' +
       '</section>';
 
@@ -481,10 +491,10 @@
         '<div class="chips" role="radiogroup" aria-label="Disciplina">' +
           D.disciplinas.map(function (d) {
             if (!discDisponivel(d.id)) return '<button class="chip chip-breve" disabled aria-disabled="true" title="Em breve">' + esc(d.nome) + '<small>em breve</small></button>';
-            return chip("disciplina", d.id, d.nome);
+            return chip("disciplina", d.id, d.nome, d.teste ? "teste" : "");
           }).join("") +
         '</div>' +
-        '<p class="nota">Piloto: Biologia e Química com 100 questões do 1º ano cada. Uma disciplina entra no menu quando tem banco completo de pelo menos um nível.</p>' +
+        '<p class="nota">Piloto: Biologia e Química com 100 questões do 1º ano cada. Uma disciplina entra no menu quando tem banco completo de pelo menos um nível. Marcadas com "teste": 20 questões provisórias, só Calouro e uma rodada.</p>' +
       '</section>' +
       '<section class="bloco bloco-nivel">' +
         '<h2>Nível</h2>' +
@@ -595,7 +605,7 @@
       '</section>' +
       '</div>' +
       '<div class="config-rodape">' +
-        '<span class="config-resumo">' + esc(nomeTema()) + ' · ' + config.rodadas + (config.rodadas > 1 ? ' rodadas' : ' rodada') + ' · ' + config.nEquipes + ' equipes</span>' +
+        '<span class="config-resumo">' + esc(nomeTema()) + ' · ' + rodadasEfetivas() + (rodadasEfetivas() > 1 ? ' rodadas' : ' rodada') + ' · ' + config.nEquipes + ' equipes</span>' +
         '<button class="botao botao-principal botao-enorme" data-acao="comecar"' + (podeComecar() ? '' : ' disabled') + '>' + (!carregado ? 'Carregando questões…' : podeComecar() ? 'Começar partida' : 'Sem questões') + '</button>' +
       '</div>' +
     '</main>';
@@ -619,9 +629,9 @@
   function opcaoBreve(titulo, texto) {
     return '<button class="opcao opcao-breve" disabled aria-disabled="true" title="Em breve"><strong>' + esc(titulo) + ' <small>em breve</small></strong><span>' + esc(texto) + '</span></button>';
   }
-  function chip(campo, valor, titulo) {
+  function chip(campo, valor, titulo, etiqueta) {
     var on = config[campo] === valor;
-    return '<button class="chip' + (on ? " ativa" : "") + '" role="radio" aria-checked="' + on + '" data-acao="escolher" data-campo="' + campo + '" data-valor="' + esc(valor) + '">' + esc(titulo) + '</button>';
+    return '<button class="chip' + (on ? " ativa" : "") + (etiqueta ? " chip-com-tag" : "") + '" role="radio" aria-checked="' + on + '" data-acao="escolher" data-campo="' + campo + '" data-valor="' + esc(valor) + '">' + esc(titulo) + (etiqueta ? '<small class="chip-tag">' + esc(etiqueta) + '</small>' : '') + '</button>';
   }
   /* cada tema com fontes próprias ganha a sua escolha de fonte dos títulos */
   function chipFonte(tema, valor, titulo) {
@@ -1072,7 +1082,7 @@
     disciplinaSalva = config.modoJogo === "arena" ? "arena" : config.disciplina;
     visual.tema = temaDaPartida();
     motor = R.novaPartida({
-      rodadas: config.rodadas, nivel: config.modoJogo === "sala" ? config.nivel : "calouro",
+      rodadas: rodadasEfetivas(), nivel: config.modoJogo === "sala" ? config.nivel : "calouro",
       equipes: equipesConfig(), tempoExtraLeitura: config.tempoExtraLeitura,
       chancesTesoura: config.chancesTesoura, chancesPunicao: config.chancesPunicao, recentes: recentes,
       inicio: new Date().toISOString()
@@ -2337,7 +2347,7 @@
         config.chancesTesoura = R.FATIAS_TESOURA.map(function (f) { return f.chance; });
         config.chancesPunicao = chancesPadraoPunicao(); salvar(); desenhar();
         var d = app.querySelector("details.chances"); if (d) d.open = true; break;
-      case "rodadas": config.rodadas = Math.min(5, Math.max(1, config.rodadas + Number(v))); salvar(); desenhar(); break;
+      case "rodadas": config.rodadas = Math.min(rodadasMax(), Math.max(1, rodadasEfetivas() + Number(v))); salvar(); desenhar(); break;
       case "n-equipes": config.nEquipes = Math.min(6, Math.max(2, config.nEquipes + Number(v))); corrigirCores(); salvar(); desenhar(); break;
       case "cor": config.equipes[Number(b.dataset.equipe)].cor = v; salvar(); desenhar(); break;
       case "forma": config.equipes[Number(b.dataset.equipe)].forma = v; salvar(); desenhar(); break;

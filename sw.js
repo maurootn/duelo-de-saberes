@@ -13,7 +13,7 @@
    Mude VERSAO só ao acrescentar arquivos à lista (para que já venham guardados na instalação) ou ao mudar
    este próprio arquivo. */
 
-var VERSAO = "2026-11-29-fase12";
+var VERSAO = "2026-11-29-matematica";
 var CACHE = "duelo-" + VERSAO;
 
 var ARQUIVOS = [
@@ -58,9 +58,12 @@ var ARQUIVOS = [
   "temas/biologia/tema.js",
   "temas/quimica/tema.css",
   "temas/quimica/tema.js",
+  "temas/matematica/tema.css",
+  "temas/matematica/tema.js",
 
   "dados/questoes/biologia-1.json",
   "dados/questoes/quimica-1.json",
+  "dados/questoes/teste-matematica-1.json",
   "questoes/teste-biologia-1.json",
   "questoes/teste-quimica-1.json",
 
@@ -69,7 +72,9 @@ var ARQUIVOS = [
   "fontes/bungee-latin-400-normal.woff2",
   "fontes/chakra-petch-latin-700-normal.woff2",
   "fontes/fredoka-latin-700-normal.woff2",
+  "fontes/kalam-latin-700-normal.woff2",
   "fontes/lilita-one-latin-400-normal.woff2",
+  "fontes/righteous-latin-400-normal.woff2",
   "fontes/russo-one-latin-400-normal.woff2",
 
   "img/icone.svg",

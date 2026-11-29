@@ -47,8 +47,18 @@ window.VOZ = (function () {
   function limpar(t) {
     return String(t)
       .replace(/<[^>]+>/g, " ")
-      .replace(/([A-Za-z\)])([₀-₉]+)/g, function (_, a, n) { return a + " " + n.replace(/[₀-₉]/g, function (c) { return SUB[c]; }); })
-      .replace(/[₀-₉⁰-⁹⁺⁻]/g, function (c) { return SUB[c]; })
+      /* cargas de íons (Na⁺, O²⁻) antes das potências, para "²⁻" virar "2 menos" e não "ao quadrado" */
+      .replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]*)([⁺⁻])/g, function (_, n, sinal) { return " " + n.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return SUB[c]; }) + SUB[sinal] + " "; })
+      /* potências da Matemática: x² "ao quadrado", x³ "ao cubo", 2ˣ "elevado a x" */
+      .replace(/²/g, " ao quadrado ").replace(/³/g, " ao cubo ").replace(/ˣ/g, " elevado a x ").replace(/ⁿ/g, " elevado a n ")
+      .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function (n) { return " elevado a " + n.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return SUB[c]; }) + " "; })
+      .replace(/([A-Za-z\)])([₀-₉]+)/g, function (_, a, n) { return a + " " + n.replace(/[₀-₉]/g, function (c) { return SUB[c]; }) + " "; })
+      .replace(/[₀-₉]/g, function (c) { return SUB[c]; })
+      .replace(/\b([fghLh])\(([a-zA-Z])\)/g, "$1 de $2")
+      .replace(/√/g, " raiz quadrada de ").replace(/π/g, " pi ").replace(/°/g, " graus ")
+      .replace(/(\d)\s*[×·]\s*(\d)/g, "$1 vezes $2").replace(/÷/g, " dividido por ")
+      .replace(/≤/g, " menor ou igual a ").replace(/≥/g, " maior ou igual a ").replace(/≠/g, " diferente de ").replace(/≈/g, " aproximadamente ")
+      .replace(/−/g, " menos ")
       .replace(/→|⟶|->/g, " produz ")
       .replace(/⇌|<->/g, " em equilíbrio com ")
       .replace(/\bATP\b/g, "A T P").replace(/\bADP\b/g, "A D P").replace(/\bDNA\b/g, "D N A").replace(/\bRNA\b/g, "R N A")

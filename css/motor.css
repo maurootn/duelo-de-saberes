@@ -462,3 +462,7 @@ body.menu-aberto { overflow: hidden; }
 body[data-movimento="reduzido"] #menu-partida .menu-fundo { animation: none; }
 body[data-contraste="alto"] .menu-caixa { background: #000000; color: #FFFFFF; border-color: #FFE600; }
 body[data-contraste="alto"] .menu-opcoes .menu-encerrar b { color: #FFE600; }
+
+/* ---------- disciplina em teste (questões provisórias) ---------- */
+.chip-com-tag { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.05; }
+.chip-tag { font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
