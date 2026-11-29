@@ -48,6 +48,8 @@ window.VOZ = (function () {
     return String(t)
       .replace(/<[^>]+>/g, " ")
       /* cargas de íons (Na⁺, O²⁻) antes das potências, para "²⁻" virar "2 menos" e não "ao quadrado" */
+      /* expoente negativo (10⁻⁴): "elevado a menos 4" */
+      .replace(/⁻([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, function (_, n) { return " elevado a menos " + n.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return SUB[c]; }) + " "; })
       .replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]*)([⁺⁻])/g, function (_, n, sinal) { return " " + n.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return SUB[c]; }) + SUB[sinal] + " "; })
       /* potências da Matemática: x² "ao quadrado", x³ "ao cubo", 2ˣ "elevado a x" */
       .replace(/²/g, " ao quadrado ").replace(/³/g, " ao cubo ").replace(/ˣ/g, " elevado a x ").replace(/ⁿ/g, " elevado a n ")
@@ -56,7 +58,7 @@ window.VOZ = (function () {
       .replace(/[₀-₉]/g, function (c) { return SUB[c]; })
       .replace(/\b([fghLh])\(([a-zA-Z])\)/g, "$1 de $2")
       .replace(/√/g, " raiz quadrada de ").replace(/π/g, " pi ").replace(/°/g, " graus ")
-      .replace(/(\d)\s*[×·]\s*(\d)/g, "$1 vezes $2").replace(/÷/g, " dividido por ")
+      .replace(/(\d)\s*[×·]\s*(\d)/g, "$1 vezes $2").replace(/\bm\/s ao quadrado\b/g, "metros por segundo ao quadrado").replace(/\bm\/s\b/g, "metros por segundo").replace(/\bkm\/h\b/g, "quilômetros por hora").replace(/\bkg\/m ao cubo\b/g, "quilogramas por metro cúbico").replace(/÷/g, " dividido por ")
       .replace(/≤/g, " menor ou igual a ").replace(/≥/g, " maior ou igual a ").replace(/≠/g, " diferente de ").replace(/≈/g, " aproximadamente ")
       .replace(/−/g, " menos ")
       .replace(/→|⟶|->/g, " produz ")

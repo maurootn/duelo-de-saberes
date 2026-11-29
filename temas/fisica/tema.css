@@ -1,0 +1,242 @@
+/* Duelo de Saberes 2.0 · Tema de Física (Fase 5)
+   Universo: planta técnica (blueprint) e circuitos. Cores: azul de planta e amarelo elétrico.
+   Duas versões: escuro (planta azul) e sala clara (cópia clara da planta, traço azul).
+   Só muda o que o plano manda mudar por tema: fundo, verso das cartas, revelação do valor, tela do passe e fonte dos títulos.
+   Tabuleiro, placar, cronômetro e especiais ficam no mesmo lugar. */
+
+/* ---------- fontes dos títulos (Google Fonts, licença OFL, embutidas) ---------- */
+@font-face { font-family: "Oxanium Titulo"; src: url("../../fontes/oxanium-latin-800-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Saira Stencil One"; src: url("../../fontes/saira-stencil-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* ---------- variáveis: planta azul ---------- */
+body[data-tema="fisica"] {
+  --fonte-titulo: "Oxanium Titulo", "Bungee", "Arial Black", sans-serif;
+  --fundo: #0A2F6B; --fundo-2: #0D3A82;
+  --painel-solido: #0B2A5E;
+  --tinta: #F1F6FF; --tinta-suave: #A9C3EC;
+  --borda: rgba(255, 210, 31, .45); --borda-forte: #FFD21F;
+  --acento-claro: #FFF0A8; --acento: #FFD21F; --acento-escuro: #A88400; --sobre-acento: #1A1400;
+  --quente: #FFD21F;
+  --verso-1: #1450B0; --verso-2: #0A2F6B;
+  --luz: 170, 205, 255; --forca-luz: .16;
+  --logo-a1: #FFFFFF; --logo-a2: #A9C8FF; --logo-a3: #3B6FC9; --logo-b1: #FFE680; --logo-b2: #E0A800; --logo-traco: #0A2F6B;
+  --brilho: 0 0 1.2rem rgba(255, 210, 31, .35);
+  --titulo: linear-gradient(180deg, #FFFFFF 10%, #FFF2A6 50%, #FFD21F 100%);
+  /* próprias do tema */
+  --fs-grade: rgba(255, 255, 255, .07); --fs-grade-forte: rgba(255, 255, 255, .14);
+  --fs-traco: #E6EEFF; --fs-traco-forca: .34; --fs-amarelo: #FFD21F;
+  --fs-borda: rgba(0, 10, 40, .6);
+}
+body[data-tema="fisica"][data-fonte="b"] { --fonte-titulo: "Saira Stencil One", "Bungee", "Arial Black", sans-serif; }
+
+/* ---------- variáveis: cópia clara da planta (sala clara) ---------- */
+body[data-tema="fisica"][data-modo="claro"] {
+  --fundo: #EEF4FD; --fundo-2: #DCE7F8;
+  --painel: #FFFFFF; --painel-2: #F5F8FE; --painel-solido: #FFFFFF;
+  --tinta: #0B2250; --tinta-suave: #44587E;
+  --borda: rgba(16, 70, 170, .4); --borda-forte: #1046AA;
+  --acento: #E8B400; --acento-escuro: #8A6A00; --sobre-acento: #1A1400; --acento-claro: #FFE27A;
+  --quente: #B88A00;
+  --verso-1: #1A5BC4; --verso-2: #0D3A82;
+  --prata: #0B2250; --prata-escura: #44587E;
+  --ficha-traco: #0B2250;
+  --luz: 255, 255, 255; --forca-luz: .8;
+  --brilho: 0 0 0 rgba(0, 0, 0, 0);
+  --sombra: 0 .4rem 1rem rgba(11, 34, 80, .16);
+  --titulo: linear-gradient(180deg, #1A5BC4, #0B2250);
+  --logo-traco: #FFFFFF;
+  --fs-grade: rgba(16, 70, 170, .12); --fs-grade-forte: rgba(16, 70, 170, .24);
+  --fs-traco: #1046AA; --fs-traco-forca: .4; --fs-amarelo: #D9A400;
+  --fs-borda: rgba(90, 110, 150, .25);
+}
+
+/* ---------- fundo: planta técnica ---------- */
+body[data-tema="fisica"] .tabuleiro, body[data-tema="fisica"] .pergunta { background: var(--fundo); }
+.fs-planta { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--fundo); color: var(--fs-traco); }
+.fs-grade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(var(--fs-grade-forte) .07rem, transparent .07rem) 0 0 / 5rem 5rem,
+    linear-gradient(90deg, var(--fs-grade-forte) .07rem, transparent .07rem) 0 0 / 5rem 5rem,
+    linear-gradient(var(--fs-grade) .05rem, transparent .05rem) 0 0 / 1rem 1rem,
+    linear-gradient(90deg, var(--fs-grade) .05rem, transparent .05rem) 0 0 / 1rem 1rem;
+}
+.fs-luz { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 42%, rgba(var(--luz), var(--forca-luz)), transparent 70%), radial-gradient(ellipse at 50% 50%, transparent 58%, var(--fs-borda)); }
+/* moldura de margem da folha, como nas plantas */
+.fs-moldura { position: absolute; inset: .9rem; border: .1rem solid var(--fs-traco); opacity: calc(var(--fs-traco-forca) * .8); }
+.fs-desenho { position: absolute; opacity: var(--fs-traco-forca); }
+.fs-desenho svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fs-rotulo { font: italic 700 12px "Atkinson Hyperlegible", sans-serif; fill: currentColor; }
+.fs-escrita { font: 400 22px "Oxanium Titulo", "Atkinson Hyperlegible", sans-serif; fill: currentColor; letter-spacing: .02em; }
+.fs-amarelo { stroke: var(--fs-amarelo); }
+.fs-gira { transform-origin: 60px 60px; animation: fs-gira 40s linear infinite; }
+@keyframes fs-gira { to { transform: rotate(360deg); } }
+/* a corrente correndo pelo fio do circuito */
+.fs-corrente { fill: none; stroke: var(--fs-amarelo); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 6 94; animation: fs-corre 3.2s linear infinite; filter: drop-shadow(0 0 3px var(--fs-amarelo)); }
+@keyframes fs-corre { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.fs-carimbo {
+  position: absolute; right: 1.6rem; bottom: 1.6rem; display: grid; grid-template-columns: 1fr 1fr 1fr; opacity: calc(var(--fs-traco-forca) * 1.3);
+  border: .1rem solid var(--fs-traco); font: 700 .62rem "Atkinson Hyperlegible", sans-serif; letter-spacing: .08em; color: var(--fs-traco);
+}
+.fs-carimbo b { grid-column: 1 / -1; padding: .25rem .5rem; border-bottom: .1rem solid var(--fs-traco); font-size: .7rem; }
+.fs-carimbo span { padding: .2rem .5rem; border-right: .1rem solid var(--fs-traco); }
+.fs-carimbo span:last-child { border-right: 0; }
+
+body[data-tema="fisica"] .barra { background: linear-gradient(180deg, #123F8E, #0A2A62); border-bottom-color: #FFD21F; }
+body[data-tema="fisica"] .telao::before, body[data-tema="fisica"] .telao::after { display: none; }
+body[data-tema="fisica"] .telao { border-radius: .3rem; }
+body[data-tema="fisica"] .sobre { background: radial-gradient(ellipse at 50% 40%, rgba(10, 47, 107, .9), rgba(2, 10, 28, .96)); }
+
+/* ---------- verso das cartas: pedaço de planta com um circuito ---------- */
+body[data-tema="fisica"] .carta { border-radius: .3rem; }
+body[data-tema="fisica"] .carta-verso, body[data-tema="fisica"] .carta-frente {
+  border-radius: .3rem; border: .12rem solid rgba(230, 240, 255, .7);
+  box-shadow: 0 .3rem 0 #061C44, 0 .7rem 1.1rem rgba(0, 0, 0, .4);
+}
+body[data-tema="fisica"] .carta-verso {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 90' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='white' stroke-opacity='.55' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 70V82H44l3-6 6 12 6-12 6 12 6-12 3 6H110V70'/%3E%3Ccircle cx='110' cy='18' r='6'/%3E%3Cpath d='M106 14l8 8M114 14l-8 8M110 24V36M6 6h10M6 6v10M114 84h-10M114 84v-10'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    linear-gradient(rgba(255, 255, 255, .08) .05rem, transparent .05rem) 0 0 / .7rem .7rem,
+    linear-gradient(90deg, rgba(255, 255, 255, .08) .05rem, transparent .05rem) 0 0 / .7rem .7rem,
+    linear-gradient(160deg, var(--verso-1), var(--verso-2));
+}
+body[data-tema="fisica"] .carta-numero {
+  background: none; border: 0; box-shadow: none; width: auto; height: auto;
+  color: #FFFFFF; font-size: clamp(1.3rem, 5vmin, 3.2rem);
+  text-shadow: 0 0 .5em rgba(160, 200, 255, .7);
+}
+body[data-tema="fisica"] .carta-frente {
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 45%, #FFFBE0, #FFE45C 45%, #FFC400 80%, #D9A000);
+  color: #1A1400; border-color: #FFFFFF;
+}
+body[data-tema="fisica"] .carta-frente .carta-valor { text-shadow: 0 0 .4em rgba(255, 255, 255, .9); }
+body[data-tema="fisica"] button.carta:not(.virando):hover .carta-verso,
+body[data-tema="fisica"] .carta.marcada .carta-verso { box-shadow: 0 .3rem 0 #061C44, 0 0 0 .2rem #FFD21F, 0 0 1.6rem rgba(255, 210, 31, .9); }
+body[data-tema="fisica"] .carta-usada { border-radius: .3rem; }
+
+/* ---------- revelação da carta: faísca no circuito ----------
+   A carta vai ao centro e vira uma placa de circuito. O interruptor fecha, a faísca sai da pilha e percorre
+   o fio (que vai acendendo atrás dela), a lâmpada acende ao ser atravessada, o valor pisca como letreiro e
+   firma, e a carta mostra o número. Dura 2,6 s, depois de 0,35 s de viagem até o centro. */
+body[data-tema="fisica"] .carta.virando {
+  z-index: 5; transform: translate(var(--fs-x, 0), var(--fs-y, 0)) scale(var(--fs-e, 1.08));
+  transition: transform .5s cubic-bezier(.3, 1.2, .5, 1);
+}
+body[data-tema="fisica"] .carta.virando .carta-giro { transform: none; z-index: 2; }
+body[data-tema="fisica"] .carta.virando .carta-verso { animation: ct-some .3s .15s both; }
+body[data-tema="fisica"] .carta.virando .carta-frente { transform: none; animation: ct-frente 2.6s .35s both; box-shadow: 0 .3rem 0 #8A6A00, 0 0 2.2rem rgba(255, 220, 80, .95); }
+body[data-tema="fisica"] .carta.virando.revelada .carta-verso { visibility: hidden; animation: none; }
+body[data-tema="fisica"] .carta.virando.revelada .carta-frente { animation: none; }
+@keyframes ct-some { to { opacity: 0; } }
+@keyframes ct-frente {
+  0%, 86% { opacity: 0; transform: scale(.9); }
+  92% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: none; }
+}
+.circuito { position: absolute; inset: -3%; z-index: 1; pointer-events: none; animation: ct-camada 2.6s .35s both; }
+.circuito svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 .4rem .7rem rgba(0, 0, 0, .45)); }
+@keyframes ct-camada { 0% { opacity: 0; transform: scale(.94); } 6% { opacity: 1; transform: none; } 88% { opacity: 1; } 100% { opacity: 0; } }
+.ct-placa { fill: #0D3A82; stroke: #E6EEFF; stroke-width: 1.4; }
+.ct-fio, .ct-pilha, .ct-alavanca { fill: none; stroke: #E6EEFF; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ct-pilha { stroke-width: 3.4; }
+.ct-sinal { font: 700 12px "Atkinson Hyperlegible", sans-serif; fill: #E6EEFF; }
+.ct-aceso {
+  fill: none; stroke: #FFD21F; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px #FFD21F);
+  stroke-dasharray: 100; stroke-dashoffset: 100; animation: ct-acende 2.6s .35s both;
+}
+/* o fio acende junto com a faísca (que corre de 0,62 s a 1,87 s) */
+@keyframes ct-acende { 0%, 10% { stroke-dashoffset: 100; } 58%, 100% { stroke-dashoffset: 0; } }
+.ct-borne { fill: #E6EEFF; }
+.ct-alavanca { transform-origin: 88px 120px; animation: ct-fecha 2.6s .35s both; }
+@keyframes ct-fecha { 0%, 4% { transform: rotate(-32deg); } 9%, 100% { transform: none; } }
+.ct-lampada { fill: rgba(255, 255, 255, .08); stroke: #E6EEFF; stroke-width: 2.2; animation: ct-lampada 2.6s .35s both; }
+.ct-filamento { fill: none; stroke: #E6EEFF; stroke-width: 1.8; stroke-linecap: round; }
+@keyframes ct-lampada { 0%, 35% { fill: rgba(255, 255, 255, .08); } 38%, 100% { fill: #FFE45C; } }
+.ct-luz { opacity: 0; animation: ct-luz 2.6s .35s both; }
+@keyframes ct-luz { 0%, 35% { opacity: 0; } 40% { opacity: 1; } 86% { opacity: .85; } 100% { opacity: 0; } }
+.ct-faisca { opacity: 0; animation: ct-faisca 2.6s .35s both; }
+@keyframes ct-faisca { 0%, 9% { opacity: 0; } 11%, 57% { opacity: 1; } 60%, 100% { opacity: 0; } }
+/* o valor acende como letreiro: pisca, apaga, pisca e firma */
+.ct-valor {
+  font-family: var(--fonte-titulo); font-size: 36px; fill: #FFE45C; stroke: #6B5300; stroke-width: 1; paint-order: stroke;
+  opacity: 0; animation: ct-letreiro 2.6s .35s both;
+}
+@keyframes ct-letreiro {
+  0%, 60% { opacity: 0; filter: none; }
+  62% { opacity: 1; } 64% { opacity: .1; } 66% { opacity: 1; } 69% { opacity: .2; }
+  72%, 100% { opacity: 1; filter: drop-shadow(0 0 4px #FFD21F) drop-shadow(0 0 10px #FFD21F); }
+}
+
+/* ---------- tela do passe: pêndulo ---------- */
+.pd { --d: clamp(18rem, min(64vmin, 74vw), 36rem); --ang: 0deg; width: var(--d); height: calc(var(--d) * .75); flex: none; transition: width .4s, height .4s; }
+.pd.pequeno { --d: clamp(11rem, 34vmin, 17rem); }
+.pd-quadro {
+  position: relative; width: 100%; height: 100%; border-radius: .3rem;
+  background:
+    linear-gradient(var(--fs-grade) .05rem, transparent .05rem) 0 0 / 5% 6.667%,
+    linear-gradient(90deg, var(--fs-grade) .05rem, transparent .05rem) 0 0 / 5% 6.667%,
+    color-mix(in srgb, var(--painel-solido) 88%, transparent);
+  border: .1rem solid color-mix(in srgb, var(--fs-traco) 50%, transparent);
+  box-shadow: 0 1rem 2.4rem rgba(0, 0, 0, .4);
+  animation: pd-entra .45s cubic-bezier(.2, 1.2, .4, 1) both;
+}
+@keyframes pd-entra { from { transform: scale(.88); opacity: 0; } }
+.pd-escala { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pd-arco { fill: none; stroke: var(--fs-traco); stroke-width: .4; stroke-dasharray: 1.2 1.2; opacity: .6; }
+.pd-marca { stroke: var(--fs-traco); stroke-width: .4; opacity: .7; }
+.pd-vertical { stroke: var(--fs-traco); stroke-width: .25; stroke-dasharray: 1 1.5; opacity: .45; }
+/* suporte no alto, com o teto hachurado */
+.pd-suporte {
+  position: absolute; left: 34%; right: 34%; top: 4%; height: 4%;
+  border-bottom: .14rem solid var(--fs-traco);
+  background: repeating-linear-gradient(-45deg, transparent 0 .35rem, color-mix(in srgb, var(--fs-traco) 45%, transparent) .35rem .45rem);
+}
+.pd-haste { position: absolute; left: 50%; top: 8%; width: 0; height: 58.67%; transform: rotate(var(--ang)); transform-origin: 0 0; z-index: 2; }
+.pd.balancando .pd-haste { transition: none; }
+.pd.parado .pd-haste, .pd.preso .pd-haste { transition: transform .45s cubic-bezier(.3, 1.3, .5, 1); }
+.pd-fio { position: absolute; left: calc(var(--d) * -.003); top: 0; width: calc(var(--d) * .006); height: 100%; background: var(--fs-traco); border-radius: 1rem; }
+.pd-fio::before { content: ""; position: absolute; left: 50%; top: 0; width: calc(var(--d) * .025); height: calc(var(--d) * .025); transform: translate(-50%, -50%); border-radius: 50%; background: var(--fs-traco); }
+.pd-massa {
+  position: absolute; left: 0; bottom: 0; width: calc(var(--d) * .085); height: calc(var(--d) * .085); transform: translate(-50%, 50%);
+  border-radius: 50%; border: calc(var(--d) * .006) solid #FFFFFF;
+  background: radial-gradient(circle at 35% 30%, #FFF6C2, #FFD21F 45%, #B88A00);
+  box-shadow: 0 0 1rem rgba(255, 210, 31, .8);
+}
+.pd-equipe { position: absolute; width: 0; height: 0; animation: pd-equipe-entra .4s calc(.5s + var(--k) * 80ms) cubic-bezier(.2, 1.3, .4, 1) both; }
+@keyframes pd-equipe-entra { from { opacity: 0; transform: translateY(.8rem); } }
+.pd-alvo {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+  width: calc(var(--d) * .12); height: calc(var(--d) * .12); display: grid; place-items: center; border-radius: 50%;
+  background: color-mix(in srgb, var(--cor-equipe) 25%, var(--painel-solido)); border: .14rem solid var(--cor-equipe);
+  transition: transform .15s, box-shadow .15s, opacity .15s, background .15s;
+}
+.pd-alvo > * { width: 86%; height: 86%; }
+.pd-nome { position: absolute; left: 0; top: calc(var(--d) * .066); transform: translateX(-50%); white-space: nowrap; font-weight: 700; font-size: calc(var(--d) * .03); color: var(--tinta); }
+.pd.parado .pd-equipe:not(.escolhida) .pd-alvo { opacity: .45; }
+.pd-equipe.passando .pd-alvo { transform: translate(-50%, -50%) scale(1.15); box-shadow: 0 0 0 .14rem #FFD21F, 0 0 1rem #FFD21F; }
+/* a equipe sorteada acende como lâmpada */
+.pd-equipe.escolhida .pd-alvo {
+  transform: translate(-50%, -50%) scale(1.15); opacity: 1;
+  background: radial-gradient(circle, #FFF6C2, #FFD21F 60%, color-mix(in srgb, var(--cor-equipe) 40%, #FFD21F));
+  box-shadow: 0 0 0 .18rem #FFFFFF, 0 0 1.8rem #FFD21F;
+}
+.pd.travou .pd-equipe.escolhida .pd-alvo { animation: pd-acende .45s ease-out 2; }
+@keyframes pd-acende { 0% { transform: translate(-50%, -50%) scale(1.15); } 40% { transform: translate(-50%, -50%) scale(1.32); } 100% { transform: translate(-50%, -50%) scale(1.15); } }
+.pd.pequeno .pd-equipe:not(.escolhida) .pd-nome { display: none; }
+.pd.pequeno .pd-nome { font-size: calc(var(--d) * .06); top: calc(var(--d) * .085); }
+
+/* ---------- celular ---------- */
+@media (max-width: 639px) {
+  .pd { --d: min(92vw, 24rem); }
+  .pd.pequeno { --d: min(56vw, 13rem); }
+  .pd-nome { font-size: .62rem; }
+  .fs-carimbo, .fs-moldura { display: none; }
+}
+
+/* ---------- "reduzir animações": circuito e engrenagem parados; a carta só mostra o valor ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body[data-tema="fisica"] .carta.virando { transform: none; }
+  .fs-corrente, .fs-gira { animation: none; }
+  .pd .pd-haste { transition: none; }
+}

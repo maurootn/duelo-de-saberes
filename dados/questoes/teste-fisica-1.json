@@ -1,0 +1,422 @@
+[
+  {
+    "id": "teste-fis-1-01",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "grandezas, unidades e notação científica",
+    "valor": 100,
+    "enunciado": "Qual é a unidade de força no Sistema Internacional?",
+    "alternativas": [
+      "Newton (N)",
+      "Joule (J)",
+      "Watt (W)",
+      "Pascal (Pa)"
+    ],
+    "correta": 0,
+    "explicacao": "Força se mede em newtons. Joule é energia, watt é potência e pascal é pressão.",
+    "justificativa_nivel": "Lembrar uma unidade do SI",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-02",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "cinemática (MU, MUV, queda livre, vetores, lançamentos, movimento circular)",
+    "valor": 100,
+    "enunciado": "Como se chama a grandeza que indica quanto a velocidade de um corpo muda a cada segundo?",
+    "alternativas": [
+      "Deslocamento",
+      "Aceleração",
+      "Velocidade média",
+      "Impulso"
+    ],
+    "correta": 1,
+    "explicacao": "Aceleração é a variação da velocidade por unidade de tempo (m/s²).",
+    "justificativa_nivel": "Lembrar o nome de uma grandeza",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-03",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "leis de Newton e aplicações",
+    "valor": 100,
+    "enunciado": "A tendência de um corpo de manter seu estado de repouso ou de movimento retilíneo uniforme se chama:",
+    "alternativas": [
+      "Inércia",
+      "Empuxo",
+      "Atrito",
+      "Gravidade"
+    ],
+    "correta": 0,
+    "explicacao": "É a 1ª lei de Newton, o princípio da inércia.",
+    "justificativa_nivel": "Lembrar o enunciado de uma lei",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-04",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "trabalho, energia, potência e conservação da energia",
+    "valor": 100,
+    "enunciado": "A energia que um corpo tem por estar em movimento se chama:",
+    "alternativas": [
+      "Energia térmica",
+      "Energia potencial elástica",
+      "Energia cinética",
+      "Energia potencial gravitacional"
+    ],
+    "correta": 2,
+    "explicacao": "Energia cinética é a energia do movimento: Ec = m·v² ÷ 2.",
+    "justificativa_nivel": "Lembrar o nome de uma forma de energia",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-05",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "cinemática (MU, MUV, queda livre, vetores, lançamentos, movimento circular)",
+    "valor": 200,
+    "enunciado": "Por que, no vácuo, uma pena e uma bola de chumbo soltas juntas chegam ao chão ao mesmo tempo?",
+    "alternativas": [
+      "No vácuo a pena fica mais pesada",
+      "No vácuo a bola perde parte da massa",
+      "Sem ar, as duas caem com a mesma aceleração da gravidade",
+      "No vácuo não existe gravidade"
+    ],
+    "correta": 2,
+    "explicacao": "A resistência do ar é o que segura a pena. Sem ar, todo corpo cai com a mesma aceleração g.",
+    "justificativa_nivel": "Explicar um conceito da queda livre",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-06",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "leis de Newton e aplicações",
+    "valor": 200,
+    "enunciado": "Por que um nadador, ao empurrar a borda da piscina para trás, é lançado para frente?",
+    "alternativas": [
+      "A força dele fica maior que a da borda",
+      "Ele perde massa ao empurrar a borda",
+      "A água puxa o nadador para frente",
+      "A borda exerce nele uma força igual e de sentido oposto"
+    ],
+    "correta": 3,
+    "explicacao": "Pela 3ª lei de Newton (ação e reação), a borda devolve no nadador uma força de mesma intensidade e sentido oposto.",
+    "justificativa_nivel": "Explicar uma situação com a 3ª lei",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-07",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "estática e hidrostática",
+    "valor": 200,
+    "enunciado": "Por que um navio de aço flutua, embora o aço seja mais denso que a água?",
+    "alternativas": [
+      "O aço fica menos denso dentro da água",
+      "O casco oco desloca água bastante para o empuxo igualar o peso",
+      "A água do mar não faz pressão no casco",
+      "O motor mantém o navio na superfície"
+    ],
+    "correta": 1,
+    "explicacao": "O empuxo é igual ao peso da água deslocada. O casco oco desloca um grande volume, e o empuxo equilibra o peso do navio.",
+    "justificativa_nivel": "Explicar o princípio de Arquimedes",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-08",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "grandezas, unidades e notação científica",
+    "valor": 200,
+    "enunciado": "Como se escreve 0,00045 em notação científica?",
+    "alternativas": [
+      "4,5 × 10⁴",
+      "0,45 × 10⁻³",
+      "45 × 10⁻⁵",
+      "4,5 × 10⁻⁴"
+    ],
+    "correta": 3,
+    "explicacao": "Na notação científica o número fica entre 1 e 10: a vírgula anda 4 casas para a direita, então 4,5 × 10⁻⁴.",
+    "justificativa_nivel": "Reconhecer a forma correta da notação",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-09",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "cinemática (MU, MUV, queda livre, vetores, lançamentos, movimento circular)",
+    "valor": 300,
+    "enunciado": "Um ônibus percorre 180 km em 2 h 30 min. Qual foi sua velocidade média?",
+    "alternativas": [
+      "90 km/h",
+      "60 km/h",
+      "75 km/h",
+      "72 km/h"
+    ],
+    "correta": 3,
+    "explicacao": "2 h 30 min = 2,5 h. v = 180 ÷ 2,5 = 72 km/h. (90 km/h sai de quem usa só as 2 horas.)",
+    "justificativa_nivel": "Aplicar a velocidade média a uma viagem",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-10",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "leis de Newton e aplicações",
+    "valor": 300,
+    "enunciado": "Um carrinho de 40 kg recebe uma força resultante de 120 N. Qual é a sua aceleração?",
+    "alternativas": [
+      "80 m/s²",
+      "3 m/s²",
+      "0,33 m/s²",
+      "4.800 m/s²"
+    ],
+    "correta": 1,
+    "explicacao": "Pela 2ª lei de Newton, a = F ÷ m = 120 ÷ 40 = 3 m/s².",
+    "justificativa_nivel": "Aplicar a 2ª lei numa situação concreta",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-11",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "trabalho, energia, potência e conservação da energia",
+    "valor": 300,
+    "enunciado": "Um elevador ergue 500 kg a 10 m de altura em 20 s. Qual é a potência média do motor? (g = 10 m/s²)",
+    "alternativas": [
+      "2.500 W",
+      "50.000 W",
+      "250 W",
+      "5.000 W"
+    ],
+    "correta": 0,
+    "explicacao": "Trabalho = m·g·h = 500 × 10 × 10 = 50.000 J. Potência = 50.000 ÷ 20 = 2.500 W.",
+    "justificativa_nivel": "Aplicar trabalho e potência a uma máquina do dia a dia",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-12",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "estática e hidrostática",
+    "valor": 300,
+    "enunciado": "Com a mesma força, por que uma faca afiada corta melhor que uma faca cega?",
+    "alternativas": [
+      "O atrito some na lâmina afiada",
+      "A área de contato menor aumenta a pressão",
+      "A força aumenta quando a lâmina é afiada",
+      "A faca afiada é mais pesada"
+    ],
+    "correta": 1,
+    "explicacao": "Pressão = força ÷ área. O fio fino tem área muito pequena, então a mesma força produz uma pressão bem maior.",
+    "justificativa_nivel": "Aplicar o conceito de pressão ao cotidiano",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-13",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "trabalho, energia, potência e conservação da energia",
+    "valor": 400,
+    "enunciado": "Uma bola é solta, do repouso, de 5 m de altura. Com que velocidade chega ao chão, sem resistência do ar? (g = 10 m/s²)",
+    "alternativas": [
+      "5 m/s",
+      "10 m/s",
+      "50 m/s",
+      "100 m/s"
+    ],
+    "correta": 1,
+    "explicacao": "A energia potencial vira cinética: m·g·h = m·v² ÷ 2, então v² = 2 × 10 × 5 = 100 e v = 10 m/s.",
+    "justificativa_nivel": "Relacionar energia potencial e cinética",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-14",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "cinemática (MU, MUV, queda livre, vetores, lançamentos, movimento circular)",
+    "valor": 400,
+    "enunciado": "Um carro parte do repouso e chega a 20 m/s em 10 s, com aceleração constante. Que distância percorre nesse tempo?",
+    "alternativas": [
+      "2 m",
+      "20 m",
+      "200 m",
+      "100 m"
+    ],
+    "correta": 3,
+    "explicacao": "a = 20 ÷ 10 = 2 m/s². d = a·t² ÷ 2 = 2 × 100 ÷ 2 = 100 m. (200 m seria andar o tempo todo a 20 m/s.)",
+    "justificativa_nivel": "Relacionar aceleração e deslocamento no MUV",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-15",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "impulso e quantidade de movimento",
+    "valor": 400,
+    "enunciado": "Um patinador de 60 kg, parado no gelo, arremessa uma bola de 2 kg a 15 m/s. Com que velocidade ele recua?",
+    "alternativas": [
+      "15 m/s",
+      "0,5 m/s",
+      "2 m/s",
+      "7,5 m/s"
+    ],
+    "correta": 1,
+    "explicacao": "A quantidade de movimento se conserva: 2 × 15 = 60 × v, então v = 30 ÷ 60 = 0,5 m/s, no sentido oposto.",
+    "justificativa_nivel": "Relacionar conservação e massas diferentes",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-16",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "gravitação",
+    "valor": 400,
+    "enunciado": "Se a distância entre dois corpos dobra, o que acontece com a força gravitacional entre eles?",
+    "alternativas": [
+      "Não muda",
+      "Fica quatro vezes menor",
+      "Fica duas vezes menor",
+      "Dobra"
+    ],
+    "correta": 1,
+    "explicacao": "Na lei da gravitação, a força é inversamente proporcional ao quadrado da distância: 2² = 4, então ela cai para um quarto.",
+    "justificativa_nivel": "Relacionar uma grandeza com o inverso do quadrado de outra",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-17",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "cinemática (MU, MUV, queda livre, vetores, lançamentos, movimento circular)",
+    "valor": 500,
+    "enunciado": "Uma bola sai rolando da borda de uma mesa de 1,25 m de altura a 4 m/s. A que distância do pé da mesa ela toca o chão? (g = 10 m/s²)",
+    "alternativas": [
+      "5 m",
+      "4 m",
+      "2 m",
+      "0,5 m"
+    ],
+    "correta": 2,
+    "explicacao": "Queda: 1,25 = 10 × t² ÷ 2, então t = 0,5 s. Na horizontal a velocidade não muda: 4 × 0,5 = 2 m.",
+    "justificativa_nivel": "Várias etapas: tempo de queda e depois o alcance horizontal",
+    "tempo": 45,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-18",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "leis de Newton e aplicações",
+    "valor": 500,
+    "enunciado": "Um bloco de 10 kg é puxado com 60 N num piso que oferece 20 N de atrito. Partindo do repouso, qual sua velocidade após 4 s?",
+    "alternativas": [
+      "4 m/s",
+      "6 m/s",
+      "24 m/s",
+      "16 m/s"
+    ],
+    "correta": 3,
+    "explicacao": "Força resultante = 60 − 20 = 40 N; a = 40 ÷ 10 = 4 m/s²; v = 4 × 4 = 16 m/s. (24 m/s esquece o atrito.)",
+    "justificativa_nivel": "Várias etapas: força resultante, aceleração e velocidade",
+    "tempo": 45,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-19",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "estática e hidrostática",
+    "valor": 500,
+    "enunciado": "Um bloco de 2 kg e volume 0,003 m³ é posto na água (densidade 1.000 kg/m³). Ele flutua ou afunda, e que parte fica submersa?",
+    "alternativas": [
+      "Flutua, com metade do volume submerso",
+      "Flutua, com 2/3 do volume submerso",
+      "Afunda, porque pesa 20 N",
+      "Flutua, com 1/3 do volume submerso"
+    ],
+    "correta": 1,
+    "explicacao": "Densidade do bloco = 2 ÷ 0,003 ≈ 667 kg/m³, menor que a da água: flutua. Fração submersa = 667 ÷ 1.000 = 2/3.",
+    "justificativa_nivel": "Várias etapas: densidade, comparação e fração submersa",
+    "tempo": 45,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-fis-1-20",
+    "modo": "sala",
+    "disciplina": "fisica",
+    "serie": 1,
+    "assunto": "trabalho, energia, potência e conservação da energia",
+    "valor": 500,
+    "enunciado": "Um carrinho de 2 kg desce uma rampa de 5 m de altura, partindo do repouso, e chega embaixo a 8 m/s. Quanta energia foi dissipada? (g = 10 m/s²)",
+    "alternativas": [
+      "64 J",
+      "16 J",
+      "100 J",
+      "36 J"
+    ],
+    "correta": 3,
+    "explicacao": "No alto: Ep = 2 × 10 × 5 = 100 J. Embaixo: Ec = 2 × 64 ÷ 2 = 64 J. Dissipada: 100 − 64 = 36 J.",
+    "justificativa_nivel": "Várias etapas: duas energias e a diferença entre elas",
+    "tempo": 45,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  }
+]
