@@ -4,14 +4,17 @@
    Uso: VOZ.ler(texto, chave), VOZ.parar(), VOZ.configurar({ ligada, velocidade, volume, nome }).
    Legenda: VOZ.dividir(texto) dá as palavras na mesma ordem em que a voz avisa; VOZ.aoPalavra(f) recebe
    (chave, índice) a cada palavra lida e (chave, -1) no fim. Quando a voz não informa as palavras
-   (algumas vozes "Google" não informam), o índice é estimado pelo tempo de fala. */
+   (algumas vozes "Google" não informam), o índice é estimado pelo tempo de fala.
+   Inglês (Fase 5): numa questão com "idioma_voz": "en-US", o que estiver entre aspas é lido com voz em inglês
+   e o resto com a voz em português. VOZ.segmentar(texto, idioma) faz essa divisão; VOZ.ler aceita partes
+   como texto simples ou { texto, idioma }. Sem voz em inglês no aparelho, o trecho sai na voz em português. */
 
 window.VOZ = (function () {
   "use strict";
   var sint = window.speechSynthesis || null;
   var cfg = { ligada: true, velocidade: 1, volume: 1, nome: "" };
   var estado = { chave: null, falando: false, terminou: false, comecou: false };  /* comecou = a voz chegou a falar */
-  var vozes = [], ouvintes = [], ouvintesPalavra = [], atual = null, vigia = null, estimador = null;
+  var vozes = [], vozesEn = [], ouvintes = [], ouvintesPalavra = [], atual = null, vigia = null, estimador = null;
   /* legenda da fala atual: palavra em destaque e mapa entre o texto falado e as palavras originais */
   var leg = { chave: null, idx: -1, inicios: [], porFala: [], marcou: false, t0: 0, pausadoEm: 0, pausaTotal: 0, totalCar: 0 };
 
@@ -22,6 +25,12 @@ window.VOZ = (function () {
     vozes = todas.filter(function (v) { return /^pt/i.test(v.lang); }).sort(function (a, b) {
       var br = (/BR/i.test(b.lang) ? 1 : 0) - (/BR/i.test(a.lang) ? 1 : 0);
       if (br) return br;
+      return (b.localService ? 1 : 0) - (a.localService ? 1 : 0);
+    });
+    /* inglês: Estados Unidos primeiro, depois Reino Unido; locais antes das que precisam de internet */
+    vozesEn = todas.filter(function (v) { return /^en/i.test(v.lang); }).sort(function (a, b) {
+      var us = (/US/i.test(b.lang) ? 2 : /GB/i.test(b.lang) ? 1 : 0) - (/US/i.test(a.lang) ? 2 : /GB/i.test(a.lang) ? 1 : 0);
+      if (us) return us;
       return (b.localService ? 1 : 0) - (a.localService ? 1 : 0);
     });
     ouvintes.forEach(function (f) { f(); });
@@ -39,6 +48,30 @@ window.VOZ = (function () {
     if (navigator.onLine) for (var k = 0; k < vozes.length; k++) if (/google/i.test(vozes[k].name) && /BR/i.test(vozes[k].lang)) return vozes[k];
     for (var m = 0; m < vozes.length; m++) if (vozes[m].localService) return vozes[m];
     return vozes[0];
+  }
+  function escolherVozEn() {
+    if (!vozesEn.length) return null;
+    if (navigator.onLine) for (var k = 0; k < vozesEn.length; k++) if (/google/i.test(vozesEn[k].name) && /US/i.test(vozesEn[k].lang)) return vozesEn[k];
+    for (var m = 0; m < vozesEn.length; m++) if (vozesEn[m].localService) return vozesEn[m];
+    return vozesEn[0];
+  }
+  /* trecho em inglês: só tira marcações e lê a lacuna "___" como "blank" (as trocas do português não valem aqui) */
+  function limparEn(t) {
+    return String(t).replace(/<[^>]+>/g, " ").replace(/_{2,}/g, " blank ").replace(/["“”]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  /* divide o texto em trechos de idioma, palavra por palavra (a mesma divisão da legenda):
+     com idioma inglês, o que está entre aspas vai para a voz em inglês e o resto fica em português */
+  function segmentar(texto, idioma) {
+    if (!/^en/i.test(idioma || "")) return [texto];
+    var pals = dividir(texto), partes = [], dentro = false;
+    pals.forEach(function (p) {
+      var aspas = (p.match(/["“”]/g) || []).length;
+      var lingua = (dentro || aspas > 0) ? "en-US" : "pt-BR";
+      if (aspas % 2) dentro = !dentro;
+      var ult = partes[partes.length - 1];
+      if (ult && ult.idioma === lingua) ult.texto += " " + p; else partes.push({ texto: p, idioma: lingua });
+    });
+    return partes;
   }
 
   /* deixa o texto bom de ouvir: CO₂ vira "CO 2", setas viram palavras, siglas comuns ficam por extenso */
@@ -109,29 +142,32 @@ window.VOZ = (function () {
     leg = { chave: chave || null, idx: -1, inicios: [], porFala: [], marcou: false, t0: 0, pausadoEm: 0, pausaTotal: 0, totalCar: 0 };
     if (!sint || !cfg.ligada) { estado.terminou = true; return false; }
     var falas = [], base = 0;
-    (Array.isArray(partes) ? partes : [partes]).forEach(function (frase) {
+    (Array.isArray(partes) ? partes : [partes]).forEach(function (parte) {
+      var frase = typeof parte === "string" ? parte : parte.texto, en = typeof parte !== "string" && /^en/i.test(parte.idioma || "");
       var pals = dividir(frase), txt = "", mapa = [];
       pals.forEach(function (p, k) {
-        var dita = limpar(p);
+        var dita = en ? limparEn(p) : limpar(p);
         if (!dita) return;
         if (txt) txt += " ";
         mapa.push({ ini: txt.length, palavra: base + k, acum: leg.totalCar + txt.length });
         txt += dita;
       });
       base += pals.length;
-      if (txt) { falas.push({ txt: txt, mapa: mapa }); leg.totalCar += txt.length + 1; }
+      if (txt) { falas.push({ txt: txt, mapa: mapa, en: en }); leg.totalCar += txt.length + 1; }
     });
     if (!falas.length) { estado.terminou = true; return false; }
     leg.porFala = falas.map(function (f) { return f.mapa; });
     leg.inicios = [].concat.apply([], leg.porFala);
-    var voz = escolherVoz(), restantes = falas.length, minha = {};
+    var vozPt = escolherVoz(), vozEn = escolherVozEn(), restantes = falas.length, minha = {};
     atual = minha;
     estado.falando = true;
     falas.forEach(function (fala, nf) {
       var u = new SpeechSynthesisUtterance(fala.txt);
-      u.lang = voz ? voz.lang : "pt-BR";
+      /* trecho em inglês: voz em inglês um pouco mais devagar, para a turma acompanhar a pronúncia */
+      var voz = fala.en && vozEn ? vozEn : vozPt;
+      u.lang = voz ? voz.lang : (fala.en ? "en-US" : "pt-BR");
       if (voz) u.voice = voz;
-      u.rate = cfg.velocidade;
+      u.rate = cfg.velocidade * (fala.en && vozEn ? 0.9 : 1);
       u.volume = cfg.volume;
       u.pitch = 1;
       u.onstart = function () {
@@ -213,6 +249,8 @@ window.VOZ = (function () {
     /* palavra em destaque agora (-1 = nenhuma) para a chave pedida */
     palavraAtual: function (chave) { return leg.chave === chave ? leg.idx : -1; },
     dividir: dividir,
+    segmentar: segmentar,
+    temVozEn: function () { return vozesEn.length > 0; },
     limpar: limpar
   };
 })();

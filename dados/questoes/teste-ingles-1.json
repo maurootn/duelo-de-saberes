@@ -1,0 +1,422 @@
+[
+  {
+    "id": "teste-ing-1-01",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "verb to be, simple present, present continuous e simple past",
+    "valor": 100,
+    "enunciado": "Complete com o verbo \"to be\": \"I ___ a student.\"",
+    "alternativas": [
+      "am",
+      "are",
+      "be",
+      "is"
+    ],
+    "correta": 0,
+    "explicacao": "Com o pronome I, o verbo to be no presente é am: I am a student.",
+    "justificativa_nivel": "Lembrar a forma do verbo to be com I",
+    "tempo": 20,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-02",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "pronomes, possessivos, artigos e plurais",
+    "valor": 100,
+    "enunciado": "Qual pronome pode substituir \"Maria and I\" numa frase?",
+    "alternativas": [
+      "We",
+      "They",
+      "You",
+      "She"
+    ],
+    "correta": 0,
+    "explicacao": "Maria e eu = nós. Em inglês, we.",
+    "justificativa_nivel": "Lembrar um pronome pessoal",
+    "tempo": 20,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-03",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "vocabulário do cotidiano, escola e família",
+    "valor": 100,
+    "enunciado": "Na família, o que significa \"grandmother\"?",
+    "alternativas": [
+      "Tia",
+      "Prima",
+      "Madrinha",
+      "Avó"
+    ],
+    "correta": 3,
+    "explicacao": "Grandmother é avó; tia é aunt, prima é cousin e madrinha é godmother.",
+    "justificativa_nivel": "Lembrar vocabulário da família",
+    "tempo": 20,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-04",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "estratégias de leitura (cognatos, skimming, scanning)",
+    "valor": 100,
+    "enunciado": "Na leitura em inglês, o que são cognatos?",
+    "alternativas": [
+      "Palavras com a mesma pronúncia e sentidos opostos",
+      "Palavras parecidas com o português e de mesmo sentido",
+      "Palavras escritas sempre com letra maiúscula",
+      "Palavras que só aparecem em textos científicos"
+    ],
+    "correta": 1,
+    "explicacao": "Cognatos, como \"important\" e \"family\", lembram o português na forma e no sentido e ajudam a entender o texto.",
+    "justificativa_nivel": "Lembrar um conceito de estratégia de leitura",
+    "tempo": 20,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-05",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "verb to be, simple present, present continuous e simple past",
+    "valor": 200,
+    "enunciado": "Por que a pergunta \"Does she like rice?\" usa \"does\", e não \"do\"?",
+    "alternativas": [
+      "A frase está no passado",
+      "O sujeito é da 3ª pessoa do singular",
+      "A frase está no futuro",
+      "O verbo like é irregular"
+    ],
+    "correta": 1,
+    "explicacao": "No simple present, he, she e it pedem does nas perguntas e negativas; I, you, we e they usam do.",
+    "justificativa_nivel": "Explicar o uso de um auxiliar",
+    "tempo": 20,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-06",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "pronomes, possessivos, artigos e plurais",
+    "valor": 200,
+    "enunciado": "Por que \"box\" vira \"boxes\" no plural, mas \"book\" vira \"books\"?",
+    "alternativas": [
+      "Book é um substantivo que não se conta",
+      "Toda palavra curta recebe -es",
+      "Palavras terminadas em x recebem -es",
+      "Box é um substantivo irregular"
+    ],
+    "correta": 2,
+    "explicacao": "Substantivos terminados em s, x, z, ch e sh recebem -es no plural (boxes, buses); a maioria recebe só -s.",
+    "justificativa_nivel": "Explicar uma regra de plural",
+    "tempo": 20,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-07",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "estratégias de leitura (cognatos, skimming, scanning)",
+    "valor": 200,
+    "enunciado": "Você quer saber só o horário de um voo num folheto em inglês. Qual estratégia é mais rápida?",
+    "alternativas": [
+      "Traduzir o texto palavra por palavra",
+      "Scanning: procurar só a informação específica",
+      "Ler apenas o título do folheto",
+      "Skimming: ler tudo para ter a ideia geral"
+    ],
+    "correta": 1,
+    "explicacao": "Scanning é passar os olhos procurando um dado específico, como um horário ou um número.",
+    "justificativa_nivel": "Reconhecer a estratégia adequada a um objetivo",
+    "tempo": 20,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-08",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "vocabulário do cotidiano, escola e família",
+    "valor": 200,
+    "enunciado": "A professora diz: \"Open your notebooks, please.\" O que ela pede?",
+    "alternativas": [
+      "Que guardem o material",
+      "Que liguem os computadores",
+      "Que abram os cadernos",
+      "Que fechem os livros"
+    ],
+    "correta": 2,
+    "explicacao": "Open é abrir e notebook, no contexto da escola, é caderno.",
+    "justificativa_nivel": "Compreender uma instrução da sala de aula",
+    "tempo": 20,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-09",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "verb to be, simple present, present continuous e simple past",
+    "valor": 300,
+    "enunciado": "Complete: \"Look! The children ___ in the park now.\"",
+    "alternativas": [
+      "are playing",
+      "play",
+      "is playing",
+      "played"
+    ],
+    "correta": 0,
+    "explicacao": "Look! e now indicam ação acontecendo agora: present continuous. Children é plural, então are playing.",
+    "justificativa_nivel": "Aplicar o present continuous a partir de marcadores",
+    "tempo": 30,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-10",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "pronomes, possessivos, artigos e plurais",
+    "valor": 300,
+    "enunciado": "Complete: \"Pedro and Ana love ___ dog.\"",
+    "alternativas": [
+      "her",
+      "his",
+      "their",
+      "our"
+    ],
+    "correta": 2,
+    "explicacao": "O cachorro é dos dois (they), então o possessivo é their.",
+    "justificativa_nivel": "Aplicar o possessivo ao sujeito correto",
+    "tempo": 30,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-11",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "verb to be, simple present, present continuous e simple past",
+    "valor": 300,
+    "enunciado": "Complete: \"Yesterday we ___ to the beach.\"",
+    "alternativas": [
+      "go",
+      "going",
+      "went",
+      "goes"
+    ],
+    "correta": 2,
+    "explicacao": "Yesterday pede simple past; go é irregular e seu passado é went.",
+    "justificativa_nivel": "Aplicar o simple past de verbo irregular",
+    "tempo": 30,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-12",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "vocabulário do cotidiano, escola e família",
+    "valor": 300,
+    "enunciado": "Complete: \"My father's sister is my ___.\"",
+    "alternativas": [
+      "aunt",
+      "cousin",
+      "niece",
+      "grandmother"
+    ],
+    "correta": 0,
+    "explicacao": "A irmã do pai é a tia: aunt. Niece é sobrinha e cousin é primo ou prima.",
+    "justificativa_nivel": "Relacionar o possessivo 's ao parentesco",
+    "tempo": 30,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-13",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "pronomes, possessivos, artigos e plurais",
+    "valor": 400,
+    "enunciado": "Por que se diz \"an orange\", mas \"a uniform\", se as duas palavras começam com vogal?",
+    "alternativas": [
+      "O artigo an só se usa antes de frutas",
+      "O artigo depende do som inicial, não da letra",
+      "Uniform é uma palavra de origem portuguesa",
+      "Orange é plural e uniform é singular"
+    ],
+    "correta": 1,
+    "explicacao": "An vem antes de som de vogal. Uniform começa com som de \"iu\" (consoante), por isso leva a.",
+    "justificativa_nivel": "Relacionar ortografia, som e artigo",
+    "tempo": 30,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-14",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "estratégias de leitura (cognatos, skimming, scanning)",
+    "valor": 400,
+    "enunciado": "Um cartaz diz: \"School festival: music, food and dances. Tickets are free for students.\" Quanto o aluno paga?",
+    "alternativas": [
+      "O texto não informa o preço",
+      "Meia-entrada nos shows de música",
+      "Só a comida, porque o ingresso é caro",
+      "Nada: a entrada é grátis para estudantes"
+    ],
+    "correta": 3,
+    "explicacao": "Free, nesse contexto, significa grátis. O ingresso não custa nada para estudantes.",
+    "justificativa_nivel": "Interpretar um anúncio curto",
+    "tempo": 30,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-15",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "estratégias de leitura (cognatos, skimming, scanning)",
+    "valor": 400,
+    "enunciado": "Na frase \"Ana pretends to be sick\", qual é o sentido de \"pretends\"?",
+    "alternativas": [
+      "Ana evita ficar doente",
+      "Ana finge estar doente",
+      "Ana prefere ficar doente",
+      "Ana pretende ficar doente"
+    ],
+    "correta": 1,
+    "explicacao": "Pretend é falso cognato: significa fingir. Pretender, em inglês, é intend.",
+    "justificativa_nivel": "Identificar um falso cognato pelo contexto",
+    "tempo": 30,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-16",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "verb to be, simple present, present continuous e simple past",
+    "valor": 400,
+    "enunciado": "Qual é a diferença entre \"She works in a hospital\" e \"She is working in a hospital this week\"?",
+    "alternativas": [
+      "A 1ª é pergunta; a 2ª é negativa",
+      "As duas dizem a mesma coisa",
+      "A 1ª é rotina fixa; a 2ª é algo temporário",
+      "A 1ª está no passado; a 2ª, no futuro"
+    ],
+    "correta": 2,
+    "explicacao": "Simple present indica hábito ou situação permanente; present continuous com this week indica algo temporário.",
+    "justificativa_nivel": "Comparar dois tempos verbais",
+    "tempo": 30,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-17",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "verb to be, simple present, present continuous e simple past",
+    "valor": 500,
+    "enunciado": "Complete: \"Last Sunday my brother ___ TV and didn't ___ his homework.\"",
+    "alternativas": [
+      "watched / did",
+      "watches / did",
+      "was watch / done",
+      "watched / do"
+    ],
+    "correta": 3,
+    "explicacao": "Last Sunday pede passado: watched. Depois de didn't, o verbo volta à forma base: do.",
+    "justificativa_nivel": "Várias etapas: marcador de tempo, passado regular e auxiliar didn't",
+    "tempo": 40,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-18",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "vocabulário do cotidiano, escola e família",
+    "valor": 500,
+    "enunciado": "\"Tom is Lucy's brother. Lucy has two children.\" O que Tom é dos filhos de Lucy?",
+    "alternativas": [
+      "Tio",
+      "Avô",
+      "Primo",
+      "Pai"
+    ],
+    "correta": 0,
+    "explicacao": "Lucy's brother = irmão de Lucy. O irmão da mãe é tio (uncle) dos filhos dela.",
+    "justificativa_nivel": "Várias etapas: possessivo 's, vocabulário e dedução do parentesco",
+    "tempo": 40,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-19",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "verb to be, simple present, present continuous e simple past",
+    "valor": 500,
+    "enunciado": "\"Every day, Mark gets up at six. Today he is sleeping late, because it's Saturday.\" O que o texto diz?",
+    "alternativas": [
+      "Mark acordou às seis hoje por ser sábado",
+      "Mark vai acordar às seis no sábado",
+      "Mark acorda cedo na rotina, mas hoje é exceção",
+      "Mark nunca acorda cedo"
+    ],
+    "correta": 2,
+    "explicacao": "Every day + gets up indica rotina; today + is sleeping indica o que acontece agora, fora da rotina.",
+    "justificativa_nivel": "Várias etapas: interpretar dois tempos verbais e seus marcadores",
+    "tempo": 40,
+    "idioma_voz": "en-US",
+    "revisado": false
+  },
+  {
+    "id": "teste-ing-1-20",
+    "modo": "sala",
+    "disciplina": "ingles",
+    "serie": 1,
+    "assunto": "estratégias de leitura (cognatos, skimming, scanning)",
+    "valor": 500,
+    "enunciado": "Um aluno leu só o título, as imagens e as palavras \"pollution\", \"animals\" e \"rivers\". Que estratégia usou e qual o tema provável?",
+    "alternativas": [
+      "Skimming com falsos cognatos; o tema é política",
+      "Skimming com cognatos; o tema é poluição e natureza",
+      "Scanning com tradução; o tema é esportes",
+      "Scanning com cognatos; o tema é culinária"
+    ],
+    "correta": 1,
+    "explicacao": "Olhar título, imagens e palavras-chave para ter a ideia geral é skimming; pollution, animals e rivers são cognatos que apontam o tema.",
+    "justificativa_nivel": "Várias etapas: identificar a estratégia, reconhecer cognatos e deduzir o tema",
+    "tempo": 40,
+    "idioma_voz": "en-US",
+    "revisado": false
+  }
+]

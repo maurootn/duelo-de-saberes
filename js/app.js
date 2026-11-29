@@ -386,7 +386,9 @@
   /* a voz lê só o enunciado, nunca as alternativas (pedido do professor em 10/11/2026) */
   function lerPergunta(ch) {
     var q = motor.questao(E().jogada.q);
-    VOZ.ler([/[.?!:]$/.test(q.enunciado.trim()) ? q.enunciado : q.enunciado + "."], ch);
+    var texto = /[.?!:"”]$/.test(q.enunciado.trim()) ? q.enunciado : q.enunciado + ".";
+    /* Inglês: trechos entre aspas na voz em inglês, o resto em português */
+    VOZ.ler(VOZ.segmentar(texto, q.idioma_voz), ch);
   }
   /* só o Às cegas esconde as alternativas, no tempo calculado pelo motor (5 s).
      No Em Dobro elas ficam visíveis o tempo todo (mudança de regra de 29/11/2026). */
