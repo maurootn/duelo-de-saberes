@@ -184,10 +184,10 @@
       igual(j.tempoTotal, 10);
       igual(j.ordemOculta.join(""), antes);
     });
-    teste("Letras ocultas nunca mudam de posição (Em Dobro, Às cegas e passe)", function () {
+    teste("Letras ocultas nunca mudam de posição (Às cegas e passe)", function () {
       for (var s = 1; s <= 10; s++) {
         var m = R.novaPartida({ rodadas: 1, equipes: [{ nome: "A" }, { nome: "B" }] }, banco, semente(s));
-        abrir(m, "dobro"); var antes = m.estado.jogada.ordem.join("");
+        m.estado.asCegas[0] = true; abrir(m, null); var antes = m.estado.jogada.ordem.join("");
         m.esconderAlternativas();
         igual(m.estado.jogada.ordemOculta.join(""), antes);
       }
@@ -199,7 +199,7 @@
       igual(m.estado.jogada.ordemOculta.indexOf(certa(m)), posCerta);
     });
     teste("Escolher a letra oculta julga sozinho e marca a resposta como oculta", function () {
-      var m = partida(2); abrir(m, "dobro", 200);
+      var m = partida(2); m.estado.asCegas[0] = true; abrir(m, null, 200);
       m.esconderAlternativas();
       m.responder(errada(m));
       igual(m.estado.pontos[0], -100);
@@ -207,7 +207,7 @@
       igual(m.estado.jogada.resultado.vaiParaPasse, true);
     });
     teste("Alternativa cortada pela Tesoura fica cortada, na mesma letra, e não pode ser escolhida", function () {
-      var m = partida(2); m.estado.tesoura[0] = true; abrir(m, "dobro");
+      var m = partida(2); m.estado.tesoura[0] = true; m.estado.asCegas[0] = true; abrir(m, null);
       m.dep.forcar("tesoura", 2); m.usarTesoura();
       var cortadas = m.estado.jogada.eliminadas.slice();
       var antes = m.estado.jogada.ordem.join("");
@@ -301,18 +301,36 @@
       m.responder(errada(m));
       igual(m.estado.pontos[0], -150);
     });
-    teste("As alternativas somem aos 10 s ou no fim da leitura, o que vier depois", function () {
+    teste("As alternativas ficam visíveis o tempo todo (não somem)", function () {
       var m = partida(2), e = m.estado;
       for (var i = 0; i < 20; i++) {
         var q = m.questao(e.cartas[i].q);
         m.dep.definirEspecial(i, "dobro"); m.abrirCarta(i);
-        igual(e.jogada.somemEm, Math.max(10, R.tempoLeitura(q)), q.id);
+        igual(e.jogada.somemEm, null, q.id);
+        igual(e.jogada.aberta, false, q.id);
         m.desfazer(); e = m.estado;
       }
     });
-    teste("Depois que somem, a equipe escolhe uma letra oculta e o app julga", function () {
+    teste("Mesmo que a tela peça para esconder, as alternativas continuam visíveis", function () {
       var m = partida(2); abrir(m, "dobro", 100);
       m.esconderAlternativas();
+      igual(m.estado.jogada.aberta, false);
+      verdade(!m.estado.jogada.ordemOculta, "sem letras ocultas");
+      m.responder(certa(m));
+      igual(m.estado.pontos[0], 200);
+      igual(m.estado.jogada.oculta, false, "resposta com alternativas à vista");
+    });
+    teste("Tempo normal: o mesmo da questão sem especial (20 s + tempo extra)", function () {
+      var m = partidaExtra([10, 0]);
+      var j = abrirDeTempo(m, 20, "dobro");
+      igual(j.tempoTotal, 30);
+      igual(j.restante, 30);
+    });
+    teste("Com Às cegas, a punição continua valendo: alternativas só por 5 s", function () {
+      var m = partida(2); m.estado.asCegas[0] = true; abrir(m, "dobro", 100);
+      igual(m.estado.jogada.somemEm, 5);
+      m.esconderAlternativas();
+      igual(m.estado.jogada.aberta, true);
       m.responder(certa(m));
       igual(m.estado.pontos[0], 200);
     });
@@ -368,13 +386,12 @@
       m.passar(); m.abrirPasse(); m.aceitarPasse();
       verdade(!m.podeUsarTesoura());
     });
-    teste("Pode usar em armadilha e em Em Dobro antes de as alternativas sumirem", function () {
+    teste("Pode usar em armadilha e em Em Dobro (alternativas sempre visíveis)", function () {
       var m = partida(2); m.estado.tesoura[0] = true; abrir(m, "tudo");
       verdade(m.podeUsarTesoura(), "armadilha");
       var m2 = partida(2); m2.estado.tesoura[0] = true; abrir(m2, "dobro");
-      verdade(m2.podeUsarTesoura(), "dobro");
-      m2.esconderAlternativas();
-      verdade(!m2.podeUsarTesoura(), "dobro depois de sumir");
+      m2.estado.jogada.restante = 1;
+      verdade(m2.podeUsarTesoura(), "dobro, até o fim do tempo");
     });
     teste("Chances da roleta: 50% / 35% / 15% (10 mil giros)", function () {
       var rng = semente(7), c = { 1: 0, 2: 0, 3: 0 }, N = 10000;
@@ -583,10 +600,10 @@
       var cfg = { rodadas: 2, nivel: "calouro", equipes: extras.map(function (x, i) { return { nome: "E" + (i + 1), cor: CORES[i], forma: "circulo", tempoExtra: x }; }) };
       return R.novaPartida(cfg, banco, semente(42));
     }
-    function abrirDeTempo(m, t) {
+    function abrirDeTempo(m, t, especial) {
       var e = m.estado, i;
       for (i = 0; i < 20; i++) if (!e.cartas[i].usada && m.questao(e.cartas[i].q).tempo === t) break;
-      m.dep.definirEspecial(i, null); m.abrirCarta(i);
+      m.dep.definirEspecial(i, especial || null); m.abrirCarta(i);
       return e.jogada;
     }
     teste("A equipe com +10 s tem 10 s a mais na pergunta dela", function () {
@@ -822,7 +839,7 @@
       var path = require("path");
       var R = require(path.join(__dirname, "regras.js"));
       var banco = require(path.join(__dirname, "..", "questoes", "teste-biologia-1.json"));
-      var raizDados = path.join(__dirname, "..", "..", "dados", "questoes");
+      var raizDados = path.join(__dirname, "..", "dados", "questoes");
       var bancos = { biologia: require(path.join(raizDados, "biologia-1.json")), quimica: require(path.join(raizDados, "quimica-1.json")) };
       var res = rodar(R, banco).concat(rodarPiloto(R, bancos)), falhas = res.filter(function (r) { return !r.ok; });
       res.forEach(function (r) { console.log((r.ok ? "ok    " : "FALHOU") + "  [" + r.grupo + "] " + r.nome + (r.detalhe ? " → " + r.detalhe : "")); });

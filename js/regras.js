@@ -8,10 +8,11 @@
    Decisões do plano e as aprovadas no chat "02 Motor" (09/11/2026):
    - errou com alternativas: perde 50% e a questão vai ao passe; passar e tempo esgotado: passe sem perda;
    - armadilha: Passar bloqueado, tempo esgotado conta como erro, errou vai ao passe pelo valor normal;
-   - Em Dobro: vale o dobro; alternativas somem aos 10 s ou ao fim da leitura (o que vier depois);
-     errou perde 50% do valor normal; no passe vale o valor normal + 50%;
+   - Em Dobro: vale o dobro, com o tempo normal (20 s + tempo extra) e as alternativas visíveis o tempo todo
+     (mudança de regra de 29/11/2026: antes elas sumiam aos 10 s); errou perde 50% do valor normal;
+     no passe vale o valor normal + 50%;
    - Às cegas: alternativas visíveis só nos primeiros 5 s;
-   - alternativas ocultas (Às cegas depois dos 5 s, Em Dobro depois dos 10 s e passe): ficam só as letras, sorteadas
+   - alternativas ocultas (Às cegas depois dos 5 s e passe): ficam só as letras, sorteadas
      de novo; a equipe escolhe uma, o conteúdo é revelado e o app julga sozinho (pedido de 09/11/2026);
    - passe aceito: alternativas ocultas, 10 s; tempo esgotado = erro → roleta de punição;
    - Tesoura: uso único, no máximo uma por equipe, qualquer carta com alternativas visíveis;
@@ -63,8 +64,6 @@
   var TEMPO_PASSE = 10;          // segundos da pergunta de passe
   var TEMPO_RELOGIO = 10;        // "Contra o relógio"
   var CEGAS_SOMEM = 5;           // Às cegas: alternativas aparecem só por 5 s (pedido de 09/11/2026)
-  var DOBRO_SOMEM = 10;          // Em Dobro: alternativas somem aos 10 s...
-  var CARACTERES_POR_SEGUNDO = 14; // ...ou ao fim da leitura estimada (voz real chega na Fase 7)
   var LIMITE_DESFAZER = 80;
   var MAX_RODADAS = 5;
   var CARTAS_POR_VALOR = 4;
@@ -115,7 +114,6 @@
     return a;
   }
 
-  function tempoLeitura(q) { return Math.ceil(Array.from(q.enunciado).length / CARACTERES_POR_SEGUNDO); }
 
   /* ================================================================
      Criação da partida
@@ -286,8 +284,8 @@
         oculta: false,                   // a resposta foi dada por letra oculta
         cegas: !!cegas, relogio: !!relogio,
         tempoTotal: tempo, restante: tempo, pausado: false,
-        /* Às cegas: alternativas só por 5 s; Em Dobro: aos 10 s ou no fim da leitura */
-        somemEm: cegas ? CEGAS_SOMEM : esp === "dobro" ? Math.max(DOBRO_SOMEM, tempoLeitura(questao)) : null,
+        /* só o Às cegas esconde as alternativas (aos 5 s); no Em Dobro elas ficam visíveis o tempo todo */
+        somemEm: cegas ? CEGAS_SOMEM : null,
         tesouraUsada: false, giroTesoura: null,
         passe: null, punicao: null, resultado: null,
         perdaPrincipal: 0
@@ -332,10 +330,10 @@
       return nElim;
     };
 
-    /* Em Dobro: a tela avisa quando as alternativas devem sumir */
+    /* Às cegas: a tela avisa quando as alternativas devem sumir (só vale em jogada que tem hora de sumir) */
     m.esconderAlternativas = function () {
       var j = E().jogada;
-      if (!j || j.aberta || E().fase !== "pergunta") return;
+      if (!j || j.aberta || !j.somemEm || E().fase !== "pergunta") return;
       j.aberta = true;
       j.sumiram = true;
       /* as letras ficam onde estavam: a alternativa que era B continua sendo B (as cortadas pela Tesoura seguem cortadas) */
@@ -809,8 +807,8 @@
     novaPartida: novaPartida, retomar: retomar, EXTRAS_EQUIPE: EXTRAS_EQUIPE,
     niveisDisponiveis: niveisDisponiveis, nivelDisponivel: nivelDisponivel, MINIMO_POR_VALOR: MINIMO_POR_VALOR, MAX_RODADAS: MAX_RODADAS,
     ESPECIAIS: ESPECIAIS, FATIAS_TESOURA: FATIAS_TESOURA, FATIAS_PUNICAO: FATIAS_PUNICAO, NIVEIS: NIVEIS,
-    VALORES: VALORES, TEMPO_PASSE: TEMPO_PASSE, TEMPO_RELOGIO: TEMPO_RELOGIO, DOBRO_SOMEM: DOBRO_SOMEM, CEGAS_SOMEM: CEGAS_SOMEM,
-    tempoLeitura: tempoLeitura, sortearPeso: sortearPeso
+    VALORES: VALORES, TEMPO_PASSE: TEMPO_PASSE, TEMPO_RELOGIO: TEMPO_RELOGIO, CEGAS_SOMEM: CEGAS_SOMEM,
+    sortearPeso: sortearPeso
   };
   if (typeof module !== "undefined" && module.exports) module.exports = Regras;
   else raiz.REGRAS = Regras;

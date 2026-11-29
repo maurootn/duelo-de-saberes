@@ -256,7 +256,7 @@
   var INFO_ESPECIAL = {
     congelou: { icone: "gelo", titulo: "Congelou!", rotulo: "Armadilha", texto: "Se errar, perde metade do valor e pula o próximo turno. Passar está bloqueado." },
     tudo:     { icone: "alarme", titulo: "Tudo ou Nada!", rotulo: "Armadilha", texto: "Se errar, perde o valor inteiro da carta. Passar está bloqueado." },
-    dobro:    { icone: "dobro", titulo: "Em Dobro!", rotulo: "Bônus", texto: "Vale o dobro. As alternativas somem aos 10 s; depois a resposta é aberta." },
+    dobro:    { icone: "dobro", titulo: "Em Dobro!", rotulo: "Bônus", texto: "Vale o dobro, com o tempo normal e as alternativas à vista o tempo todo." },
     tesoura:  { icone: "tesoura", titulo: "Tesoura!", rotulo: "Bônus", texto: "Quem acertar guarda o poder de eliminar alternativas numa pergunta futura." }
   };
 
@@ -370,21 +370,13 @@
     var q = motor.questao(E().jogada.q);
     VOZ.ler([/[.?!:]$/.test(q.enunciado.trim()) ? q.enunciado : q.enunciado + "."], ch);
   }
-  /* Em Dobro com voz: as alternativas somem aos 10 s ou, se a leitura ainda não acabou, quando ela terminar.
-     Sem voz (ou no Às cegas) vale o tempo calculado pelo motor. */
-  var DOBRO_SOMEM = 10;
-  function someComVoz(j) {
-    var ch = chaveLeitura();
-    return j.especial === "dobro" && j.etapa === "principal" && !j.cegas && VOZ.ligada() && (VOZ.falando(ch) || VOZ.falouDeVerdade(ch));
-  }
+  /* só o Às cegas esconde as alternativas, no tempo calculado pelo motor (5 s).
+     No Em Dobro elas ficam visíveis o tempo todo (mudança de regra de 29/11/2026). */
   function horaDeEsconder(j) {
-    var passou = j.tempoTotal - j.restante;
-    if (someComVoz(j)) return passou >= DOBRO_SOMEM && !VOZ.falando(chaveLeitura());
-    return passou >= j.somemEm;
+    return j.tempoTotal - j.restante >= j.somemEm;
   }
   function segundosParaSumir(j) {
-    var passou = j.tempoTotal - j.restante;
-    return Math.max(0, Math.ceil((someComVoz(j) ? DOBRO_SOMEM : j.somemEm) - passou));
+    return Math.max(0, Math.ceil(j.somemEm - (j.tempoTotal - j.restante)));
   }
   function seletorVoz() {
     var lista = VOZ.vozes(), atual = visual.vozNome;
@@ -825,7 +817,7 @@
   }
   function nomeDisc(id) { if (id === "arena") return "Arena"; var d = D.disciplinas.filter(function (x) { return x.id === id; })[0]; return d ? d.nome : id; }
   function nomeNivel(id) { var n = D.niveis.filter(function (x) { return x.id === id; })[0]; return n ? n.nome : id; }
-  /* jogada "normal": sem Tesoura, sem letras ocultas (Em Dobro depois dos 10 s), sem Às cegas e sem Contra o relógio */
+  /* jogada "normal": sem Tesoura, sem letras ocultas (passe ou Às cegas), sem Às cegas e sem Contra o relógio */
   function jogadaNormal(r) { return !r.t && !r.o && !r.c && !r.r; }
   function partidasFiltradas(rel) {
     return rel.partidas.filter(function (p) {
@@ -1332,7 +1324,7 @@
     if (!r) {
       var bloqueado = motor.passarBloqueado();
       h += cronometro(j) +
-        (j.somemEm && !j.aberta ? '<p class="aviso-somem">As alternativas somem em <b class="somem-num">' + segundosParaSumir(j) + '</b> s' + (j.especial === "dobro" && !j.cegas && VOZ.ligada() ? ' ou no fim da leitura' : '') + '</p>' : '') +
+        (j.somemEm && !j.aberta ? '<p class="aviso-somem">As alternativas somem em <b class="somem-num">' + segundosParaSumir(j) + '</b> s</p>' : '') +
         '<div class="lado-acoes">' +
           '<button class="botao botao-contorno" data-acao="pausar">' + (j.pausado ? "Continuar" : "Pausar") + '</button>' +
           (VOZ.disponivel() ? '<button class="botao botao-contorno" data-acao="ler" title="Ler a pergunta de novo (L)">Ler de novo</button>' : '') +
@@ -1372,7 +1364,7 @@
     var letras = ["A", "B", "C", "D"];
     var motivo = j.etapa === "passe" ? "Passe: as alternativas foram escondidas, cada uma na mesma letra de antes." :
       j.cegas ? "Às cegas: os 5 s acabaram e as alternativas sumiram, cada uma na mesma letra de antes." :
-      j.sumiram ? "Em Dobro: as alternativas sumiram, cada uma na mesma letra de antes." : "As alternativas estão escondidas.";
+      "As alternativas estão escondidas.";
     return '<div class="ocultas">' +
       '<p class="ocultas-titulo">Alternativas ocultas</p>' +
       '<p class="ocultas-motivo">' + esc(motivo) + ' Escolham uma letra: o conteúdo aparece depois.</p>' +
