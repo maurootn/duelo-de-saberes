@@ -1,0 +1,260 @@
+/* Duelo de Saberes 2.0 · Tema de História (Fase 5)
+   Universo: arquivo histórico, lacres e pergaminhos. Cores: vinho e dourado envelhecido.
+   Duas versões: escuro (arquivo à luz de vela) e sala clara (pergaminho).
+   Só muda o que o plano manda mudar por tema: fundo, verso das cartas, revelação do valor, tela do passe e fonte dos títulos.
+   Tabuleiro, placar, cronômetro e especiais ficam no mesmo lugar. */
+
+/* ---------- fontes dos títulos (Google Fonts, licença OFL, embutidas) ---------- */
+@font-face { font-family: "Grenze Gotisch Titulo"; src: url("../../fontes/grenze-gotisch-latin-800-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IM Fell English SC"; src: url("../../fontes/im-fell-english-sc-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* ---------- variáveis: arquivo à luz de vela ---------- */
+body[data-tema="historia"] {
+  --fonte-titulo: "Grenze Gotisch Titulo", "Bungee", "Georgia", serif;
+  --fundo: #1C0B0F; --fundo-2: #2C1217;
+  --painel-solido: #2A1116;
+  --tinta: #F6ECD8; --tinta-suave: #CDB8A0;
+  --borda: rgba(212, 170, 80, .45); --borda-forte: #D4AA50;
+  --acento-claro: #F3DEA6; --acento: #D4AA50; --acento-escuro: #8A6620; --sobre-acento: #2A1205;
+  --quente: #D4AA50;
+  --verso-1: #7A1A30; --verso-2: #3E0A18;
+  --luz: 255, 190, 110; --forca-luz: .14;
+  --logo-a1: #FFF1C8; --logo-a2: #E2BE6A; --logo-a3: #8A6620; --logo-b1: #E07A8A; --logo-b2: #7A1A30; --logo-traco: #1C0B0F;
+  --brilho: 0 0 1.2rem rgba(212, 170, 80, .35);
+  --titulo: linear-gradient(180deg, #FFF3CF 10%, #E7C77A 50%, #A8781E 100%);
+  /* próprias do tema */
+  --hs-papel: #E9D7AE; --hs-papel-forca: .14; --hs-traco: #E9D7AE; --hs-vinho: #8E1F37; --hs-ouro: #D4AA50;
+  --hs-borda: rgba(5, 0, 0, .7);
+}
+body[data-tema="historia"][data-fonte="b"] { --fonte-titulo: "IM Fell English SC", "Bungee", "Georgia", serif; }
+
+/* ---------- variáveis: pergaminho (sala clara) ---------- */
+body[data-tema="historia"][data-modo="claro"] {
+  --fundo: #F2E6C9; --fundo-2: #E5D3AA;
+  --painel: #FBF4E2; --painel-2: #F6EBD0; --painel-solido: #FBF4E2;
+  --tinta: #2E1218; --tinta-suave: #6A4A42;
+  --borda: rgba(122, 26, 48, .4); --borda-forte: #7A1A30;
+  --acento: #8E1F37; --acento-escuro: #5A0F20; --sobre-acento: #FFF6E6; --acento-claro: #D98A9A;
+  --quente: #A8781E;
+  --prata: #2E1218; --prata-escura: #6A4A42;
+  --ficha-traco: #2E1218;
+  --luz: 255, 248, 230; --forca-luz: .6;
+  --brilho: 0 0 0 rgba(0, 0, 0, 0);
+  --sombra: 0 .4rem 1rem rgba(46, 18, 24, .16);
+  --titulo: linear-gradient(180deg, #9C2440, #5A0F20);
+  --logo-traco: #FFFFFF;
+  --hs-papel: #7A5A3A; --hs-papel-forca: .16; --hs-traco: #6A4A30; --hs-ouro: #A8781E;
+  --hs-borda: rgba(110, 70, 30, .3);
+}
+
+/* ---------- fundo: arquivo histórico ---------- */
+body[data-tema="historia"] .tabuleiro, body[data-tema="historia"] .pergunta { background: var(--fundo); }
+.hs-arquivo { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--fundo); color: var(--hs-traco); }
+/* textura de papel e manchas do tempo */
+.hs-textura {
+  position: absolute; inset: 0; opacity: .5;
+  background:
+    radial-gradient(ellipse 30% 22% at 18% 30%, color-mix(in srgb, var(--hs-papel) 10%, transparent), transparent 70%),
+    radial-gradient(ellipse 26% 20% at 78% 70%, color-mix(in srgb, var(--hs-papel) 8%, transparent), transparent 70%),
+    repeating-linear-gradient(94deg, transparent 0 .9rem, color-mix(in srgb, var(--hs-papel) 4%, transparent) .9rem 1rem);
+}
+/* friso grego no alto */
+.hs-friso {
+  position: absolute; left: 0; right: 0; top: .6rem; height: 1.4rem; opacity: .28;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20'%3E%3Cpath d='M0 18H8V6H20V14H14V10H12V16H24V2H36V18H40' fill='none' stroke='%23D4AA50' stroke-width='2'/%3E%3C/svg%3E") repeat-x left center / 2.8rem 1.4rem;
+}
+.hs-peca { position: absolute; opacity: .3; }
+.hs-peca svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hs-papel { fill: color-mix(in srgb, var(--hs-papel) 30%, transparent); stroke: var(--hs-traco); stroke-width: 1.6; }
+.hs-fita { fill: none; stroke: var(--hs-vinho); stroke-width: 3; stroke-linecap: round; }
+.hs-cera { fill: var(--hs-vinho); }
+.hs-cera-marca, .lc-emblema { fill: none; stroke: #F3C9A0; stroke-width: 1.6; stroke-linecap: round; }
+.hs-tinta { fill: color-mix(in srgb, var(--hs-traco) 35%, transparent); stroke: var(--hs-traco); stroke-width: 1.6; }
+.hs-pena { fill: color-mix(in srgb, var(--hs-papel) 45%, transparent); stroke: var(--hs-traco); stroke-width: 1.4; }
+.hs-areia { fill: var(--hs-ouro); }
+.hs-areia-fio { stroke: var(--hs-ouro); stroke-width: 1.4; stroke-dasharray: 2 3; animation: hs-areia 1s linear infinite; }
+@keyframes hs-areia { to { stroke-dashoffset: -10; } }
+/* linha do tempo no pé */
+.hs-linha { position: absolute; left: 4%; right: 4%; bottom: 1.6rem; height: 2.6rem; opacity: .5; }
+.hs-linha-fio { position: absolute; left: 0; right: 0; top: .5rem; height: .16rem; background: linear-gradient(90deg, transparent, var(--hs-ouro) 8%, var(--hs-ouro) 92%, transparent); }
+.hs-marco { position: absolute; top: 0; transform: translateX(-50%); display: grid; justify-items: center; color: var(--hs-traco); }
+.hs-marco::before { content: ""; width: .7rem; height: .7rem; margin-top: .25rem; border-radius: 50%; background: var(--hs-ouro); }
+.hs-marco b { font: 700 .66rem "Atkinson Hyperlegible", sans-serif; margin-top: .2rem; }
+.hs-marco small { font-size: .58rem; opacity: .8; }
+.hs-luz { position: absolute; inset: 0; background: radial-gradient(ellipse 65% 55% at 50% 42%, rgba(var(--luz), var(--forca-luz)), transparent 70%), radial-gradient(ellipse at 50% 50%, transparent 55%, var(--hs-borda)); }
+
+body[data-tema="historia"] .barra { background: linear-gradient(180deg, #5E1424, #33090F); border-bottom-color: #D4AA50; }
+body[data-tema="historia"] .telao::before, body[data-tema="historia"] .telao::after { display: none; }
+body[data-tema="historia"] .telao { border-radius: .4rem; }
+body[data-tema="historia"] .sobre { background: radial-gradient(ellipse at 50% 40%, rgba(50, 14, 22, .9), rgba(10, 2, 4, .96)); }
+
+/* ---------- verso das cartas: capa de couro vinho com moldura dourada e o número em romano ---------- */
+body[data-tema="historia"] .carta { border-radius: .4rem; }
+body[data-tema="historia"] .carta-verso, body[data-tema="historia"] .carta-frente {
+  border-radius: .4rem; border: .14rem solid #B88A3A;
+  box-shadow: 0 .3rem 0 #24070D, 0 .7rem 1.1rem rgba(0, 0, 0, .45);
+}
+body[data-tema="historia"] .carta-verso {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 220, 160, .14), transparent 60%),
+    repeating-linear-gradient(35deg, rgba(0, 0, 0, .05) 0 .2rem, transparent .2rem .45rem),
+    linear-gradient(160deg, var(--verso-1), var(--verso-2));
+}
+/* moldura dupla dourada, gravada */
+body[data-tema="historia"] .carta-verso::before {
+  content: ""; position: absolute; inset: 8%; border: .1rem solid rgba(226, 190, 106, .75); border-radius: .2rem;
+  box-shadow: 0 0 0 .22rem rgba(226, 190, 106, .18), inset 0 0 0 .22rem rgba(226, 190, 106, .18);
+}
+body[data-tema="historia"] .carta-numero {
+  background: none; border: 0; box-shadow: none; width: auto; height: auto;
+  color: #F3DEA6; font-size: clamp(1.3rem, 5vmin, 3.2rem);
+  text-shadow: 0 .06em 0 #3E0A18, 0 0 .5em rgba(226, 190, 106, .45);
+}
+/* número romano embaixo do número da carta */
+body[data-tema="historia"] .carta-verso::after {
+  position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%);
+  font: 700 clamp(.55rem, 1.6vmin, .95rem) "Atkinson Hyperlegible", sans-serif; letter-spacing: .14em; color: rgba(243, 222, 166, .8);
+}
+body[data-tema="historia"] .carta[data-indice="0"] .carta-verso::after { content: "I"; }
+body[data-tema="historia"] .carta[data-indice="1"] .carta-verso::after { content: "II"; }
+body[data-tema="historia"] .carta[data-indice="2"] .carta-verso::after { content: "III"; }
+body[data-tema="historia"] .carta[data-indice="3"] .carta-verso::after { content: "IV"; }
+body[data-tema="historia"] .carta[data-indice="4"] .carta-verso::after { content: "V"; }
+body[data-tema="historia"] .carta[data-indice="5"] .carta-verso::after { content: "VI"; }
+body[data-tema="historia"] .carta[data-indice="6"] .carta-verso::after { content: "VII"; }
+body[data-tema="historia"] .carta[data-indice="7"] .carta-verso::after { content: "VIII"; }
+body[data-tema="historia"] .carta[data-indice="8"] .carta-verso::after { content: "IX"; }
+body[data-tema="historia"] .carta[data-indice="9"] .carta-verso::after { content: "X"; }
+body[data-tema="historia"] .carta[data-indice="10"] .carta-verso::after { content: "XI"; }
+body[data-tema="historia"] .carta[data-indice="11"] .carta-verso::after { content: "XII"; }
+body[data-tema="historia"] .carta[data-indice="12"] .carta-verso::after { content: "XIII"; }
+body[data-tema="historia"] .carta[data-indice="13"] .carta-verso::after { content: "XIV"; }
+body[data-tema="historia"] .carta[data-indice="14"] .carta-verso::after { content: "XV"; }
+body[data-tema="historia"] .carta[data-indice="15"] .carta-verso::after { content: "XVI"; }
+body[data-tema="historia"] .carta[data-indice="16"] .carta-verso::after { content: "XVII"; }
+body[data-tema="historia"] .carta[data-indice="17"] .carta-verso::after { content: "XVIII"; }
+body[data-tema="historia"] .carta[data-indice="18"] .carta-verso::after { content: "XIX"; }
+body[data-tema="historia"] .carta[data-indice="19"] .carta-verso::after { content: "XX"; }
+body[data-tema="historia"] .carta-frente {
+  background: radial-gradient(ellipse at 50% 40%, #FBF0D4, #EAD4A2 70%, #D9BC80);
+  color: #6A1426; border-color: #8E1F37;
+}
+body[data-tema="historia"] .carta-frente .carta-valor { text-shadow: 0 .05em 0 rgba(255, 255, 255, .6); }
+body[data-tema="historia"] button.carta:not(.virando):hover .carta-verso,
+body[data-tema="historia"] .carta.marcada .carta-verso { box-shadow: 0 .3rem 0 #24070D, 0 0 0 .2rem #E2BE6A, 0 0 1.6rem rgba(226, 190, 106, .9); }
+body[data-tema="historia"] .carta-usada { border-radius: .4rem; }
+
+/* ---------- revelação da carta: o lacre quebra e o pergaminho abre ----------
+   A carta vai ao centro e vira um pergaminho enrolado e lacrado. O lacre racha e as metades caem,
+   os rolos correm para as pontas abrindo a folha e o valor é escrito a pena, com um floreio embaixo.
+   Dura 2,7 s, depois de 0,35 s de viagem até o centro. */
+body[data-tema="historia"] .carta.virando {
+  z-index: 5; transform: translate(var(--hs-x, 0), var(--hs-y, 0)) scale(var(--hs-e, 1.08));
+  transition: transform .5s cubic-bezier(.3, 1.2, .5, 1);
+}
+body[data-tema="historia"] .carta.virando .carta-giro { transform: none; z-index: 2; }
+body[data-tema="historia"] .carta.virando .carta-verso { animation: pg-some .25s .1s both; }
+body[data-tema="historia"] .carta.virando .carta-frente { transform: none; animation: pg-frente 2.7s .35s both; box-shadow: 0 .3rem 0 #5A0F20, 0 0 2rem rgba(255, 230, 170, .8); }
+body[data-tema="historia"] .carta.virando.revelada .carta-verso { visibility: hidden; animation: none; }
+body[data-tema="historia"] .carta.virando.revelada .carta-frente { animation: none; }
+@keyframes pg-some { to { opacity: 0; } }
+@keyframes pg-frente { 0%, 90% { opacity: 0; transform: scale(.92); } 96% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: none; } }
+.pergaminho { position: absolute; inset: -4%; z-index: 1; pointer-events: none; animation: pg-camada 2.7s .35s both; }
+.pergaminho svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 .5rem .8rem rgba(0, 0, 0, .5)); }
+@keyframes pg-camada { 0% { opacity: 0; transform: scale(.9); } 5% { opacity: 1; transform: none; } 90% { opacity: 1; } 100% { opacity: 0; } }
+.pg-folha { transform-origin: 100px 75px; animation: pg-abre 2.7s .35s both; }
+@keyframes pg-abre { 0%, 30% { transform: scaleX(.07); } 62%, 100% { transform: scaleX(1); } }
+.pg-papel { fill: #F1E0B6; stroke: #B89660; stroke-width: 1; }
+.pg-linha { stroke: rgba(122, 26, 48, .18); stroke-width: .8; }
+.pg-borda { fill: none; stroke: rgba(142, 31, 55, .5); stroke-width: 1; stroke-dasharray: 4 2; }
+.pg-rolo-esq { animation: pg-rolo-esq 2.7s .35s both; }
+.pg-rolo-dir { animation: pg-rolo-dir 2.7s .35s both; }
+@keyframes pg-rolo-esq { 0%, 30% { transform: translateX(93px); } 62%, 100% { transform: translateX(30px); } }
+@keyframes pg-rolo-dir { 0%, 30% { transform: translateX(107px); } 62%, 100% { transform: translateX(170px); } }
+.pg-ponta { fill: #7A5A28; stroke: #3E2A10; stroke-width: .8; }
+/* o lacre */
+.lc-cera { fill: #8E1F37; stroke: #5A0F20; stroke-width: 1.6; }
+.lc-metade { animation: lc-inteiro 2.7s .35s both; }
+.lc-esq { animation-name: lc-cai-esq; }
+.lc-dir { animation-name: lc-cai-dir; }
+@keyframes lc-cai-esq { 0%, 18% { transform: none; opacity: 1; } 34% { transform: translate(-16px, 36px) rotate(-50deg); opacity: 0; } 100% { opacity: 0; } }
+@keyframes lc-cai-dir { 0%, 19% { transform: none; opacity: 1; } 35% { transform: translate(16px, 40px) rotate(44deg); opacity: 0; } 100% { opacity: 0; } }
+.lc-racha { fill: none; stroke: #2A050C; stroke-width: 1.4; stroke-linejoin: round; opacity: 0; animation: lc-racha 2.7s .35s both; }
+@keyframes lc-racha { 0%, 12% { opacity: 0; } 15%, 18% { opacity: 1; } 20%, 100% { opacity: 0; } }
+.lc-lascas circle { fill: #8E1F37; opacity: 0; animation: lc-lasca 2.7s .35s both; }
+.lc-lascas circle:nth-child(2) { animation-name: lc-lasca-2; } .lc-lascas circle:nth-child(3) { animation-name: lc-lasca-3; } .lc-lascas circle:nth-child(4) { animation-name: lc-lasca-4; }
+@keyframes lc-lasca { 0%, 18% { opacity: 0; transform: none; } 20% { opacity: 1; } 34%, 100% { opacity: 0; transform: translate(-14px, 30px); } }
+@keyframes lc-lasca-2 { 0%, 18% { opacity: 0; transform: none; } 20% { opacity: 1; } 34%, 100% { opacity: 0; transform: translate(12px, -14px); } }
+@keyframes lc-lasca-3 { 0%, 18% { opacity: 0; transform: none; } 20% { opacity: 1; } 34%, 100% { opacity: 0; transform: translate(18px, 26px); } }
+@keyframes lc-lasca-4 { 0%, 18% { opacity: 0; transform: none; } 20% { opacity: 1; } 34%, 100% { opacity: 0; transform: translate(-18px, -6px); } }
+/* o valor escrito a pena */
+.pg-valor {
+  font-family: var(--fonte-titulo); font-size: 46px; fill: #6A1426; fill-opacity: 0; stroke: #6A1426; stroke-width: .8;
+  stroke-dasharray: 260; stroke-dashoffset: 260; animation: pg-escreve 2.7s .35s both;
+}
+@keyframes pg-escreve { 0%, 62% { stroke-dashoffset: 260; fill-opacity: 0; } 76% { stroke-dashoffset: 0; fill-opacity: 0; } 82%, 100% { stroke-dashoffset: 0; fill-opacity: 1; } }
+.pg-floreio { fill: none; stroke: #8E1F37; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: pg-floreio 2.7s .35s both; }
+@keyframes pg-floreio { 0%, 76% { stroke-dashoffset: 100; } 86%, 100% { stroke-dashoffset: 0; } }
+
+/* ---------- tela do passe: linha do tempo ---------- */
+.lt { --d: clamp(18rem, min(84vw, 110vh), 50rem); --pos: 0; position: relative; width: var(--d); height: calc(var(--d) * .34); flex: none; transition: width .4s, height .4s; }
+.lt.pequeno { --d: clamp(12rem, min(56vw, 60vh), 24rem); height: calc(var(--d) * .5); }
+.lt-janela {
+  position: absolute; inset: 0; overflow: hidden; border-radius: .4rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--painel-solido) 92%, transparent), color-mix(in srgb, var(--painel-solido) 70%, transparent));
+  border: .1rem solid var(--borda);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  animation: lt-entra .45s cubic-bezier(.2, 1.2, .4, 1) both;
+}
+@keyframes lt-entra { from { transform: scaleX(.6); opacity: 0; } }
+.lt-trilho { position: absolute; left: 50%; top: 0; bottom: 0; width: 0; transform: translateX(calc(var(--d) * var(--pos) * -.24)); }
+.lt.parado .lt-trilho { transition: transform .4s ease-out; }
+.lt-fio { position: absolute; left: calc(var(--d) * -1); width: calc(var(--d) * 12); top: 66%; height: calc(var(--d) * .008); background: linear-gradient(90deg, #8A6620, #E2BE6A, #8A6620); background-size: calc(var(--d) * .24) 100%; }
+.lt-marco { position: absolute; top: 0; bottom: 0; width: 0; }
+.lt-tique { position: absolute; left: calc(var(--d) * -.012); top: calc(66% - var(--d) * .016); width: calc(var(--d) * .024); height: calc(var(--d) * .024); border-radius: 50%; background: var(--hs-ouro); border: .1rem solid var(--fundo); }
+.lt-seculo { position: absolute; left: 0; top: 74%; transform: translateX(-50%); white-space: nowrap; font: 700 calc(var(--d) * .026) "Atkinson Hyperlegible", sans-serif; letter-spacing: .06em; color: var(--tinta-suave); }
+.lt-evento { position: absolute; left: 0; bottom: 38%; transform: translateX(-50%); display: grid; justify-items: center; gap: calc(var(--d) * .006); transition: transform .15s; }
+.lt-alvo {
+  width: calc(var(--d) * .1); height: calc(var(--d) * .1); display: grid; place-items: center; border-radius: 50%;
+  background: color-mix(in srgb, var(--cor-equipe) 25%, var(--painel-solido)); border: .14rem solid var(--cor-equipe);
+  transition: box-shadow .15s, opacity .15s;
+}
+.lt-alvo > * { width: 86%; height: 86%; }
+.lt-nome { font-weight: 700; font-size: calc(var(--d) * .024); white-space: nowrap; color: var(--tinta); }
+.lt.correndo .lt-marco:not(.passando) .lt-alvo, .lt.parado .lt-marco:not(.escolhido) .lt-alvo { opacity: .5; }
+.lt-marco.passando .lt-evento { transform: translateX(-50%) scale(1.12); }
+.lt-marco.passando .lt-alvo { box-shadow: 0 0 0 .14rem var(--hs-ouro), 0 0 .9rem var(--hs-ouro); }
+.lt-marco.escolhido .lt-evento { transform: translateX(-50%) scale(1.2); }
+.lt-marco.escolhido .lt-alvo { opacity: 1; box-shadow: 0 0 0 .18rem #8E1F37, 0 0 0 .34rem #E2BE6A, 0 0 1.6rem #E2BE6A; }
+.lt.travou .lt-marco.escolhido .lt-alvo { animation: lt-carimbo .4s ease-out; }
+@keyframes lt-carimbo { 0% { transform: scale(1.5); } 60% { transform: scale(.92); } 100% { transform: none; } }
+/* marcador fixo no centro: seta dourada e fio */
+.lt-marcador { position: absolute; left: 50%; top: calc(var(--d) * -.03); bottom: calc(var(--d) * .02); width: 0; z-index: 3; }
+.lt-marcador::before {
+  content: ""; position: absolute; left: 0; top: 0; transform: translateX(-50%);
+  border-left: calc(var(--d) * .022) solid transparent; border-right: calc(var(--d) * .022) solid transparent; border-top: calc(var(--d) * .034) solid #E2BE6A;
+  filter: drop-shadow(0 .15rem .2rem rgba(0, 0, 0, .5));
+}
+.lt-marcador::after { content: ""; position: absolute; left: -.06rem; top: calc(var(--d) * .034); bottom: 0; width: .12rem; background: linear-gradient(180deg, #E2BE6A, transparent 90%); opacity: .6; }
+.lt.pequeno .lt-seculo { display: none; }
+.lt.pequeno .lt-marco:not(.escolhido) .lt-nome { display: none; }
+.lt.pequeno .lt-nome { font-size: calc(var(--d) * .05); }
+.lt.pequeno .lt-alvo { width: calc(var(--d) * .13); height: calc(var(--d) * .13); }
+.lt.pequeno .lt-evento { bottom: 40%; }
+
+/* ---------- celular ---------- */
+@media (max-width: 639px) {
+  .lt { --d: min(94vw, 26rem); height: calc(var(--d) * .5); }
+  .lt.pequeno { --d: min(70vw, 16rem); }
+  .lt-alvo { width: calc(var(--d) * .15); height: calc(var(--d) * .15); }
+  .lt-nome { font-size: calc(var(--d) * .036); }
+  .lt-seculo { font-size: calc(var(--d) * .034); }
+  .hs-linha, .hs-friso { display: none; }
+}
+
+/* ---------- "reduzir animações": areia parada; a carta só mostra o valor e a linha para direto ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body[data-tema="historia"] .carta.virando { transform: none; }
+  .hs-areia-fio { animation: none; }
+}

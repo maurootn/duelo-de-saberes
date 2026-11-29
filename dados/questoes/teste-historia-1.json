@@ -1,0 +1,422 @@
+[
+  {
+    "id": "teste-his-1-01",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "tempo histórico e fontes",
+    "valor": 100,
+    "enunciado": "Como o historiador chama todo vestígio que ajuda a conhecer o passado, como cartas, objetos e relatos orais?",
+    "alternativas": [
+      "Período histórico",
+      "Marco cronológico",
+      "Fato histórico",
+      "Fonte histórica"
+    ],
+    "correta": 3,
+    "explicacao": "Fonte histórica é qualquer vestígio da ação humana usado para estudar o passado: escrito, material, oral ou visual.",
+    "justificativa_nivel": "Lembrar um conceito básico",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-02",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "Pré-História",
+    "valor": 100,
+    "enunciado": "Em que período da Pré-História surgiram a agricultura e a domesticação de animais?",
+    "alternativas": [
+      "Paleolítico",
+      "Idade dos Metais",
+      "Neolítico",
+      "Idade Antiga"
+    ],
+    "correta": 2,
+    "explicacao": "No Neolítico (pedra polida), os grupos passaram a plantar, criar animais e se fixar em aldeias.",
+    "justificativa_nivel": "Lembrar a característica de um período",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-03",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "Egito e Mesopotâmia",
+    "valor": 100,
+    "enunciado": "Qual rio foi a base da civilização egípcia antiga?",
+    "alternativas": [
+      "Jordão",
+      "Eufrates",
+      "Nilo",
+      "Tigre"
+    ],
+    "correta": 2,
+    "explicacao": "As cheias do Nilo fertilizavam as margens. Tigre e Eufrates banhavam a Mesopotâmia.",
+    "justificativa_nivel": "Lembrar um fato geográfico-histórico",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-04",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "Grécia e Roma",
+    "valor": 100,
+    "enunciado": "Em qual cidade-Estado grega se desenvolveu a democracia, na Antiguidade?",
+    "alternativas": [
+      "Corinto",
+      "Tebas",
+      "Atenas",
+      "Esparta"
+    ],
+    "correta": 2,
+    "explicacao": "A democracia ateniense se consolidou nos séculos VI e V a.C., com a participação dos cidadãos nas assembleias.",
+    "justificativa_nivel": "Lembrar um fato da Grécia antiga",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-05",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "Idade Média (feudalismo, Igreja, Islã, Bizâncio)",
+    "valor": 200,
+    "enunciado": "Por que a economia do feudo é chamada de autossuficiente?",
+    "alternativas": [
+      "Exportava tudo o que produzia para o Oriente",
+      "Dependia de moedas trazidas de outros reinos",
+      "Vivia só dos impostos cobrados nas cidades",
+      "Produzia quase tudo o que consumia, com pouco comércio"
+    ],
+    "correta": 3,
+    "explicacao": "O feudo produzia alimentos, ferramentas e tecidos para o próprio consumo; o comércio e o uso de moeda eram pequenos.",
+    "justificativa_nivel": "Explicar uma característica do feudalismo",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-06",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "Egito e Mesopotâmia",
+    "valor": 200,
+    "enunciado": "Por que o Código de Hamurábi é importante para a história do Direito?",
+    "alternativas": [
+      "É um dos primeiros conjuntos de leis escritas",
+      "Criou a democracia na Mesopotâmia",
+      "Acabou com a escravidão no Oriente",
+      "Foi a primeira constituição moderna"
+    ],
+    "correta": 0,
+    "explicacao": "Escrito por volta de 1750 a.C., reuniu leis por escrito, com penas baseadas na lei de talião (\"olho por olho\").",
+    "justificativa_nivel": "Explicar a importância de uma fonte",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-07",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "Renascimento, Reformas religiosas e Grandes Navegações",
+    "valor": 200,
+    "enunciado": "O que significa dizer que o Renascimento foi humanista?",
+    "alternativas": [
+      "Valorizou apenas os trabalhos manuais",
+      "Pôs o ser humano e a razão no centro do interesse",
+      "Defendeu que só a Igreja explicava o mundo",
+      "Rejeitou a arte e a ciência da Antiguidade"
+    ],
+    "correta": 1,
+    "explicacao": "O humanismo valorizou a capacidade humana, a razão e o estudo dos clássicos gregos e romanos.",
+    "justificativa_nivel": "Explicar um conceito do período",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-08",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "África antiga e povos originários das Américas",
+    "valor": 200,
+    "enunciado": "Por que os sambaquis do litoral brasileiro são fontes históricas importantes?",
+    "alternativas": [
+      "São cartas escritas pelos primeiros colonos",
+      "São pinturas feitas em cavernas do sertão",
+      "São ruínas de cidades de pedra dos incas",
+      "São montes de conchas e restos deixados por povos antigos"
+    ],
+    "correta": 3,
+    "explicacao": "Os sambaquis guardam conchas, ossos, ferramentas e sepultamentos de povos que viveram no litoral há milhares de anos.",
+    "justificativa_nivel": "Reconhecer um tipo de fonte",
+    "tempo": 20,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-09",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "Egito e Mesopotâmia",
+    "valor": 300,
+    "enunciado": "Os egípcios construíram diques e canais para aproveitar as cheias do Nilo. O que isso mostra sobre a sociedade deles?",
+    "alternativas": [
+      "Eles viviam só da pesca no mar",
+      "O Egito não tinha estação seca",
+      "A agricultura dependia de controlar a água do rio",
+      "As cheias destruíam as plantações todo ano"
+    ],
+    "correta": 2,
+    "explicacao": "Controlar a cheia era vital: os canais levavam água e lodo fértil às plantações e exigiam um Estado organizado.",
+    "justificativa_nivel": "Aplicar o conceito de sociedade hidráulica a um exemplo",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-10",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "Renascimento, Reformas religiosas e Grandes Navegações",
+    "valor": 300,
+    "enunciado": "Por que Portugal foi pioneiro nas Grandes Navegações, no século XV?",
+    "alternativas": [
+      "Tinha poder centralizado, saída para o Atlântico e comerciantes ricos",
+      "Controlava as rotas do Mar Mediterrâneo",
+      "Era o reino mais populoso da Europa",
+      "Tinha o maior exército de cavaleiros do continente"
+    ],
+    "correta": 0,
+    "explicacao": "A centralização precoce, a posição atlântica, a experiência no mar e o apoio da burguesia mercantil explicam o pioneirismo português.",
+    "justificativa_nivel": "Aplicar fatores explicativos a um caso",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-11",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "tempo histórico e fontes",
+    "valor": 300,
+    "enunciado": "Uma pessoa nasceu em 50 a.C. e morreu em 30 d.C. Quantos anos ela viveu?",
+    "alternativas": [
+      "81 anos",
+      "20 anos",
+      "79 anos",
+      "80 anos"
+    ],
+    "correta": 2,
+    "explicacao": "Não existe ano zero: de 50 a.C. a 1 a.C. são 49 anos e de 1 d.C. a 30 d.C. são mais 30. Total: 79 anos.",
+    "justificativa_nivel": "Aplicar a contagem do tempo antes e depois de Cristo",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-12",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "Renascimento, Reformas religiosas e Grandes Navegações",
+    "valor": 300,
+    "enunciado": "Por que as ideias da Reforma Protestante se espalharam tão rápido pela Europa, no século XVI?",
+    "alternativas": [
+      "O papa apoiou as ideias de Lutero",
+      "A imprensa multiplicou textos e panfletos",
+      "Os reis católicos pagaram os pregadores",
+      "A peste negra fechou as igrejas católicas"
+    ],
+    "correta": 1,
+    "explicacao": "A prensa de tipos móveis barateou a impressão: bíblias traduzidas e panfletos circularam como nunca antes.",
+    "justificativa_nivel": "Relacionar uma invenção a um acontecimento",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-13",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "Pré-História",
+    "valor": 400,
+    "enunciado": "Uma pintura rupestre mostra pessoas cercando animais grandes com lanças. O que ela permite deduzir sobre o grupo que a fez?",
+    "alternativas": [
+      "Praticava agricultura com arado",
+      "Já vivia em cidades muradas",
+      "Escrevia em tábuas de argila",
+      "Caçava em grupo e usava instrumentos"
+    ],
+    "correta": 3,
+    "explicacao": "A cena mostra caça coletiva com armas. Cidades, arado e escrita surgem bem depois e não aparecem na pintura.",
+    "justificativa_nivel": "Interpretar uma fonte visual",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-14",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "Idade Média (feudalismo, Igreja, Islã, Bizâncio)",
+    "valor": 400,
+    "enunciado": "Um camponês medieval devia ao senhor dias de trabalho nas terras dele e parte da própria colheita. Essas obrigações eram, nessa ordem:",
+    "alternativas": [
+      "Dízimo e capitação",
+      "Banalidade e corveia",
+      "Corveia e talha",
+      "Talha e dízimo"
+    ],
+    "correta": 2,
+    "explicacao": "Corveia era o trabalho gratuito nas terras do senhor; talha, a entrega de parte da produção. Dízimo ia para a Igreja.",
+    "justificativa_nivel": "Relacionar situações a dois conceitos",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-15",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "Grécia e Roma",
+    "valor": 400,
+    "enunciado": "Atenas valorizava a filosofia e o debate; Esparta, o treino militar desde a infância. O que ajuda a explicar essa diferença?",
+    "alternativas": [
+      "Atenas não tinha exército nem escravos",
+      "Esparta era uma democracia com voto de todos",
+      "Esparta era uma oligarquia guerreira que dominava muitos servos",
+      "Atenas proibia o comércio pelo mar"
+    ],
+    "correta": 2,
+    "explicacao": "Os espartanos, poucos, controlavam pela força muitos hilotas; por isso viviam para a guerra. Atenas, comercial e democrática, favorecia o debate.",
+    "justificativa_nivel": "Relacionar organização social e valores",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-16",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "África antiga e povos originários das Américas",
+    "valor": 400,
+    "enunciado": "O Império do Mali enriqueceu no século XIV, e Tombuctu virou centro de estudos. Que atividade sustentava essa riqueza?",
+    "alternativas": [
+      "A exportação de café para a Europa",
+      "O comércio de ouro e sal pelas rotas do Saara",
+      "O cultivo de cana-de-açúcar para Portugal",
+      "A mineração de prata para os incas"
+    ],
+    "correta": 1,
+    "explicacao": "O Mali controlava rotas transaarianas que trocavam ouro da África Ocidental por sal do deserto; a riqueza financiou mesquitas e escolas.",
+    "justificativa_nivel": "Relacionar economia e desenvolvimento cultural",
+    "tempo": 30,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-17",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "Renascimento, Reformas religiosas e Grandes Navegações",
+    "valor": 500,
+    "enunciado": "Em 1453 os turcos otomanos tomaram Constantinopla. Como isso estimulou os portugueses a buscar um caminho contornando a África?",
+    "alternativas": [
+      "Encareceu as rotas para o Oriente e estimulou um caminho pelo mar",
+      "Destruiu a frota portuguesa no Mar Negro",
+      "Acabou com o interesse europeu por especiarias",
+      "Fechou o Atlântico e forçou a navegar pelo Mediterrâneo"
+    ],
+    "correta": 0,
+    "explicacao": "Com os otomanos controlando a passagem, as especiarias encareceram; chegar às Índias por mar, contornando a África, eliminava intermediários.",
+    "justificativa_nivel": "Várias etapas: conquista, efeito no comércio e resposta portuguesa",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-18",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "tempo histórico e fontes",
+    "valor": 500,
+    "enunciado": "Pela tradição, Roma foi fundada em 753 a.C., e o Império do Ocidente caiu em 476 d.C. Quantos anos se passaram e em que séculos?",
+    "alternativas": [
+      "1.228 anos; séc. VII a.C. e séc. IV d.C.",
+      "1.228 anos; séc. VIII a.C. e séc. V d.C.",
+      "277 anos; séc. VIII a.C. e séc. V d.C.",
+      "1.229 anos; séc. VII a.C. e séc. V d.C."
+    ],
+    "correta": 1,
+    "explicacao": "Sem ano zero: 753 + 476 − 1 = 1.228 anos. 753 a.C. está no século VIII a.C. e 476 d.C., no século V.",
+    "justificativa_nivel": "Várias etapas: somar sem ano zero e converter dois anos em séculos",
+    "tempo": 45,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-19",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "Renascimento, Reformas religiosas e Grandes Navegações",
+    "valor": 500,
+    "enunciado": "O rei inglês Henrique VIII rompeu com o papa e criou a Igreja Anglicana. Que motivos se somaram nessa decisão?",
+    "alternativas": [
+      "A ordem do papa para fundar uma nova Igreja",
+      "A vitória de Lutero sobre o papa numa guerra",
+      "A anulação do casamento negada e o interesse nos bens da Igreja",
+      "A pressão dos calvinistas franceses sobre o rei"
+    ],
+    "correta": 2,
+    "explicacao": "O papa recusou anular o casamento do rei; Henrique fundou uma Igreja nacional sob seu comando e confiscou terras e bens dos mosteiros.",
+    "justificativa_nivel": "Várias etapas: juntar motivo pessoal, político e econômico",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  },
+  {
+    "id": "teste-his-1-20",
+    "modo": "sala",
+    "disciplina": "historia",
+    "serie": 1,
+    "assunto": "Idade Média (feudalismo, Igreja, Islã, Bizâncio)",
+    "valor": 500,
+    "enunciado": "Invasões nos séculos IX e X, reis fracos e a vida voltada ao campo ajudaram a formar o feudalismo. Como esses fatores se ligam?",
+    "alternativas": [
+      "Sem proteção real, o povo buscou senhores locais em troca de trabalho",
+      "Os invasores criaram o sistema e o impuseram aos europeus",
+      "Os reis fortes dividiram as terras entre os camponeses",
+      "As cidades cresceram e atraíram os camponeses do campo"
+    ],
+    "correta": 0,
+    "explicacao": "Com ataques constantes e um poder central fraco, a defesa ficou com senhores locais, que davam proteção e terra em troca de trabalho e fidelidade.",
+    "justificativa_nivel": "Várias etapas: relacionar três fatores a um sistema social",
+    "tempo": 40,
+    "idioma_voz": "pt-BR",
+    "revisado": false
+  }
+]

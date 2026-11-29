@@ -57,6 +57,17 @@ window.VOZ = (function () {
       .replace(/([A-Za-z\)])([₀-₉]+)/g, function (_, a, n) { return a + " " + n.replace(/[₀-₉]/g, function (c) { return SUB[c]; }) + " "; })
       .replace(/[₀-₉]/g, function (c) { return SUB[c]; })
       .replace(/\b([fghLh])\(([a-zA-Z])\)/g, "$1 de $2")
+      .replace(/\b(séc\.|século|séculos)\s+([IVXL]+)(?:\s+e\s+([IVXL]+))?\b/g, function (_, p, a, b) {
+        var r = function (x) { var v = { I: 1, V: 5, X: 10, L: 50 }, t = 0; for (var i = 0; i < x.length; i++) { var c = v[x[i]], d = v[x[i + 1]] || 0; t += c < d ? -c : c; } return t; };
+        return (p === "séculos" ? "séculos " : "século ") + r(a) + (b ? " e " + r(b) : "");
+      })
+      /* reis e papas: Henrique VIII "Henrique oitavo" */
+      .replace(/\b([A-ZÁÉÍÓÚ][a-záéíóúãõç]+)\s+(XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I)\b(?!\s*(?:a\.|d\.))/g, function (m, nome, r) {
+        var ord = { I: "primeiro", II: "segundo", III: "terceiro", IV: "quarto", V: "quinto", VI: "sexto", VII: "sétimo", VIII: "oitavo", IX: "nono", X: "décimo",
+          XI: "onze", XII: "doze", XIII: "treze", XIV: "catorze", XV: "quinze", XVI: "dezesseis", XVII: "dezessete", XVIII: "dezoito", XIX: "dezenove", XX: "vinte" };
+        return /^(Letra|Século|Séculos)$/.test(nome) ? m : nome + " " + ord[r];
+      })
+      .replace(/\ba\.\s?C\./g, " antes de Cristo").replace(/\bd\.\s?C\./g, " depois de Cristo")
       .replace(/\b1\s*:\s*(\d)/g, "1 para $1").replace(/√/g, " raiz quadrada de ").replace(/π/g, " pi ").replace(/°/g, " graus ")
       .replace(/(\d)\s*[×·]\s*(\d)/g, "$1 vezes $2").replace(/\bm\/s ao quadrado\b/g, "metros por segundo ao quadrado").replace(/\bm\/s\b/g, "metros por segundo").replace(/\bkm\/h\b/g, "quilômetros por hora").replace(/\bkg\/m ao cubo\b/g, "quilogramas por metro cúbico").replace(/÷/g, " dividido por ")
       .replace(/≤/g, " menor ou igual a ").replace(/≥/g, " maior ou igual a ").replace(/≠/g, " diferente de ").replace(/≈/g, " aproximadamente ")

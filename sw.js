@@ -13,7 +13,7 @@
    Mude VERSAO só ao acrescentar arquivos à lista (para que já venham guardados na instalação) ou ao mudar
    este próprio arquivo. */
 
-var VERSAO = "2026-11-29-geografia";
+var VERSAO = "2026-11-29-historia";
 var CACHE = "duelo-" + VERSAO;
 
 var ARQUIVOS = [
@@ -64,12 +64,15 @@ var ARQUIVOS = [
   "temas/fisica/tema.js",
   "temas/geografia/tema.css",
   "temas/geografia/tema.js",
+  "temas/historia/tema.css",
+  "temas/historia/tema.js",
 
   "dados/questoes/biologia-1.json",
   "dados/questoes/quimica-1.json",
   "dados/questoes/teste-matematica-1.json",
   "dados/questoes/teste-fisica-1.json",
   "dados/questoes/teste-geografia-1.json",
+  "dados/questoes/teste-historia-1.json",
   "questoes/teste-biologia-1.json",
   "questoes/teste-quimica-1.json",
 
@@ -80,6 +83,8 @@ var ARQUIVOS = [
   "fontes/chakra-petch-latin-700-normal.woff2",
   "fontes/cinzel-latin-800-normal.woff2",
   "fontes/fredoka-latin-700-normal.woff2",
+  "fontes/grenze-gotisch-latin-800-normal.woff2",
+  "fontes/im-fell-english-sc-latin-400-normal.woff2",
   "fontes/kalam-latin-700-normal.woff2",
   "fontes/lilita-one-latin-400-normal.woff2",
   "fontes/oxanium-latin-800-normal.woff2",
