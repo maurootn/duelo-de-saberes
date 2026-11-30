@@ -13,7 +13,7 @@
    Mude VERSAO só ao acrescentar arquivos à lista (para que já venham guardados na instalação) ou ao mudar
    este próprio arquivo. */
 
-var VERSAO = "2026-11-29-ingles";
+var VERSAO = "2026-11-30-matematica";
 var CACHE = "duelo-" + VERSAO;
 
 var ARQUIVOS = [
@@ -73,7 +73,7 @@ var ARQUIVOS = [
 
   "dados/questoes/biologia-1.json",
   "dados/questoes/quimica-1.json",
-  "dados/questoes/teste-matematica-1.json",
+  "dados/questoes/matematica-1.json",
   "dados/questoes/teste-fisica-1.json",
   "dados/questoes/teste-geografia-1.json",
   "dados/questoes/teste-historia-1.json",
