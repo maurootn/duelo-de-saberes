@@ -414,12 +414,16 @@
   /* ---------- legenda: a palavra que a voz está lendo fica em destaque no próprio enunciado ---------- */
   /* cada palavra vira um <span class="pal">, na mesma divisão que a voz usa (VOZ.dividir) */
   /* sinais de conta: o espaço antes e depois deles não quebra linha, para "|x − 12| = |x − 40|"
-     não ficar partida entre duas linhas (Matemática, 29/11/2026); o mesmo depois de "R$" */
+     não ficar partida entre duas linhas (Matemática, 29/11/2026); o mesmo depois de "R$" e entre o número
+     e a unidade, para "a 4 m/s" não virar "a 4" numa linha e "m/s" na outra (Física, 30/11/2026) */
   var SINAL = /^[=−+×÷≤≥<>≠≈]$/;
+  var NUMERO = /^\(?[−-]?\d[\d.,]*[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*$/;
+  var UNIDADE = /^(m\/s²|m\/s|km\/h|kg\/m³|g\/cm³|g\/mol|m²|m³|km|cm|mm|m|kg|g|mg|N|s|min|h|J|W|Hz|Pa|L|mL|°C|°|%)[.,;:?!)]*$/;
+  function semQuebra(ant, p) { return SINAL.test(p) || SINAL.test(ant) || ant === "R$" || (NUMERO.test(ant) && UNIDADE.test(p)); }
   function palavrasHtml(texto, idx) {
     var pals = VOZ.dividir(texto);
     return pals.map(function (p, k) {
-      var junta = k === 0 ? "" : (SINAL.test(p) || SINAL.test(pals[k - 1]) || pals[k - 1] === "R$" ? "\u00a0" : " ");
+      var junta = k === 0 ? "" : (semQuebra(pals[k - 1], p) ? "\u00a0" : " ");
       return junta + '<span class="pal' + (k === idx ? ' lendo' : '') + '" data-p="' + k + '">' + esc(p) + '</span>';
     }).join("");
   }
