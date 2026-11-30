@@ -96,8 +96,10 @@ window.VOZ = (function () {
       /* potências da Matemática: x² "ao quadrado", x³ "ao cubo", 2ˣ "elevado a x" */
       /* expoente de dois ou mais dígitos (10²³) antes de ² e ³, para não virar "ao quadrado ao cubo" */
       .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]{2,}/g, function (n) { return " elevado a " + n.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return SUB[c]; }) + " "; })
-      .replace(/²/g, " ao quadrado ").replace(/³/g, " ao cubo ").replace(/ˣ/g, " elevado a x ").replace(/ⁿ/g, " elevado a n ")
+      .replace(/²/g, " ao quadrado ").replace(/³/g, " ao cubo ").replace(/ˣ/g, " elevado a x ").replace(/ⁿ/g, " elevado a n ").replace(/ᵗ/g, " elevado a t ")
       .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function (n) { return " elevado a " + n.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return SUB[c]; }) + " "; })
+      /* log₂ 8: "log na base 2 de 8" */
+      .replace(/^log([₀-₉]+)$/, function (_, n) { return "log na base " + n.replace(/[₀-₉]/g, function (c) { return SUB[c]; }) + " de"; })
       .replace(/([A-Za-z\)])([₀-₉]+)/g, function (_, a, n) { return a + " " + n.replace(/[₀-₉]/g, function (c) { return SUB[c]; }) + " "; })
       .replace(/[₀-₉]/g, function (c) { return SUB[c]; })
       /* composta f(g(4)) e f(g(x)): "f de g de 4" (antes da regra simples, que comeria o g(x) primeiro) */
@@ -117,7 +119,7 @@ window.VOZ = (function () {
       })
       .replace(/\ba\.\s?C\./g, " antes de Cristo").replace(/\bd\.\s?C\./g, " depois de Cristo")
       .replace(/\b1\s*:\s*(\d)/g, "1 para $1").replace(/√/g, " raiz quadrada de ").replace(/π/g, " pi ").replace(/°/g, " graus ")
-      .replace(/(\d)\s*[×·]\s*(\d)/g, "$1 vezes $2").replace(/\bm\/s ao quadrado\b/g, "metros por segundo ao quadrado").replace(/\bm\/s\b/g, "metros por segundo").replace(/\bkm\/h\b/g, "quilômetros por hora").replace(/\bkg\/m ao cubo\b/g, "quilogramas por metro cúbico").replace(/÷/g, " dividido por ")
+      .replace(/(\d)\s*[×·]\s*(\d)/g, "$1 vezes $2").replace(/^[×·]$/, " vezes ").replace(/\bm\/s ao quadrado\b/g, "metros por segundo ao quadrado").replace(/\bm\/s\b/g, "metros por segundo").replace(/\bkm\/h\b/g, "quilômetros por hora").replace(/\bkg\/m ao cubo\b/g, "quilogramas por metro cúbico").replace(/÷/g, " dividido por ")
       .replace(/≤/g, " menor ou igual a ").replace(/≥/g, " maior ou igual a ").replace(/≠/g, " diferente de ").replace(/≈/g, " aproximadamente ")
       .replace(/−/g, " menos ")
       .replace(/→|⟶|->/g, " produz ")
