@@ -413,10 +413,15 @@
 
   /* ---------- legenda: a palavra que a voz está lendo fica em destaque no próprio enunciado ---------- */
   /* cada palavra vira um <span class="pal">, na mesma divisão que a voz usa (VOZ.dividir) */
+  /* sinais de conta: o espaço antes e depois deles não quebra linha, para "|x − 12| = |x − 40|"
+     não ficar partida entre duas linhas (Matemática, 29/11/2026) */
+  var SINAL = /^[=−+×÷≤≥<>≠≈]$/;
   function palavrasHtml(texto, idx) {
-    return VOZ.dividir(texto).map(function (p, k) {
-      return '<span class="pal' + (k === idx ? ' lendo' : '') + '" data-p="' + k + '">' + esc(p) + '</span>';
-    }).join(" ");
+    var pals = VOZ.dividir(texto);
+    return pals.map(function (p, k) {
+      var junta = k === 0 ? "" : (SINAL.test(p) || SINAL.test(pals[k - 1]) ? " " : " ");
+      return junta + '<span class="pal' + (k === idx ? ' lendo' : '') + '" data-p="' + k + '">' + esc(p) + '</span>';
+    }).join("");
   }
   function enunciadoHtml(texto) {
     var idx = visual.legenda === "sim" ? VOZ.palavraAtual(chaveLeitura()) : -1;

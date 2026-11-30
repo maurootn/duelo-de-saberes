@@ -356,7 +356,7 @@ function telaPergunta(est) {
       selos.map(function (s) { return '<span class="cel-selo">' + esc(s) + '</span>'; }).join("") +
       '<span class="cel-relogio" data-relogio aria-label="Tempo restante"></span>' +
     '</div>' +
-    '<p class="cel-enunciado">' + esc(p.enunciado) + '</p>' +
+    '<p class="cel-enunciado">' + esc(p.enunciado).replace(/ ([=−+×÷≤≥<>≠≈]) /g, "\u00a0$1\u00a0") + '</p>' +
     (p.somem ? '<p class="cel-somem">As alternativas somem em <b data-somem></b> s</p>' : '') +
     (p.aberta ? '<p class="cel-somem">Alternativas ocultas: escolham a letra. O conteúdo aparece na TV.</p>' : '') +
     '<div class="cel-alternativas' + (p.aberta ? ' ocultas' : '') + '">' + (p.letras || []).map(function (l, pos) {
