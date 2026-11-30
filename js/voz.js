@@ -79,17 +79,32 @@ window.VOZ = (function () {
     "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁺": " mais", "⁻": " menos" };
   function limpar(t) {
     return String(t)
-      .replace(/<[^>]+>/g, " ")
+      .replace(TAG, " ")
+      /* Matemática (Fase 8): inversa antes do expoente negativo, para f⁻¹ não virar "f elevado a menos 1" */
+      .replace(/\b([fgh])⁻¹/g, "$1 inversa ")
+      /* módulo: cada palavra é tratada sozinha, então a barra que abre vira "módulo de" e a que fecha some */
+      .replace(/^\|/, " módulo de ").replace(/\|/g, " ")
+      .replace(/∩/g, " interseção ").replace(/∪/g, " união ").replace(/∉/g, " não pertence a ").replace(/∈/g, " pertence a ")
+      .replace(/⊂/g, " está contido em ").replace(/∅/g, " conjunto vazio ")
+      .replace(/ℕ/g, " N ").replace(/ℤ/g, " Z ").replace(/ℚ/g, " Q ").replace(/ℝ/g, " R ")
+      .replace(/</g, " menor que ").replace(/>/g, " maior que ")
+      .replace(/°C/g, " graus Celsius ")
       /* cargas de íons (Na⁺, O²⁻) antes das potências, para "²⁻" virar "2 menos" e não "ao quadrado" */
       /* expoente negativo (10⁻⁴): "elevado a menos 4" */
       .replace(/⁻([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, function (_, n) { return " elevado a menos " + n.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return SUB[c]; }) + " "; })
       .replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]*)([⁺⁻])/g, function (_, n, sinal) { return " " + n.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return SUB[c]; }) + SUB[sinal] + " "; })
       /* potências da Matemática: x² "ao quadrado", x³ "ao cubo", 2ˣ "elevado a x" */
+      /* expoente de dois ou mais dígitos (10²³) antes de ² e ³, para não virar "ao quadrado ao cubo" */
+      .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]{2,}/g, function (n) { return " elevado a " + n.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return SUB[c]; }) + " "; })
       .replace(/²/g, " ao quadrado ").replace(/³/g, " ao cubo ").replace(/ˣ/g, " elevado a x ").replace(/ⁿ/g, " elevado a n ")
       .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, function (n) { return " elevado a " + n.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, function (c) { return SUB[c]; }) + " "; })
       .replace(/([A-Za-z\)])([₀-₉]+)/g, function (_, a, n) { return a + " " + n.replace(/[₀-₉]/g, function (c) { return SUB[c]; }) + " "; })
       .replace(/[₀-₉]/g, function (c) { return SUB[c]; })
+      /* composta f(g(4)) e f(g(x)): "f de g de 4" (antes da regra simples, que comeria o g(x) primeiro) */
+      .replace(/\b([fghrdACLPVT])\((?=[fghrdACLPVT]\()/g, "$1 de ")
       .replace(/\b([fghLh])\(([a-zA-Z])\)/g, "$1 de $2")
+      /* funções com outra letra ou com número: A(x), C(n), r(d), f(3), f(−2); composta f(g(4)) "f de g de 4" */
+      .replace(/\b([fghrdACLPVT])\(([a-z]|−?\d+(?:,\d+)?)\)/g, "$1 de $2")
       .replace(/\b(séc\.|século|séculos)\s+([IVXL]+)(?:\s+e\s+([IVXL]+))?\b/g, function (_, p, a, b) {
         var r = function (x) { var v = { I: 1, V: 5, X: 10, L: 50 }, t = 0; for (var i = 0; i < x.length; i++) { var c = v[x[i]], d = v[x[i + 1]] || 0; t += c < d ? -c : c; } return t; };
         return (p === "séculos" ? "séculos " : "século ") + r(a) + (b ? " e " + r(b) : "");
@@ -123,7 +138,9 @@ window.VOZ = (function () {
   function encerrarLegenda() { pararEstimador(); if (leg.idx !== -1) avisarPalavra(-1); }
 
   /* palavras do texto original, na ordem da fala (a tela usa a mesma divisão para destacar) */
-  function dividir(t) { return String(t).replace(/<[^>]+>/g, " ").match(/\S+/g) || []; }
+  /* só marcação de verdade (<b>, </i>): "x < 2 ou x > 4" não pode sumir como se fosse uma tag */
+  var TAG = /<\/?[a-zA-Z][^<>]*>/g;
+  function dividir(t) { return String(t).replace(TAG, " ").match(/\S+/g) || []; }
 
   function parar() {
     if (vigia) { clearInterval(vigia); vigia = null; }
