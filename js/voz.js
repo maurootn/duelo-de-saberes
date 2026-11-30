@@ -82,6 +82,8 @@ window.VOZ = (function () {
       .replace(TAG, " ")
       /* Física (Fase 8): unidade solta, como em "120 N" e "4 s", lida por extenso ("(N = 14)" da Química não muda) */
       .replace(/^N([.,;:?!)]*)$/, "newtons$1").replace(/^s([.,;:?!)]*)$/, "segundos$1")
+      .replace(/^N\/m([.,;:?!)]*)$/, "newtons por metro$1").replace(/^cm²([.,;:?!)]*)$/, "centímetros quadrados$1")
+      .replace(/^m²([.,;:?!)]*)$/, "metros quadrados$1").replace(/^m³([.,;:?!)]*)$/, "metros cúbicos$1")
       /* Matemática (Fase 8): inversa antes do expoente negativo, para f⁻¹ não virar "f elevado a menos 1" */
       .replace(/\b([fgh])⁻¹/g, "$1 inversa ")
       /* módulo: cada palavra é tratada sozinha, então a barra que abre vira "módulo de" e a que fecha some */

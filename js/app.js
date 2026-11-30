@@ -418,7 +418,7 @@
      e a unidade, para "a 4 m/s" não virar "a 4" numa linha e "m/s" na outra (Física, 30/11/2026) */
   var SINAL = /^[=−+×÷≤≥<>≠≈]$/;
   var NUMERO = /^\(?[−-]?\d[\d.,]*[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]*$/;
-  var UNIDADE = /^(m\/s²|m\/s|km\/h|kg\/m³|g\/cm³|g\/mol|m²|m³|km|cm|mm|m|kg|g|mg|N|s|min|h|J|W|Hz|Pa|L|mL|°C|°|%)[.,;:?!)]*$/;
+  var UNIDADE = /^(m\/s²|m\/s|km\/h|kg\/m³|g\/cm³|g\/mol|N\/m|cm²|m²|m³|km|cm|mm|m|kg|g|mg|N|s|min|h|J|W|Hz|Pa|L|mL|°C|°|%)[.,;:?!)]*$/;
   function semQuebra(ant, p) { return SINAL.test(p) || SINAL.test(ant) || ant === "R$" || (NUMERO.test(ant) && UNIDADE.test(p)); }
   function palavrasHtml(texto, idx) {
     var pals = VOZ.dividir(texto);
