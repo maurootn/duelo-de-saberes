@@ -414,12 +414,12 @@
   /* ---------- legenda: a palavra que a voz está lendo fica em destaque no próprio enunciado ---------- */
   /* cada palavra vira um <span class="pal">, na mesma divisão que a voz usa (VOZ.dividir) */
   /* sinais de conta: o espaço antes e depois deles não quebra linha, para "|x − 12| = |x − 40|"
-     não ficar partida entre duas linhas (Matemática, 29/11/2026) */
+     não ficar partida entre duas linhas (Matemática, 29/11/2026); o mesmo depois de "R$" */
   var SINAL = /^[=−+×÷≤≥<>≠≈]$/;
   function palavrasHtml(texto, idx) {
     var pals = VOZ.dividir(texto);
     return pals.map(function (p, k) {
-      var junta = k === 0 ? "" : (SINAL.test(p) || SINAL.test(pals[k - 1]) ? " " : " ");
+      var junta = k === 0 ? "" : (SINAL.test(p) || SINAL.test(pals[k - 1]) || pals[k - 1] === "R$" ? "\u00a0" : " ");
       return junta + '<span class="pal' + (k === idx ? ' lendo' : '') + '" data-p="' + k + '">' + esc(p) + '</span>';
     }).join("");
   }
